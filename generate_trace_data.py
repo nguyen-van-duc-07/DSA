@@ -434,55 +434,43 @@ def build_data() -> Dict[str, Any]:
     delays_h1 = {r: dist_h1[r] for r in res_areas}
     max_delay_h1 = max(delays_h1.values()) if all(d != float('inf') for d in delays_h1.values()) else -1
 
-    # LeetCode 1334 - Đánh giá Vị trí Trạm Cấp cứu (Threshold <= 15 phút)
-    threshold = 15.0
-    candidate_evaluations = []
-    candidates = ["H1", "H2", "R1", "R2", "R3"]
-    for c in candidates:
-        c_idx = loc_to_idx[c]
-        times = {r: fw_emergency._dist[c_idx][loc_to_idx[r]] for r in res_areas}
-        covered = [r for r, t in times.items() if t <= threshold]
-        max_time = max(times.values())
-        candidate_evaluations.append({
-            "hub": c,
-            "name": location_details[c]["name"],
-            "covered_areas": covered,
-            "covered_count": len(covered),
-            "total_residential": len(res_areas),
-            "is_fully_covered": len(covered) == len(res_areas),
-            "times_to_residential": sanitize_value(times),
-            "worst_case_time": sanitize_value(max_time),
+    # -------------------------------------------------------------
+    # 3. Ví dụ chuẩn LeetCode 1334 (Find the City)
+    #    n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], distanceThreshold = 4
+    # -------------------------------------------------------------
+    lc1334_n = 4
+    lc1334_threshold = 4
+    lc1334_edges = [
+        [0, 1, 3],
+        [1, 2, 1],
+        [1, 3, 4],
+        [2, 3, 1],
+    ]
+    G_lc1334 = EdgeWeightedDigraph(lc1334_n)
+    for u, v, w in lc1334_edges:
+        G_lc1334.add_edge(DirectedEdge(u, v, float(w)))
+        G_lc1334.add_edge(DirectedEdge(v, u, float(w)))
+
+    fw_lc1334 = FloydWarshall(G_lc1334)
+    lc1334_evaluations = []
+    for city in range(lc1334_n):
+        neighbors = []
+        for other in range(lc1334_n):
+            if other != city and fw_lc1334.dist(city, other) <= lc1334_threshold:
+                neighbors.append({
+                    "city": other,
+                    "dist": int(fw_lc1334.dist(city, other))
+                })
+        lc1334_evaluations.append({
+            "city": city,
+            "neighbors": [nb["city"] for nb in neighbors],
+            "neighbor_details": neighbors,
+            "count": len(neighbors),
         })
 
-    candidate_evaluations.sort(key=lambda x: (-x["covered_count"], x["worst_case_time"]))
-    best_hub = candidate_evaluations[0]
-
-    # -------------------------------------------------------------
-    # 3. Đồ thị Phản ví dụ 3 đỉnh có cạnh trọng số âm (Dijkstra thất bại)
-    # -------------------------------------------------------------
-    counter_nodes = [
-        {"id": "A", "label": "A (Nguồn)", "x": 150, "y": 200},
-        {"id": "B", "label": "B (Đích)", "x": 480, "y": 140},
-        {"id": "C", "label": "C (Cầu nối)", "x": 300, "y": 320},
-    ]
-    counter_edges = [
-        {"id": "ce_A_B", "source": "A", "target": "B", "weight": 1.0},
-        {"id": "ce_A_C", "source": "A", "target": "C", "weight": 4.0},
-        {"id": "ce_C_B", "source": "C", "target": "B", "weight": -5.0},
-    ]
-
-    counter_explanation = {
-        "dijkstra_result": {
-            "path": ["A", "B"],
-            "reported_dist": 1.0,
-            "error_reason": "Dijkstra tham lam chốt đỉnh B ngay bước đầu tiên với dist=1 vì 1 < 4 (khoảng cách tới C). Khi xét tiếp đỉnh C, cạnh C->B có trọng số -5 giúp đường đi A->C->B chỉ tốn 4 + (-5) = -1. Nhưng vì B đã bị đánh dấu đã chốt (settled), Dijkstra không quay lại cập nhật, dẫn tới kết quả sai hoàn toàn!",
-        },
-        "optimal_truth": {
-            "path": ["A", "C", "B"],
-            "actual_dist": -1.0,
-            "correct_algorithm": "Floyd-Warshall hoặc Bellman-Ford",
-        }
-    }
+    min_count = min(ev["count"] for ev in lc1334_evaluations)
+    tie_cities = [ev["city"] for ev in lc1334_evaluations if ev["count"] == min_count]
+    lc1334_answer = max(tie_cities)
 
     # -------------------------------------------------------------
     # Gói toàn bộ dữ liệu vào Object tổng thể
@@ -539,21 +527,22 @@ def build_data() -> Dict[str, Any]:
                 "total_delay": sanitize_value(max_delay_h1),
                 "all_reachable": max_delay_h1 != -1,
             },
-            "hub_placement_leetcode_1334": {
-                "threshold_minutes": threshold,
-                "evaluations": candidate_evaluations,
-                "optimal_hub": best_hub,
-            },
             "dijkstra_h1_trace": d_h1.trace_steps,
             "dijkstra_h2_trace": d_h2.trace_steps,
             "floyd_warshall_trace": fw_emergency.trace_steps,
             "apsp_matrix": sanitize_value(fw_emergency._dist),
             "apsp_parent_matrix": fw_emergency._parent,
         },
-        "counterexample_negative": {
-            "nodes_layout": counter_nodes,
-            "edges": counter_edges,
-            "analysis": counter_explanation,
+        "leetcode_1334": {
+            "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+            "n": lc1334_n,
+            "distance_threshold": lc1334_threshold,
+            "edges": lc1334_edges,
+            "dist_matrix": [[int(fw_lc1334.dist(i, j)) for j in range(lc1334_n)] for i in range(lc1334_n)],
+            "evaluations": lc1334_evaluations,
+            "min_neighbor_count": min_count,
+            "tie_cities": tie_cities,
+            "answer": lc1334_answer,
         }
     }
 
@@ -563,7 +552,7 @@ def build_data() -> Dict[str, Any]:
 def export_to_javascript(filepath: str = "data/trace_data.js"):
     data = build_data()
     json_str = json.dumps(data, indent=2, ensure_ascii=False)
-    js_content = f"/**\n * trace_data.js\n * Dữ liệu vết thực thi thuật toán sinh tự động từ edge.py, minpq.py, dijkstra_v2.py, floyd_v2.py\n * Cập nhật: 2026-10-25\n */\nwindow.PRESENTATION_DATA = {json_str};\n"
+    js_content = f"/**\n * trace_data.js\n * Dữ liệu vết thực thi thuật toán sinh tự động từ EdgeWeightedDigraph, IndexMinPQ, DijkstraSP, FloydWarshall\n * Cập nhật: 2026-11-25\n */\nwindow.PRESENTATION_DATA = {json_str};\n"
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(js_content)
     print(f"Xuất file thành công: {filepath}")
