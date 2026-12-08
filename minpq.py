@@ -1,5 +1,3 @@
-
-
 class IndexMinPQ:
     def __init__(self, max_n: int):
         self.max_n = max_n
