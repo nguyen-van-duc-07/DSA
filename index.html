@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN Mapped to Refined Editorial "Academic Atelier" Palette -->
+  <!-- Tailwind CSS CDN Mapped to Refined "Burgundy & Warm Cream" Palette (#FFF0DC & #790B13) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,27 +20,27 @@
         extend: {
           colors: {
             slate: {
-              50: '#FAF8F5',
-              100: '#F3F0EA',
-              200: '#E6E1D6',
-              300: '#D6D1C7',
-              400: '#A8A29E',
-              500: '#6E7785',
-              600: '#555E6B',
-              700: '#434B57',
-              800: '#2B313B',
-              900: '#1F242D',
+              50: '#FFF0DC',
+              100: '#F5E1C8',
+              200: '#E8CEB0',
+              300: '#D8B698',
+              400: '#A58077',
+              500: '#7A5458',
+              600: '#643E42',
+              700: '#522C30',
+              800: '#3B1C1F',
+              900: '#2A1215',
             },
             blue: {
-              50: '#FDF3F0',
-              100: '#FBE4DE',
-              200: '#F5D0C5',
-              300: '#EBA896',
-              400: '#DE7A60',
-              600: '#C84B31',
-              700: '#A83820',
-              800: '#872B18',
-              900: '#6E2213',
+              50: '#FBF0EC',
+              100: '#F5DDD6',
+              200: '#E8BBB3',
+              300: '#D38B82',
+              400: '#B04D48',
+              600: '#790B13',
+              700: '#61090F',
+              800: '#4B070B',
+              900: '#380508',
             },
             indigo: {
               50: '#F0F7F9',
@@ -54,39 +54,39 @@
               900: '#052026',
             },
             emerald: {
-              50: '#EFF8F5',
-              100: '#D6F0E8',
-              200: '#B5E2D5',
-              300: '#84CCB9',
-              400: '#4BA892',
-              500: '#28856E',
-              600: '#1E6F5C',
-              700: '#165848',
-              800: '#114539',
-              900: '#0C332A',
-              950: '#071F19',
+              50: '#EDF7F2',
+              100: '#D3ECE0',
+              200: '#ABD9C5',
+              300: '#7AC0A3',
+              400: '#429B7B',
+              500: '#237D60',
+              600: '#1B664E',
+              700: '#144F3C',
+              800: '#0F3E2F',
+              900: '#0A2E22',
+              950: '#061D15',
             },
             amber: {
-              50: '#FEF8EC',
-              100: '#FDEFD2',
-              200: '#F5DFB0',
-              300: '#EBC478',
-              500: '#D9822B',
-              600: '#B4690E',
-              700: '#925208',
-              800: '#754006',
-              900: '#5E3305',
+              50: '#FDF6EA',
+              100: '#FAEBCE',
+              200: '#F2D69E',
+              300: '#E4B864',
+              500: '#C47714',
+              600: '#914E07',
+              700: '#783F05',
+              800: '#5E3104',
+              900: '#492503',
             },
             rose: {
-              50: '#FDF2F4',
-              100: '#FCE4E8',
-              200: '#F5C2CE',
-              300: '#EA96AA',
-              500: '#C93B5B',
-              600: '#A61C3C',
-              700: '#8A1430',
-              800: '#701026',
-              900: '#590C1E',
+              50: '#FEF1F1',
+              100: '#FDE0E0',
+              200: '#F8BDBD',
+              300: '#EF8F8F',
+              500: '#DC2626',
+              600: '#B91C1C',
+              700: '#991B1B',
+              800: '#7F1D1D',
+              900: '#651515',
             }
           },
           fontFamily: {
@@ -126,25 +126,25 @@
        Headings: Plus Jakarta Sans (600-700) | Body: Inter (400-500) | Code: JetBrains Mono
        ========================================================================== */
     :root {
-      --bg-page: #FAF8F5;
-      --bg-card: rgba(255, 255, 255, 0.94);
-      --bg-card-subtle: #F3F0EA;
-      --border-card: rgba(31, 36, 45, 0.10);
-      --border-hover: rgba(31, 36, 45, 0.22);
+      --bg-page: #FFF0DC;
+      --bg-card: rgba(255, 249, 240, 0.96);
+      --bg-card-subtle: #F5E1C8;
+      --border-card: rgba(121, 11, 19, 0.14);
+      --border-hover: rgba(121, 11, 19, 0.28);
 
-      --text-main: #1F242D;
-      --text-secondary: #434B57;
-      --text-muted: #6E7785;
+      --text-main: #2A1215;
+      --text-secondary: #522C30;
+      --text-muted: #7A5458;
 
-      --accent-dijkstra: #C84B31;
+      --accent-dijkstra: #790B13;
       --accent-floyd: #0F4C5C;
-      --accent-success: #1E6F5C;
-      --accent-active: #B4690E;
-      --accent-danger: #A61C3C;
+      --accent-success: #1B664E;
+      --accent-active: #914E07;
+      --accent-danger: #B91C1C;
 
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --shadow-soft: 0 2px 6px rgba(31, 36, 45, 0.04), 0 12px 28px -12px rgba(31, 36, 45, 0.10);
-      --shadow-hover: 0 6px 14px rgba(31, 36, 45, 0.06), 0 18px 36px -14px rgba(31, 36, 45, 0.14);
+      --shadow-soft: 0 2px 6px rgba(42, 18, 21, 0.05), 0 12px 28px -12px rgba(121, 11, 19, 0.10);
+      --shadow-hover: 0 6px 14px rgba(42, 18, 21, 0.07), 0 18px 36px -14px rgba(121, 11, 19, 0.16);
 
       --font-head: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -212,11 +212,11 @@
     p code, li code, td code, .spec-card code, .bento-box code {
       font-family: var(--font-mono);
       font-weight: 500;
-      color: #9E3620;
-      background-color: #FDF3F0;
+      color: #790B13;
+      background-color: #FBF0EC;
       padding: 0.08rem 0.42rem;
       border-radius: 0.375rem;
-      border: 1px solid rgba(200, 75, 49, 0.2);
+      border: 1px solid rgba(121, 11, 19, 0.22);
       font-size: 0.88em;
     }
 
@@ -225,7 +225,7 @@
       font-variant-ligatures: none;
     }
 
-    /* Subtle Warm Ambient Mesh */
+    /* Subtle Warm Cream & Burgundy Ambient Mesh */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -233,9 +233,9 @@
       z-index: 0;
       overflow: hidden;
       background:
-        radial-gradient(45% 50% at 10% 8%, rgba(200, 75, 49, 0.065), transparent 70%),
-        radial-gradient(45% 50% at 90% 92%, rgba(15, 76, 92, 0.07), transparent 70%),
-        radial-gradient(35% 40% at 85% 12%, rgba(30, 111, 92, 0.045), transparent 70%),
+        radial-gradient(48% 54% at 8% 6%, rgba(121, 11, 19, 0.085), transparent 70%),
+        radial-gradient(44% 50% at 92% 94%, rgba(15, 76, 92, 0.065), transparent 70%),
+        radial-gradient(38% 42% at 88% 10%, rgba(121, 11, 19, 0.05), transparent 70%),
         var(--bg-page);
     }
 
@@ -350,13 +350,13 @@
     }
 
     @keyframes cellFlashGreen {
-      0% { background-color: #84CCB9; transform: scale(1.04); }
-      100% { background-color: #D6F0E8; transform: scale(1); }
+      0% { background-color: #7AC0A3; transform: scale(1.04); }
+      100% { background-color: #D3ECE0; transform: scale(1); }
     }
 
     @keyframes cellFlashAmber {
-      0% { background-color: #EBC478; transform: scale(1.04); }
-      100% { background-color: #FDEFD2; transform: scale(1); }
+      0% { background-color: #E4B864; transform: scale(1.04); }
+      100% { background-color: #FAEBCE; transform: scale(1); }
     }
 
     .cell-flash-green {
@@ -410,7 +410,7 @@
 
     .slide-title em {
       font-style: normal;
-      background: linear-gradient(135deg, #C84B31 0%, #0F4C5C 58%, #1E6F5C 100%);
+      background: linear-gradient(135deg, #790B13 0%, #A82832 52%, #0F4C5C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -458,29 +458,29 @@
     }
 
     .spec-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 249, 240, 0.97);
       border: 1px solid var(--border-card);
-      border-left: 3.5px solid #D6D1C7;
+      border-left: 3.5px solid #D8B698;
       border-radius: 1.05rem;
       padding: 1.05rem 1.35rem;
-      box-shadow: 0 2px 10px rgba(31, 36, 45, 0.03);
+      box-shadow: 0 2px 10px rgba(42, 18, 21, 0.04);
       transition: transform 0.24s var(--ease-spring), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
       min-width: 0;
     }
 
     .spec-card:hover {
-      border-color: rgba(31, 36, 45, 0.18);
+      border-color: rgba(121, 11, 19, 0.24);
       border-left-color: var(--accent-dijkstra);
       transform: translateX(3px);
       box-shadow: var(--shadow-soft);
     }
 
     .spec-card.code-card-active {
-      border-color: rgba(15, 76, 92, 0.35);
-      border-left-color: #0F4C5C;
-      background: #FFFFFF;
+      border-color: rgba(121, 11, 19, 0.36);
+      border-left-color: #790B13;
+      background: #FFFDF9;
       transform: translateX(5px);
-      box-shadow: 0 8px 24px -8px rgba(15, 76, 92, 0.22);
+      box-shadow: 0 8px 24px -8px rgba(121, 11, 19, 0.22);
     }
 
     .spec-badge {
@@ -504,10 +504,10 @@
        Code Window with Numbered Lines & Interactive Block Highlighting
        ========================================================================== */
     .terminal-window {
-      background: #1C1F26;
-      border: 1px solid #303642;
+      background: #1D1416;
+      border: 1px solid #3D282C;
       border-radius: 1.15rem;
-      box-shadow: 0 18px 38px -12px rgba(24, 28, 36, 0.22);
+      box-shadow: 0 18px 38px -12px rgba(42, 18, 21, 0.26);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -517,6 +517,7 @@
     }
 
     .terminal-window pre {
+      position: relative;
       flex: 1 1 0%;
       min-width: 0;
       min-height: 0;
@@ -527,10 +528,10 @@
 
     .cw-pre {
       margin: 0;
-      padding: 0.85rem 0;
+      padding: 0.6rem 0;
       font-family: var(--font-mono) !important;
-      font-size: 13px;
-      line-height: 1.56;
+      font-size: 12.3px;
+      line-height: 1.38;
       color: #E2E8F0;
       tab-size: 4;
     }
@@ -602,22 +603,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 249, 240, 0.85);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(31, 36, 45, 0.14);
-      color: #555E6B;
-      opacity: 0.45;
+      border: 1px solid rgba(121, 11, 19, 0.18);
+      color: #643E42;
+      opacity: 0.55;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(31, 36, 45, 0.08);
+      box-shadow: 0 4px 12px rgba(42, 18, 21, 0.08);
       transition: opacity 0.2s ease, transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
     }
 
     .fullscreen-fab:hover,
     .fullscreen-fab:focus-visible {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.98);
-      color: var(--text-main);
+      background: #FFF9F0;
+      color: var(--accent-dijkstra);
       transform: scale(1.06);
       outline: none;
     }
@@ -628,7 +629,7 @@
     .bar-btn {
       background: transparent;
       border: none;
-      color: #555E6B;
+      color: #643E42;
       cursor: pointer;
       padding: 0.45rem;
       border-radius: 9999px;
@@ -640,7 +641,7 @@
 
     .bar-btn:hover {
       color: var(--text-main);
-      background: #F3F0EA;
+      background: #F5E1C8;
     }
 
     .timeline-drawer {
@@ -649,14 +650,14 @@
       right: -440px;
       width: 420px;
       height: 100vh;
-      background: rgba(255, 255, 255, 0.98);
+      background: rgba(255, 249, 240, 0.98);
       backdrop-filter: blur(24px);
       border-left: 1px solid var(--border-card);
       z-index: 200;
       display: flex;
       flex-direction: column;
       transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: -20px 0 50px rgba(31, 36, 45, 0.12);
+      box-shadow: -20px 0 50px rgba(42, 18, 21, 0.14);
     }
 
     .timeline-drawer.open { right: 0; }
@@ -664,7 +665,7 @@
     .timeline-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 36, 45, 0.35);
+      background: rgba(42, 18, 21, 0.38);
       backdrop-filter: blur(4px);
       z-index: 190;
       opacity: 0;
@@ -689,25 +690,25 @@
     }
 
     .timeline-item:hover {
-      background: #F3F0EA;
+      background: #F5E1C8;
       border-color: var(--border-card);
     }
 
     .timeline-item.active {
-      background: #FDF3F0;
-      border-color: #F5D0C5;
+      background: #FBF0EC;
+      border-color: #E8BBB3;
     }
 
     .timeline-item.active .timeline-num {
-      background: #C84B31;
-      color: #FFFFFF;
+      background: #790B13;
+      color: #FFF0DC;
       font-weight: 600;
     }
 
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(31, 36, 45, 0.38);
+      background: rgba(42, 18, 21, 0.42);
       backdrop-filter: blur(6px);
       z-index: 300;
       display: flex;
@@ -726,11 +727,11 @@
     .modal-card {
       width: 90%;
       max-width: 560px;
-      background: #FFFFFF;
+      background: #FFF9F0;
       border: 1px solid var(--border-card);
       border-radius: 1.5rem;
       padding: 2rem;
-      box-shadow: 0 25px 60px -15px rgba(31, 36, 45, 0.2);
+      box-shadow: 0 25px 60px -15px rgba(42, 18, 21, 0.24);
       transform: scale(0.95);
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -749,23 +750,23 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
-      background: #F3F0EA;
-      border: 1px solid #D6D1C7;
+      background: #F5E1C8;
+      border: 1px solid #D8B698;
       border-radius: 0.45rem;
       color: var(--text-main);
-      box-shadow: 0 1px 0 1px #E6E1D6;
+      box-shadow: 0 1px 0 1px #E8CEB0;
     }
 
     .svg-label-protected {
       paint-order: stroke fill;
-      stroke: #FFFFFF;
+      stroke: #FFF9F0;
       stroke-width: 8px;
       stroke-linejoin: round;
     }
 
     .katex {
-      color: #0F4C5C !important;
-      font-size: 1.1em;
+      color: inherit;
+      font-size: 1.08em;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -788,7 +789,7 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1600x900 VIEWPORT-FIT SCALED SLIDE DECK CONTAINER (20 SLIDES)
+       1600x900 VIEWPORT-FIT SCALED SLIDE DECK CONTAINER (21 SLIDES)
        ========================================================================= -->
   <div class="deck-viewport" id="deck-viewport">
     <main class="slide-deck" id="slide-deck">
@@ -811,7 +812,7 @@
             Nguyễn Tiến Hợi &bull; Nguyễn Quang Huy &bull; Nguyễn Quang Hưng
           </p>
 
-          <button id="hero-start-btn" class="reveal-item pill-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base shadow-lg shadow-blue-600/20 hover:scale-[1.03]">
+          <button id="hero-start-btn" class="reveal-item pill-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-slate-50 font-semibold text-base shadow-lg shadow-blue-600/25 hover:scale-[1.03]">
             <span>Bắt đầu Bài Thuyết trình</span>
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
@@ -845,70 +846,70 @@
               <div>
                 <span class="text-xs font-semibold text-blue-600 block mb-2">PHẦN 02 • DIJKSTRA</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">Thuật toán Dijkstra (SSSP)</h3>
-                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán 1 nguồn, nới lỏng cạnh, <code>IndexMinPQ</code>, mô phỏng 5 đỉnh và lớp <code>DijkstraSP</code>.</p>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán 1 nguồn, nới lỏng cạnh, <code>Min-Heap</code>, mô phỏng 5 đỉnh, lớp <code>DijkstraSP</code> &amp; độ phức tạp (mở rộng <code>IndexMinPQ</code>).</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 4 – 8</span>
+                <span class="font-medium text-slate-700">Slide 4 – 9</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(9)">
+            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(10)">
               <div>
                 <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 03 • FLOYD-WARSHALL</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Floyd-Warshall (APSP)</h3>
-                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán mọi cặp đỉnh, quy hoạch động trung gian $k$, tối ưu In-place, mô phỏng &amp; lớp <code>FloydWarshall</code>.</p>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán mọi cặp đỉnh, quy hoạch động trung gian $k$, tối ưu In-place, mô phỏng, lớp <code>FloydWarshall</code> &amp; độ phức tạp $\Theta(V^3)$.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 9 – 13</span>
+                <span class="font-medium text-slate-700">Slide 10 – 15</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(14)">
+            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(16)">
               <div>
                 <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 04 • ĐỐI CHIẾU</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors">Đối chiếu &amp; Chạy thực tế</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">So sánh đặc trưng và Console Output đồng nhất tuyệt đối giữa <code>DijkstraSP</code> &amp; <code>FloydWarshall</code>.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 14</span>
+                <span class="font-medium text-slate-700">Slide 16</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-amber-300 group" onclick="goToSlide(15)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-amber-300 group" onclick="goToSlide(17)">
               <div>
-                <span class="text-xs font-semibold text-amber-600 block mb-2">PHẦN 05 • HIỆU NĂNG</span>
-                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-amber-600 transition-colors">Thời gian, RAM &amp; CPU Cache</h3>
-                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Phân tích Best/Average/Worst trên đồ thị thưa &amp; dày, bộ nhớ và hiệu ứng Cache Locality.</p>
+                <span class="text-xs font-semibold text-amber-600 block mb-2">PHẦN 05 • BỘ NHỚ &amp; PHẦN CỨNG</span>
+                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-amber-600 transition-colors">Không gian &amp; CPU Cache</h3>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">So sánh độ phức tạp bộ nhớ $O(V + E)$ vs. $O(V^2)$ và hiệu ứng CPU Cache Locality trên ma trận vs. Heap.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 15 – 16</span>
+                <span class="font-medium text-slate-700">Slide 17</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-amber-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(17)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(18)">
               <div>
                 <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 06 • ỨNG DỤNG</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors">Bài toán Thực tế &amp; LeetCode</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Điều phối xe cấp cứu thời gian thực (LC 743) &amp; bài toán chuẩn LeetCode 1334 (Find the City).</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 17 – 18</span>
+                <span class="font-medium text-slate-700">Slide 18 – 19</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(19)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(20)">
               <div>
                 <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 07 • TỔNG KẾT</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Mở rộng &amp; Kết luận</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Định tuyến bản đồ lớn (A*, CH, MLD), so sánh 5 thuật toán kinh điển và cẩm nang chọn thuật toán.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 19 – 20</span>
+                <span class="font-medium text-slate-700">Slide 20 – 21</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
@@ -1033,41 +1034,41 @@
                 <svg viewBox="0 0 540 380" class="w-full flex-1 min-h-0 max-h-[520px]">
                   <defs>
                     <marker id="s4-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#C84B31" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
                     </marker>
                   </defs>
 
-                  <line x1="245" y1="104" x2="173" y2="173" stroke="#C84B31" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
-                  <line x1="295" y1="104" x2="367" y2="173" stroke="#C84B31" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
-                  <line x1="137" y1="220" x2="103" y2="285" stroke="#C84B31" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="163" y1="220" x2="197" y2="285" stroke="#C84B31" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="377" y1="220" x2="343" y2="285" stroke="#C84B31" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="403" y1="220" x2="437" y2="285" stroke="#C84B31" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="245" y1="104" x2="173" y2="173" stroke="#790B13" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
+                  <line x1="295" y1="104" x2="367" y2="173" stroke="#790B13" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
+                  <line x1="137" y1="220" x2="103" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="163" y1="220" x2="197" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="377" y1="220" x2="343" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="403" y1="220" x2="437" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
 
-                  <rect x="180" y="14" width="180" height="28" rx="14" fill="#FDF3F0" stroke="#F5D0C5" stroke-width="1.5" />
-                  <text x="270" y="33" fill="#A83820" font-size="13" font-weight="600" text-anchor="middle">Nguồn (dist = 0)</text>
+                  <rect x="180" y="14" width="180" height="28" rx="14" fill="#FBF0EC" stroke="#E8BBB3" stroke-width="1.5" />
+                  <text x="270" y="33" fill="#61090F" font-size="13" font-weight="600" text-anchor="middle">Nguồn (dist = 0)</text>
 
-                  <circle cx="270" cy="80" r="42" fill="none" stroke="#C84B31" stroke-width="2" class="node-ripple" />
-                  <circle cx="270" cy="80" r="34" fill="#C84B31" stroke="#872B18" stroke-width="3.5" />
-                  <text x="270" y="87" fill="#FFFFFF" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
+                  <circle cx="270" cy="80" r="42" fill="none" stroke="#790B13" stroke-width="2" class="node-ripple" />
+                  <circle cx="270" cy="80" r="34" fill="#790B13" stroke="#4B070B" stroke-width="3.5" />
+                  <text x="270" y="87" fill="#FFF0DC" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
 
-                  <circle cx="150" cy="195" r="28" fill="#FDF3F0" stroke="#C84B31" stroke-width="3" />
-                  <text x="150" y="202" fill="#872B18" font-weight="600" font-size="16" text-anchor="middle">v1</text>
+                  <circle cx="150" cy="195" r="28" fill="#FBF0EC" stroke="#790B13" stroke-width="3" />
+                  <text x="150" y="202" fill="#4B070B" font-weight="600" font-size="16" text-anchor="middle">v1</text>
 
-                  <circle cx="390" cy="195" r="28" fill="#FDF3F0" stroke="#C84B31" stroke-width="3" />
-                  <text x="390" y="202" fill="#872B18" font-weight="600" font-size="16" text-anchor="middle">v2</text>
+                  <circle cx="390" cy="195" r="28" fill="#FBF0EC" stroke="#790B13" stroke-width="3" />
+                  <text x="390" y="202" fill="#4B070B" font-weight="600" font-size="16" text-anchor="middle">v2</text>
 
-                  <circle cx="90" cy="310" r="24" fill="#FFFFFF" stroke="#6E7785" stroke-width="2.8" />
-                  <text x="90" y="316" fill="#434B57" font-weight="600" font-size="15" text-anchor="middle">u1</text>
+                  <circle cx="90" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
+                  <text x="90" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u1</text>
 
-                  <circle cx="210" cy="310" r="24" fill="#FFFFFF" stroke="#6E7785" stroke-width="2.8" />
-                  <text x="210" y="316" fill="#434B57" font-weight="600" font-size="15" text-anchor="middle">u2</text>
+                  <circle cx="210" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
+                  <text x="210" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u2</text>
 
-                  <circle cx="330" cy="310" r="24" fill="#FFFFFF" stroke="#6E7785" stroke-width="2.8" />
-                  <text x="330" y="316" fill="#434B57" font-weight="600" font-size="15" text-anchor="middle">u3</text>
+                  <circle cx="330" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
+                  <text x="330" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u3</text>
 
-                  <circle cx="450" cy="310" r="24" fill="#FFFFFF" stroke="#6E7785" stroke-width="2.8" />
-                  <text x="450" y="316" fill="#434B57" font-weight="600" font-size="15" text-anchor="middle">u4</text>
+                  <circle cx="450" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
+                  <text x="450" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u4</text>
                 </svg>
 
                 <div class="w-full text-center p-3 rounded-xl bg-slate-100 text-sm font-medium text-slate-700 shrink-0">
@@ -1131,49 +1132,49 @@
                 <svg id="s5-relax-svg" viewBox="0 0 560 360" class="w-full flex-1 min-h-0 max-h-[500px]">
                   <defs>
                     <marker id="s5-arrow-blue" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#C84B31" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
                     </marker>
                     <marker id="s5-arrow-green" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#1E6F5C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
                     </marker>
                     <marker id="s5-arrow-red" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#A61C3C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#B91C1C" />
                     </marker>
                     <marker id="s5-arrow-muted" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#A8A29E" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#A58077" />
                     </marker>
                   </defs>
 
                   <!-- Edge s -> u -->
-                  <line x1="142" y1="95" x2="415" y2="95" stroke="#C84B31" stroke-width="4" marker-end="url(#s5-arrow-blue)" />
-                  <rect x="230" y="54" width="100" height="28" rx="8" fill="#FFFFFF" stroke="#F5D0C5" stroke-width="1.5" />
-                  <text x="280" y="73" fill="#A83820" font-size="14" font-weight="600" text-anchor="middle">dist[u] = 3</text>
+                  <line x1="142" y1="95" x2="415" y2="95" stroke="#790B13" stroke-width="4" marker-end="url(#s5-arrow-blue)" />
+                  <rect x="230" y="54" width="100" height="28" rx="8" fill="#FFF9F0" stroke="#E8BBB3" stroke-width="1.5" />
+                  <text x="280" y="73" fill="#61090F" font-size="14" font-weight="600" text-anchor="middle">dist[u] = 3</text>
 
                   <!-- Old Path s -> v -->
-                  <line id="s5-old-edge" x1="134" y1="116" x2="253" y2="217" stroke="#A61C3C" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" marker-end="url(#s5-arrow-red)" />
-                  <rect id="s5-old-box" x="45" y="166" width="128" height="28" rx="8" fill="#FDF2F4" stroke="#F5C2CE" stroke-width="1.5" />
-                  <text id="s5-old-text" x="109" y="185" fill="#8A1430" font-size="14" font-weight="600" text-anchor="middle">Đường cũ = 9</text>
+                  <line id="s5-old-edge" x1="134" y1="116" x2="253" y2="217" stroke="#B91C1C" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" marker-end="url(#s5-arrow-red)" />
+                  <rect id="s5-old-box" x="45" y="166" width="128" height="28" rx="8" fill="#FEF1F1" stroke="#F8BDBD" stroke-width="1.5" />
+                  <text id="s5-old-text" x="109" y="185" fill="#991B1B" font-size="14" font-weight="600" text-anchor="middle">Đường cũ = 9</text>
 
                   <!-- Relaxation Candidate u -> v -->
-                  <line id="s5-new-edge" x1="426" y1="116" x2="307" y2="217" stroke="#A8A29E" stroke-width="3" marker-end="url(#s5-arrow-muted)" />
-                  <rect id="s5-new-box" x="385" y="166" width="115" height="28" rx="8" fill="#FFFFFF" stroke="#D6D1C7" stroke-width="1.5" />
-                  <text id="s5-new-text" x="442" y="185" fill="#555E6B" font-size="14" font-weight="600" text-anchor="middle">w(u, v) = 4</text>
+                  <line id="s5-new-edge" x1="426" y1="116" x2="307" y2="217" stroke="#A58077" stroke-width="3" marker-end="url(#s5-arrow-muted)" />
+                  <rect id="s5-new-box" x="385" y="166" width="115" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
+                  <text id="s5-new-text" x="442" y="185" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">w(u, v) = 4</text>
 
                   <!-- Nodes -->
-                  <circle cx="110" cy="95" r="32" fill="#C84B31" stroke="#872B18" stroke-width="3.5" />
-                  <text x="110" y="102" fill="#FFFFFF" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
+                  <circle cx="110" cy="95" r="32" fill="#790B13" stroke="#4B070B" stroke-width="3.5" />
+                  <text x="110" y="102" fill="#FFF0DC" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
 
-                  <circle id="s5-ripple-u" cx="450" cy="95" r="38" fill="none" stroke="#C84B31" stroke-width="2" class="hidden" />
-                  <circle cx="450" cy="95" r="32" fill="#FDF3F0" stroke="#C84B31" stroke-width="3.5" />
-                  <text x="450" y="102" fill="#872B18" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">u</text>
+                  <circle id="s5-ripple-u" cx="450" cy="95" r="38" fill="none" stroke="#790B13" stroke-width="2" class="hidden" />
+                  <circle cx="450" cy="95" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.5" />
+                  <text x="450" y="102" fill="#4B070B" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">u</text>
 
-                  <circle id="s5-ripple-v" cx="280" cy="240" r="38" fill="none" stroke="#1E6F5C" stroke-width="2.5" class="hidden" />
-                  <circle id="s5-node-v" cx="280" cy="240" r="32" fill="#FDF2F4" stroke="#A61C3C" stroke-width="3.5" />
-                  <text id="s5-node-v-text" x="280" y="247" fill="#8A1430" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">v</text>
+                  <circle id="s5-ripple-v" cx="280" cy="240" r="38" fill="none" stroke="#1B664E" stroke-width="2.5" class="hidden" />
+                  <circle id="s5-node-v" cx="280" cy="240" r="32" fill="#FEF1F1" stroke="#B91C1C" stroke-width="3.5" />
+                  <text id="s5-node-v-text" x="280" y="247" fill="#991B1B" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">v</text>
 
                   <!-- Result Pill -->
-                  <rect id="s5-result-bg" x="110" y="298" width="340" height="40" rx="12" fill="#F3F0EA" stroke="#D6D1C7" stroke-width="1.5" />
-                  <text id="s5-result-txt" x="280" y="323" fill="#434B57" font-size="14" font-weight="600" text-anchor="middle">Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"</text>
+                  <rect id="s5-result-bg" x="110" y="298" width="340" height="40" rx="12" fill="#F5E1C8" stroke="#D8B698" stroke-width="1.5" />
+                  <text id="s5-result-txt" x="280" y="323" fill="#522C30" font-size="14" font-weight="600" text-anchor="middle">Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"</text>
                 </svg>
 
                 <div id="s5-caption" class="w-full text-center p-2.5 rounded-xl bg-slate-100 text-sm font-medium text-slate-700 shrink-0">
@@ -1186,33 +1187,33 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 6 (#6) - HÀNG ĐỢI ĐỊNH CHỈ MỤC IndexMinPQ (SÚC TÍCH, 1 SLIDE DUY NHẤT)
+           SLIDE 6 (#6) - HÀNG ĐỢI ƯU TIÊN MIN-HEAP & LAZY DELETION
            =================================================================== -->
       <section class="slide" id="slide-6" data-slide="6">
         <div class="slide-container">
           <header class="slide-header">
-            <h2 class="slide-title">Hàng đợi Định chỉ mục: <em>IndexMinPQ</em></h2>
+            <h2 class="slide-title">Hàng đợi Ưu tiên: <em>Min-Heap &amp; Lazy Deletion</em></h2>
           </header>
 
           <div class="slide-body-grid">
             <div class="slide-col gap-5">
               <div class="flex flex-col gap-5 my-auto">
                 <div class="spec-card border-blue-200 bg-blue-50/40">
-                  <span class="spec-badge bg-blue-600 text-white self-start">VAI TRÒ SO VỚI MIN-HEAP THÔNG THƯỜNG</span>
+                  <span class="spec-badge bg-blue-600 text-white self-start">VÌ SAO CHỌN MIN-HEAP THAY CHO MẢNG PHẲNG?</span>
                   <p class="spec-text font-medium text-slate-800 mt-1">
-                    Min-Heap thường không tìm nhanh được vị trí đỉnh <strong>v</strong> để sửa khóa, buộc phải đẩy thêm bản sao rác (<em>Lazy Deletion</em>) khiến kích thước heap phình tới <strong>O(E)</strong>.
+                    Dùng mảng phẳng để tìm đỉnh nhỏ nhất tốn <strong>O(V)</strong> ở mỗi bước lặp, đẩy tổng chi phí lên <strong>O(V<sup>2</sup>)</strong>.
                   </p>
                   <p class="text-base text-slate-700 mt-2.5 leading-relaxed">
-                    <strong>IndexMinPQ</strong> gắn chỉ số cố định cho từng đỉnh <code>0..V-1</code>: cập nhật khoảng cách <strong>trực tiếp tại chỗ</strong>, giữ dung lượng heap luôn <strong>≤ V</strong> và không sinh đỉnh rác.
+                    <strong>Binary Min-Heap</strong> (<code>heapq</code> trong Python) giữ phần tử có <code>dist</code> nhỏ nhất luôn ở gốc cây: thao tác thêm và rút phần tử chỉ tốn <strong>O(log n)</strong>, cài đặt cực gọn và được tối ưu bằng C-Extension.
                   </p>
                 </div>
 
                 <div class="spec-card border-indigo-200 bg-indigo-50/40">
-                  <span class="spec-badge bg-indigo-600 text-white self-start">CẤU TRÚC CỐT LÕI: 3 MẢNG ĐỒNG BỘ</span>
+                  <span class="spec-badge bg-indigo-600 text-white self-start">CƠ CHẾ ĐẨY BẢN SAO &amp; KỸ THUẬT LAZY DELETION</span>
                   <div class="mt-2 space-y-2.5 text-base text-slate-700">
-                    <div>• <code>keys[i]</code>: Lưu độ ưu tiên (khoảng cách ngắn nhất tạm thời) của đỉnh <strong>i</strong>.</div>
-                    <div>• <code>pq[k]</code>: Binary Heap (1-indexed) lưu chỉ số đỉnh theo trật tự Min-Heap.</div>
-                    <div>• <code>qp[i]</code>: Chỉ mục ngược lưu vị trí của đỉnh <strong>i</strong> trong <code>pq</code> (<code>qp[pq[k]] = k</code>, hoặc <code>-1</code> nếu vắng mặt) ➔ kiểm tra <code>contains(i)</code> trong <strong>O(1)</strong>.</div>
+                    <div>• Min-Heap chuẩn lưu cặp <code>(dist, v)</code> nhưng <strong>không sửa khóa tại chỗ</strong> được khi <code>v</code> đã có trong Heap.</div>
+                    <div>• Khi nới lỏng tìm thấy đường ngắn hơn, ta chỉ việc <strong>đẩy cặp mới</strong> <code>(new_dist, v)</code> vào Heap (chấp nhận tạm giữ bản cũ).</div>
+                    <div>• Khi <code>heappop()</code> rút <code>(d, v)</code>, kiểm tra <code>if d &gt; _dist_to[v]: continue</code> trong <strong>O(1)</strong> để bỏ qua bản ghi cũ lỗi thời.</div>
                   </div>
                 </div>
               </div>
@@ -1220,39 +1221,35 @@
 
             <div class="slide-col">
               <div class="bento-box p-6 h-full flex flex-col justify-between">
-                <span class="text-sm text-slate-500 font-semibold uppercase">3 THAO TÁC CHÍNH TRONG O(log V)</span>
+                <span class="text-sm text-slate-500 font-semibold uppercase">3 BƯỚC VẬN HÀNH MIN-HEAP + LAZY DELETION</span>
 
                 <div class="flex-1 flex flex-col justify-center gap-4 my-3">
                   <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-4">
                     <div>
-                      <span class="text-xs text-blue-700 font-semibold block mb-1">1. CHÈN ĐỈNH MỚI VÀO HÀNG ĐỢI</span>
-                      <div class="text-lg font-semibold text-slate-900"><code>insert(i, key)</code></div>
-                      <p class="text-sm text-slate-700 mt-1">Đặt đỉnh <code>i</code> vào cuối heap, gán <code>keys[i] = key</code> rồi đẩy lên qua <code>_swim()</code>.</p>
+                      <span class="text-xs text-blue-700 font-semibold block mb-1">1. ĐẨY CẶP MỚI KHI NỚI LỎNG THÀNH CÔNG</span>
+                      <div class="text-lg font-semibold text-slate-900"><code>heapq.heappush(pq, (new_dist, w))</code></div>
+                      <p class="text-sm text-slate-700 mt-1">Ví dụ: tìm thấy <code>A→C→B = 3.0 &lt; 5.0</code> ➔ Đẩy <code>(3.0, B)</code> vào Heap; bản cũ <code>(5.0, B)</code> tạm nằm lại.</p>
                     </div>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shrink-0">O(log V)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shrink-0">O(log E)</span>
                   </div>
 
                   <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-4">
                     <div>
                       <span class="text-xs text-emerald-700 font-semibold block mb-1">2. RÚT ĐỈNH CÓ KHOẢNG CÁCH NHỎ NHẤT</span>
-                      <div class="text-lg font-semibold text-slate-900"><code>del_min()</code></div>
-                      <p class="text-sm text-slate-700 mt-1">Lấy gốc <code>pq[1]</code>, đưa phần tử cuối lên đầu, gọi <code>_sink(1)</code> và đặt <code>qp[min] = -1</code>.</p>
+                      <div class="text-lg font-semibold text-slate-900"><code>dist_v, v = heapq.heappop(pq)</code></div>
+                      <p class="text-sm text-slate-700 mt-1">Giá trị nhỏ hơn <code>(3.0, B)</code> luôn trồi lên gốc và được rút ra chốt trước (<code>3.0 == _dist_to[B]</code>).</p>
                     </div>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0">O(log V)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0">O(log E)</span>
                   </div>
 
                   <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-4">
                     <div>
-                      <span class="text-xs text-amber-800 font-semibold block mb-1">3. CẬP NHẬT TRỰC TIẾP KHI NỚI LỎNG THÀNH CÔNG</span>
-                      <div class="text-lg font-semibold text-slate-900"><code>decrease_key(i, key)</code></div>
-                      <p class="text-sm text-slate-700 mt-1">Ghi đè <code>keys[i] = key</code> rồi gọi <code>_swim(qp[i])</code> ngay tại chỗ — không tạo bản sao thừa.</p>
+                      <span class="text-xs text-amber-800 font-semibold block mb-1">3. LỌC BỎ BẢN SAO LỖI THỜI (LAZY DELETION)</span>
+                      <div class="text-lg font-semibold text-slate-900"><code>if dist_v &gt; _dist_to[v]: continue</code></div>
+                      <p class="text-sm text-slate-700 mt-1">Khi <code>(5.0, B)</code> bị rút ra sau đó, thấy <code>5.0 &gt; 3.0</code> ➔ Bỏ qua ngay lập tức, không duyệt lại cạnh kề.</p>
                     </div>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-semibold shrink-0">O(log V)</span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-semibold shrink-0">O(1)</span>
                   </div>
-                </div>
-
-                <div class="w-full text-center p-3 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-700 shrink-0">
-                  Kết hợp với <code>DijkstraSP</code>: Tổng chi phí <strong>O((V + E) log V)</strong> với bộ nhớ hàng đợi cố định <strong>O(V)</strong>
                 </div>
               </div>
             </div>
@@ -1261,19 +1258,19 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 7 (#7) - MÔ PHỎNG TƯƠNG TÁC: DIJKSTRASP & INDEXMINPQ
+           SLIDE 7 (#7) - MÔ PHỎNG TƯƠNG TÁC: DIJKSTRASP & MIN-HEAP (9 BƯỚC)
            =================================================================== -->
       <section class="slide" id="slide-7" data-slide="7">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
-              <h2 class="slide-title">Minh họa từng bước: <em>DijkstraSP &amp; IndexMinPQ trên Đồ thị 5 Đỉnh</em></h2>
+              <h2 class="slide-title">Minh họa từng bước: <em>DijkstraSP &amp; Min-Heap trên Đồ thị 5 Đỉnh</em></h2>
             </div>
             <div class="flex items-center gap-2 text-sm shrink-0">
               <div id="s7-step-pills" class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
                 <!-- Clickable step pills generated by JS -->
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm font-semibold text-blue-700">Bước: <span id="s7-step-indicator">0 / 5</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm font-semibold text-blue-700">Bước: <span id="s7-step-indicator">0 / 8</span></span>
             </div>
           </header>
 
@@ -1288,13 +1285,13 @@
                 <svg id="s7-graph-svg" viewBox="0 0 900 480" class="w-full h-full max-h-[490px]">
                   <defs>
                     <marker id="s7-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#6E7785" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
                     </marker>
                     <marker id="s7-arrowhead-active" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#1E6F5C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
                     </marker>
                     <marker id="s7-arrowhead-amber" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#B4690E" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#914E07" />
                     </marker>
                   </defs>
                   <g id="s7-edges-layer"></g>
@@ -1322,8 +1319,8 @@
               </div>
 
               <div class="flex items-center justify-center gap-5 text-xs text-slate-600 font-medium pt-1.5 shrink-0">
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Trong IndexMinPQ</span>
-                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> decrease_key</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Trong Min-Heap</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Đẩy bản mới / Lazy Skip</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Đã chốt tối ưu</span>
               </div>
             </div>
@@ -1335,14 +1332,14 @@
                   <span id="s7-action-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">KHỞI TẠO</span>
                 </div>
                 <p id="s7-desc-text" class="text-base text-slate-800 leading-relaxed min-h-[52px]">
-                  Bước 0: Khởi tạo nguồn s = A (đỉnh 0): gán _dist_to[A] = 0.0, gọi pq.insert(A, 0.0).
+                  Bước 0: Khởi tạo nguồn s = A (đỉnh 0): gán _dist_to[A] = 0.0, đẩy (0.0, A) vào Min-Heap.
                 </p>
               </div>
 
               <div class="bento-box p-4">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs text-slate-500 font-semibold block">HÀNG ĐỢI ĐỊNH CHỈ MỤC (INDEXMINPQ):</span>
-                  <span class="text-xs text-slate-500 font-medium code-font-only">qp[i] != -1</span>
+                  <span class="text-xs text-slate-500 font-semibold block">HÀNG ĐỢI ƯU TIÊN (MIN-HEAP):</span>
+                  <span class="text-xs text-slate-500 font-medium code-font-only">if d &gt; _dist_to[v]: skip</span>
                 </div>
                 <div id="s7-heap-container" class="flex flex-wrap gap-2 min-h-[44px] p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm items-center"></div>
               </div>
@@ -1391,13 +1388,13 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 8 (#8) - CÀI ĐẶT PYTHON: LỚP DijkstraSP (ĐỘC LẬP, INTERACTIVE CODE HIGHLIGHT)
+           SLIDE 8 (#8) - CÀI ĐẶT PYTHON: LỚP DijkstraSP (MIN-HEAP + LAZY DELETION)
            =================================================================== -->
       <section class="slide" id="slide-8" data-slide="8">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
-              <h2 class="slide-title">Cài đặt bằng Python: <em>Lớp DijkstraSP</em></h2>
+              <h2 class="slide-title">Cài đặt bằng Python: <em>Lớp DijkstraSP (Min-Heap)</em></h2>
             </div>
           </header>
 
@@ -1411,29 +1408,29 @@
                     <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                     <span class="ml-2 font-medium text-white code-font-only">class DijkstraSP</span>
                   </div>
-                  <span id="s8-code-badge" class="text-xs text-blue-300 font-medium">EdgeWeightedDigraph + IndexMinPQ</span>
+                  <span id="s8-code-badge" class="text-xs text-blue-300 font-medium">EdgeWeightedDigraph + heapq Min-Heap</span>
                 </div>
                 <pre id="s8-code-pre" class="flex-1 overflow-auto"><div id="s8-code-view" class="cw-pre"></div></pre>
               </div>
             </div>
 
             <div class="slide-col gap-4 justify-between" id="s8-explain-cards">
-              <div class="spec-card border-blue-200 bg-blue-50/40 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="2-14" data-label="Dòng 2–14: Khởi tạo & Vòng lặp chính">
-                <span class="spec-badge bg-blue-600 text-white self-start">1. KHỞI TẠO &amp; VÒNG LẶP THAM LAM (Dòng 2–14)</span>
+              <div class="spec-card border-blue-200 bg-blue-50/40 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="4-18" data-label="Dòng 4–18: Khởi tạo & Lazy Deletion">
+                <span class="spec-badge bg-blue-600 text-white self-start">1. KHỞI TẠO &amp; BỘ LỌC LAZY DELETION (Dòng 4–18)</span>
                 <p class="spec-text font-medium text-slate-800 mt-1">
-                  Khởi tạo <code>_dist_to</code> (vô cùng), <code>_edge_to</code> và hàng đợi <code>IndexMinPQ</code>. Lặp rút đỉnh nhỏ nhất qua <code>del_min()</code> rồi duyệt mọi cạnh kề <code>G.adj(v)</code>.
+                  Khởi tạo <code>_dist_to</code> (vô cùng), <code>_edge_to</code> và đẩy <code>(0.0, s)</code> vào Min-Heap <code>self._pq</code>. Mỗi lần <code>heappop()</code> rút <code>(dist_v, v)</code>, kiểm tra <code>dist_v &gt; _dist_to[v]</code> để loại bỏ bản sao cũ ngay.
                 </p>
               </div>
 
-              <div class="spec-card border-amber-200 bg-amber-50/30 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="16-25" data-label="Dòng 16–25: Phép nới lỏng _relax()">
-                <span class="spec-badge bg-amber-600 text-white self-start">2. PHƯƠNG THỨC _relax() &amp; decrease_key() (Dòng 16–25)</span>
+              <div class="spec-card border-amber-200 bg-amber-50/30 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="20-26" data-label="Dòng 20–26: Phép nới lỏng _relax() & heappush()">
+                <span class="spec-badge bg-amber-600 text-white self-start">2. PHƯƠNG THỨC _relax() &amp; heappush() (Dòng 20–26)</span>
                 <p class="spec-text">
-                  Nếu đường qua <code>v</code> ngắn hơn <code>_dist_to[w]</code>, cập nhật ngay khoảng cách và cạnh đến. Nếu <code>w</code> đã có trong hàng đợi, gọi <code>decrease_key()</code> tại chỗ; ngược lại <code>insert()</code>.
+                  Nếu đường qua <code>v</code> ngắn hơn <code>_dist_to[w]</code>, cập nhật khoảng cách, cạnh đến và gọi <code>heapq.heappush(self._pq, (new_dist, w))</code> — không cần tìm vị trí cũ trong Heap.
                 </p>
               </div>
 
-              <div class="spec-card border-emerald-200 bg-emerald-50/30 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="27-41" data-label="Dòng 27–41: Truy vấn & path_to()">
-                <span class="spec-badge bg-emerald-600 text-white self-start">3. TRUY VẤN &amp; LẦN NGƯỢC LỘ TRÌNH path_to() (Dòng 27–41)</span>
+              <div class="spec-card border-emerald-200 bg-emerald-50/30 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="28-42" data-label="Dòng 28–42: Truy vấn & path_to()">
+                <span class="spec-badge bg-emerald-600 text-white self-start">3. TRUY VẤN &amp; LẦN NGƯỢC LỘ TRÌNH path_to() (Dòng 28–42)</span>
                 <p class="spec-text">
                   Cung cấp <code>dist_to(v)</code>, <code>has_path_to(v)</code> và <code>path_to(v)</code> lần ngược từ đích về nguồn qua <code>_edge_to</code> rồi đảo ngược danh sách.
                 </p>
@@ -1444,9 +1441,92 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 9 (#9) - BÀI TOÁN CỦA FLOYD-WARSHALL (APSP)
+           SLIDE 9 (#9) - PHÂN TÍCH ĐỘ PHỨC TẠP DIJKSTRA & MỞ RỘNG INDEXMINPQ
            =================================================================== -->
       <section class="slide" id="slide-9" data-slide="9">
+        <div class="slide-container">
+          <header class="slide-header">
+            <h2 class="slide-title">Phân tích Độ phức tạp: <em>Dijkstra (Min-Heap) &amp; Mở rộng IndexMinPQ</em></h2>
+          </header>
+
+          <div class="slide-body-grid">
+            <div class="slide-col gap-3.5 justify-between">
+              <div class="spec-card border-blue-200 bg-blue-50/40 flex-1 flex flex-col justify-center">
+                <span class="spec-badge bg-blue-600 text-white self-start">1. ĐỘ PHỨC TẠP THỜI GIAN (MIN-HEAP + LAZY DELETION)</span>
+                <p class="spec-text font-medium text-slate-800 mt-1">
+                  Mỗi đỉnh được chốt tối đa 1 lần nên mỗi cạnh chỉ được duyệt tối đa 1 lần ➔ Tối đa <strong>E</strong> lần <code>heappush</code> / <code>heappop</code>. Với đồ thị đơn ($E \le V^2$), ta có $\log E \le 2\log V$:
+                </p>
+                <div class="grid grid-cols-3 gap-2.5 mt-3 text-center text-xs">
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div class="text-slate-500 mb-1">Tốt nhất (Best)</div>
+                    <div class="font-semibold text-emerald-700">$\Omega(V)$ / $\Omega(V\log V)$</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Nguồn cô lập / thưa</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-blue-200">
+                    <div class="text-slate-500 mb-1">Trung bình &amp; Xấu nhất</div>
+                    <div class="font-semibold text-blue-700">$O((V + E)\log V)$</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Thưa: $O(V\log V)$</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                    <div class="text-slate-500 mb-1">Đồ thị Dày ($E \approx V^2$)</div>
+                    <div class="font-semibold text-slate-800">$O(V^2\log V)$</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Mảng phẳng: $O(V^2)$</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spec-card flex-1 flex flex-col justify-center">
+                <span class="spec-badge bg-slate-100 text-slate-700 self-start">2. ĐỘ PHỨC TẠP KHÔNG GIAN: O(V + E)</span>
+                <p class="spec-text mt-1">
+                  Danh sách kề <code>_adj</code> chiếm <strong>$O(V + E)$</strong>; các mảng <code>_dist_to</code>, <code>_edge_to</code> chiếm <strong>$O(V)$</strong>. Riêng Min-Heap giữ các bản sao cũ nên kích thước tối đa đạt <strong>$O(E)$</strong> ➔ Tổng bộ nhớ: <strong>$O(V + E)$</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="slide-col">
+              <div class="bento-box p-5 h-full flex flex-col justify-between border-indigo-200">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 shrink-0">
+                  <span class="text-sm font-semibold text-indigo-800 uppercase">MỞ RỘNG &amp; CẢI TIẾN: THAY MIN-HEAP BẰNG IndexMinPQ</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">Phương án Nâng cấp</span>
+                </div>
+
+                <div class="space-y-3 my-auto py-1">
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+                    <span class="text-xs font-semibold text-indigo-800 uppercase block mb-1">Cơ chế Cải tiến (3 mảng đồng bộ: keys, pq, qp)</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                      Dùng mảng chỉ mục ngược <code>qp[i]</code> lưu vị trí đỉnh <code>i</code> trong Heap, hỗ trợ <code>decrease_key(w, new_dist)</code> <strong>sửa khóa trực tiếp tại chỗ</strong> trong $O(\log V)$ thay vì đẩy bản sao mới.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <span class="text-xs font-semibold text-emerald-800 uppercase block mb-1.5">Đánh giá Lợi ích khi dùng IndexMinPQ</span>
+                    <ul class="list-disc pl-4 space-y-1.5 text-sm text-slate-700">
+                      <li><strong>Chặn bộ nhớ Heap luôn $\le V$:</strong> Giảm dung lượng Heap từ $O(E)$ xuống $O(V)$, tránh phình RAM trên đồ thị dày ($E \gg V$).</li>
+                      <li><strong>Loại bỏ hoàn toàn bản sao rác:</strong> Không tốn lượt <code>heappop</code> thừa (<code>LAZY_SKIP</code>) và giữ chiều cao Heap $\le \log_2 V$ thay vì $\log_2 E$.</li>
+                    </ul>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <span class="text-xs font-semibold text-amber-800 uppercase block mb-1">Đánh đổi (Trade-off) &amp; Lý do chọn Min-Heap</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                      Cả hai cùng bậc tiệm cận <strong>$O((V+E)\log V)$</strong>, nhưng <code>IndexMinPQ</code> phải cài đặt và kiểm lỗi dài hơn nhiều; trong Python, <code>heapq</code> (viết bằng C) thường chạy thực tế nhanh hơn <code>IndexMinPQ</code> thuần Python.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="w-full text-center p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 shrink-0">
+                  Kết luận: Min-Heap tối ưu cho cài đặt thực hành; <code>IndexMinPQ</code> phù hợp khi đồ thị rất dày hoặc cần kiểm soát chặt RAM Heap.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 10 (#10) - BÀI TOÁN CỦA FLOYD-WARSHALL (APSP)
+           =================================================================== -->
+      <section class="slide" id="slide-10" data-slide="10">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Bài toán của Floyd-Warshall: <em>Tìm Đường giữa Mọi Cặp Đỉnh (APSP)</em></h2>
@@ -1532,9 +1612,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 10 (#10) - Ý TƯỞNG FLOYD-WARSHALL (P1): ĐỈNH TRUNG GIAN k (INTERACTIVE)
+           SLIDE 11 (#11) - Ý TƯỞNG FLOYD-WARSHALL (P1): ĐỈNH TRUNG GIAN k (INTERACTIVE)
            =================================================================== -->
-      <section class="slide" id="slide-10" data-slide="10">
+      <section class="slide" id="slide-11" data-slide="11">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Ý tưởng Cốt lõi Floyd-Warshall: <em>Quy hoạch động qua Đỉnh trung gian k</em></h2>
@@ -1583,7 +1663,7 @@
                       <polygon points="0 0, 8 3, 0 6" fill="#0F4C5C" />
                     </marker>
                     <marker id="s10idea-arrow-muted" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#A8A29E" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#A58077" />
                     </marker>
                   </defs>
 
@@ -1591,32 +1671,32 @@
                   <text x="280" y="25" fill="#0F4C5C" font-size="13" font-weight="600" text-anchor="middle">Đỉnh trung gian k</text>
 
                   <!-- Direct Path i -> j -->
-                  <line id="s10idea-direct" x1="122" y1="205" x2="438" y2="205" stroke="#C84B31" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" />
-                  <rect id="s10idea-direct-box" x="172" y="224" width="216" height="28" rx="8" fill="#FDF3F0" stroke="#F5D0C5" stroke-width="1.5" />
-                  <text id="s10idea-direct-text" x="280" y="243" fill="#872B18" font-size="14" font-weight="600" text-anchor="middle">Đường cũ D<tspan dy="-4" font-size="10">(k-1)</tspan><tspan dy="4" font-size="14">[i][j] = 12</tspan></text>
+                  <line id="s10idea-direct" x1="122" y1="205" x2="438" y2="205" stroke="#790B13" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" />
+                  <rect id="s10idea-direct-box" x="172" y="224" width="216" height="28" rx="8" fill="#FBF0EC" stroke="#E8BBB3" stroke-width="1.5" />
+                  <text id="s10idea-direct-text" x="280" y="243" fill="#4B070B" font-size="14" font-weight="600" text-anchor="middle">Đường cũ D<tspan dy="-4" font-size="10">(k-1)</tspan><tspan dy="4" font-size="14">[i][j] = 12</tspan></text>
 
                   <!-- Via k Paths -->
-                  <path id="s10idea-ik" d="M 114 182 Q 180 100 242 86" stroke="#A8A29E" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
-                  <rect id="s10idea-ik-box" x="34" y="92" width="132" height="28" rx="8" fill="#FFFFFF" stroke="#D6D1C7" stroke-width="1.5" />
-                  <text id="s10idea-ik-text" x="100" y="111" fill="#555E6B" font-size="14" font-weight="600" text-anchor="middle">D[i][k] = 4</text>
+                  <path id="s10idea-ik" d="M 114 182 Q 180 100 242 86" stroke="#A58077" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
+                  <rect id="s10idea-ik-box" x="34" y="92" width="132" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
+                  <text id="s10idea-ik-text" x="100" y="111" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">D[i][k] = 4</text>
 
-                  <path id="s10idea-kj" d="M 316 86 Q 380 100 443 180" stroke="#A8A29E" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
-                  <rect id="s10idea-kj-box" x="394" y="92" width="132" height="28" rx="8" fill="#FFFFFF" stroke="#D6D1C7" stroke-width="1.5" />
-                  <text id="s10idea-kj-text" x="460" y="111" fill="#555E6B" font-size="14" font-weight="600" text-anchor="middle">D[k][j] = 5</text>
+                  <path id="s10idea-kj" d="M 316 86 Q 380 100 443 180" stroke="#A58077" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
+                  <rect id="s10idea-kj-box" x="394" y="92" width="132" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
+                  <text id="s10idea-kj-text" x="460" y="111" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">D[k][j] = 5</text>
 
-                  <circle cx="90" cy="205" r="32" fill="#FDF3F0" stroke="#C84B31" stroke-width="3.2" />
-                  <text x="90" y="212" fill="#872B18" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">i</text>
+                  <circle cx="90" cy="205" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.2" />
+                  <text x="90" y="212" fill="#4B070B" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">i</text>
 
                   <circle id="s10idea-ripple-k" cx="280" cy="80" r="42" fill="none" stroke="#0F4C5C" stroke-width="2.5" class="hidden" />
                   <circle id="s10idea-node-k" cx="280" cy="80" r="35" fill="#0F4C5C" stroke="#082D36" stroke-width="3.5" />
-                  <text x="280" y="88" fill="#FFFFFF" font-weight="700" font-size="22" text-anchor="middle" class="svg-heading">k</text>
+                  <text x="280" y="88" fill="#FFF0DC" font-weight="700" font-size="22" text-anchor="middle" class="svg-heading">k</text>
 
-                  <circle cx="470" cy="205" r="32" fill="#FDF3F0" stroke="#C84B31" stroke-width="3.2" />
-                  <text x="470" y="212" fill="#872B18" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">j</text>
+                  <circle cx="470" cy="205" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.2" />
+                  <text x="470" y="212" fill="#4B070B" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">j</text>
 
                   <!-- Result box -->
-                  <rect id="s10idea-res-bg" x="115" y="286" width="330" height="38" rx="11" fill="#F3F0EA" stroke="#D6D1C7" stroke-width="1.5" />
-                  <text id="s10idea-res-txt" x="280" y="310" fill="#434B57" font-size="14" font-weight="600" text-anchor="middle">Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"</text>
+                  <rect id="s10idea-res-bg" x="115" y="286" width="330" height="38" rx="11" fill="#F5E1C8" stroke="#D8B698" stroke-width="1.5" />
+                  <text id="s10idea-res-txt" x="280" y="310" fill="#522C30" font-size="14" font-weight="600" text-anchor="middle">Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"</text>
                 </svg>
 
                 <div id="s10idea-caption" class="w-full text-center p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-sm font-medium text-indigo-900 shrink-0">
@@ -1629,9 +1709,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 11 (#11) - Ý TƯỞNG FLOYD-WARSHALL (P2): TRUY HỒI & IN-PLACE
+           SLIDE 12 (#12) - Ý TƯỞNG FLOYD-WARSHALL (P2): TRUY HỒI & IN-PLACE
            =================================================================== -->
-      <section class="slide" id="slide-11" data-slide="11">
+      <section class="slide" id="slide-12" data-slide="12">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Ý tưởng Cốt lõi Floyd-Warshall: <em>Công thức Truy hồi &amp; Bộ nhớ In-place</em></h2>
@@ -1693,9 +1773,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 12 (#12) - MÔ PHỎNG TƯƠNG TÁC: FLOYD-WARSHALL (_dist & _parent)
+           SLIDE 13 (#13) - MÔ PHỎNG TƯƠNG TÁC: FLOYD-WARSHALL (_dist & _parent)
            =================================================================== -->
-      <section class="slide" id="slide-12" data-slide="12">
+      <section class="slide" id="slide-13" data-slide="13">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -1720,13 +1800,13 @@
                 <svg id="s12-graph-svg" viewBox="0 0 900 480" class="w-full h-full max-h-[480px]">
                   <defs>
                     <marker id="s12-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#6E7785" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
                     </marker>
                     <marker id="s12-arrowhead-active" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
                       <polygon points="0 0, 8 3, 0 6" fill="#0F4C5C" />
                     </marker>
                     <marker id="s12-arrowhead-hover" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#C84B31" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
                     </marker>
                   </defs>
                   <g id="s12-edges-layer"></g>
@@ -1788,9 +1868,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 13 (#13) - CÀI ĐẶT PYTHON: LỚP FloydWarshall (ĐỘC LẬP, INTERACTIVE HIGHLIGHT)
+           SLIDE 14 (#14) - CÀI ĐẶT PYTHON: LỚP FloydWarshall (ĐỘC LẬP, INTERACTIVE HIGHLIGHT)
            =================================================================== -->
-      <section class="slide" id="slide-13" data-slide="13">
+      <section class="slide" id="slide-14" data-slide="14">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -1841,9 +1921,91 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 14 (#14) - ĐỐI CHIẾU ĐẶC TRƯNG & KẾT QUẢ CHẠY THỰC TẾ
+           SLIDE 15 (#15) - PHÂN TÍCH ĐỘ PHỨC TẠP: THUẬT TOÁN FLOYD-WARSHALL
            =================================================================== -->
-      <section class="slide" id="slide-14" data-slide="14">
+      <section class="slide" id="slide-15" data-slide="15">
+        <div class="slide-container">
+          <header class="slide-header">
+            <h2 class="slide-title">Phân tích Độ phức tạp: <em>Thuật toán Floyd-Warshall</em></h2>
+          </header>
+
+          <div class="slide-body-grid">
+            <div class="slide-col gap-3.5 justify-between">
+              <div class="spec-card border-indigo-200 bg-indigo-50/40 flex-1 flex flex-col justify-center">
+                <span class="spec-badge bg-indigo-600 text-white self-start">1. ĐỘ PHỨC TẠP THỜI GIAN: Θ(V³) BẤT BIẾN</span>
+                <p class="spec-text font-medium text-slate-800 mt-1">
+                  Cấu trúc gồm 3 vòng lặp <code>for</code> lồng nhau $k, i, j \in [0, V-1]$, thân vòng lặp chỉ có phép cộng và so sánh trong <strong>$O(1)$</strong>:
+                </p>
+                <div class="p-3 rounded-xl bg-white border border-indigo-200 text-center font-semibold text-indigo-800 mt-2.5 shadow-sm">
+                  $\text{Best} = \text{Average} = \text{Worst} = \mathbf{\Theta(V^3)}$
+                </div>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Không có điều kiện thoát sớm: dù đồ thị rỗng ($E = 0$) hay đầy đủ ($E \approx V^2$), thuật toán vẫn duyệt đủ $V^3$ bộ ba $(k, i, j)$.
+                </p>
+              </div>
+
+              <div class="spec-card flex-1 flex flex-col justify-center">
+                <span class="spec-badge bg-emerald-100 text-emerald-800 self-start">2. ĐỘ PHỨC TẠP KHÔNG GIAN: O(V²)</span>
+                <p class="spec-text mt-1">
+                  Nhờ tối ưu cập nhật tại chỗ (<em>In-place</em>) trên hai ma trận 2 chiều <code>_dist[V][V]</code> và <code>_parent[V][V]</code> thay vì mảng 3 chiều $O(V^3)$, tổng bộ nhớ giảm xuống <strong>$O(V^2)$</strong> (phù hợp với quy mô vừa và nhỏ $V \le 500$).
+                </p>
+              </div>
+            </div>
+
+            <div class="slide-col gap-3.5 justify-between">
+              <div class="bento-box p-5 flex-1 flex flex-col justify-between">
+                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold block mb-2.5">SO SÁNH BÀI TOÁN MỌI CẶP (APSP): FLOYD-WARSHALL vs. V LẦN DIJKSTRA</span>
+                <div class="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-100 text-xs text-slate-700 uppercase">
+                      <tr>
+                        <th class="p-3 border-b border-slate-200">Phương án APSP</th>
+                        <th class="p-3 border-b border-slate-200">Tốt nhất</th>
+                        <th class="p-3 border-b border-slate-200">Trung bình / Xấu nhất</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+                      <tr class="bg-indigo-50/50">
+                        <td class="p-3 font-semibold text-indigo-800">Floyd-Warshall</td>
+                        <td class="p-3 font-semibold text-indigo-700">$\Theta(V^3)$</td>
+                        <td class="p-3 font-semibold text-indigo-700">$\Theta(V^3)$</td>
+                      </tr>
+                      <tr class="bg-blue-50/50">
+                        <td class="p-3 font-semibold text-blue-800">$V$ lần Dijkstra (Min-Heap, $w \ge 0$)</td>
+                        <td class="p-3 font-semibold text-emerald-700">$\Omega(V^2 \log V)$</td>
+                        <td class="p-3 font-semibold text-blue-700">$O(V(V+E)\log V)$</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 mt-3">
+                  <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-xs font-semibold text-blue-800 block">ĐỒ THỊ THƯA ($E \approx V$, trọng số $w \ge 0$)</span>
+                      <span class="text-sm text-slate-700">$V$ lần Dijkstra chỉ tốn <strong>$O(V^2 \log V)$</strong> $\ll \Theta(V^3)$</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold shrink-0">Dijkstra $V$ lần thắng</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-xs font-semibold text-indigo-800 block">ĐỒ THỊ DÀY ($E \approx V^2$, hoặc có cạnh âm)</span>
+                      <span class="text-sm text-slate-700">Floyd-Warshall đạt <strong>$\Theta(V^3)$</strong> &lt; $O(V^3\log V)$, cài đặt cực gọn</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold shrink-0">Floyd-Warshall thắng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 16 (#16) - ĐỐI CHIẾU ĐẶC TRƯNG & KẾT QUẢ CHẠY THỰC TẾ
+           =================================================================== -->
+      <section class="slide" id="slide-16" data-slide="16">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Đối chiếu Đặc trưng &amp; <em>Kết quả Chạy thử nghiệm</em></h2>
@@ -1875,7 +2037,7 @@
                       </tr>
                       <tr>
                         <td class="p-3 font-medium text-slate-600">Cấu trúc dữ liệu</td>
-                        <td class="p-3">Danh sách kề + <code>IndexMinPQ</code></td>
+                        <td class="p-3">Danh sách kề + <code>Min-Heap</code> (Lazy Deletion)</td>
                         <td class="p-3">Ma trận 2D <strong>V × V</strong> (<code>_dist</code>, <code>_parent</code>)</td>
                       </tr>
                       <tr>
@@ -1944,87 +2106,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 15 (#15) - PHÂN TÍCH HIỆU NĂNG: ĐỘ PHỨC TẠP THỜI GIAN
+           SLIDE 17 (#17) - ĐỘ PHỨC TẠP KHÔNG GIAN & HIỆU NĂNG CPU CACHE
            =================================================================== -->
-      <section class="slide" id="slide-15" data-slide="15">
-        <div class="slide-container">
-          <header class="slide-header">
-            <h2 class="slide-title">Phân tích Hiệu năng: <em>Độ phức tạp Thời gian</em></h2>
-          </header>
-
-          <div class="slide-body-grid">
-            <div class="slide-col">
-              <div class="bento-box p-6 h-full flex flex-col justify-center overflow-hidden">
-                <span class="text-sm uppercase tracking-wider text-slate-500 font-semibold block mb-4">BẢNG SO SÁNH TIỆM CẬN (BEST / AVERAGE / WORST)</span>
-                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
-                  <table class="w-full text-left text-base">
-                    <thead class="bg-slate-100 text-xs text-slate-700 uppercase">
-                      <tr>
-                        <th class="p-3.5 border-b border-slate-200">Cấu hình Cài đặt</th>
-                        <th class="p-3.5 border-b border-slate-200">Tốt nhất (Best)</th>
-                        <th class="p-3.5 border-b border-slate-200">Trung bình</th>
-                        <th class="p-3.5 border-b border-slate-200">Xấu nhất (Worst)</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-base text-slate-700">
-                      <tr>
-                        <td class="p-3.5 font-medium text-slate-700">Dijkstra (Mảng phẳng, 1 nguồn)</td>
-                        <td class="p-3.5 font-medium">O(V<sup>2</sup>)</td>
-                        <td class="p-3.5 font-medium">O(V<sup>2</sup>)</td>
-                        <td class="p-3.5 font-medium">O(V<sup>2</sup>)</td>
-                      </tr>
-                      <tr class="bg-blue-50/60 text-blue-900">
-                        <td class="p-3.5 font-semibold text-blue-700">Dijkstra (IndexMinPQ, 1 nguồn)</td>
-                        <td class="p-3.5 text-emerald-700 font-semibold">Ω(V log V)</td>
-                        <td class="p-3.5 font-semibold text-blue-700">O((V+E) log V)</td>
-                        <td class="p-3.5 font-semibold text-blue-700">O((V+E) log V)</td>
-                      </tr>
-                      <tr class="bg-indigo-50/60 text-indigo-900">
-                        <td class="p-3.5 font-semibold text-indigo-700">Floyd-Warshall (Mọi cặp)</td>
-                        <td class="p-3.5 font-semibold text-indigo-700">Θ(V<sup>3</sup>)</td>
-                        <td class="p-3.5 font-semibold text-indigo-700">Θ(V<sup>3</sup>)</td>
-                        <td class="p-3.5 font-semibold text-indigo-700">Θ(V<sup>3</sup>)</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="text-sm text-slate-600 mt-4 leading-relaxed">
-                  * Floyd-Warshall có độ phức tạp <strong>Θ(V<sup>3</sup>)</strong> bất biến. Với bài toán mọi cặp, chạy Dijkstra <strong>V</strong> lần tốn <strong>O(V(V+E) log V)</strong> để đặt lên bàn cân với Floyd-Warshall <strong>Θ(V<sup>3</sup>)</strong>.
-                </p>
-              </div>
-            </div>
-
-            <div class="slide-col gap-4 justify-between">
-              <div class="spec-card border-blue-200 bg-blue-50/40 flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-blue-600 text-white self-start">KHI ĐỒ THỊ THƯA (SPARSE: E ≈ V)</span>
-                <p class="spec-text font-medium text-slate-800 mt-1">
-                  Nếu cần tìm khoảng cách giữa mọi cặp trên đồ thị thưa (<strong>E ≈ V</strong>):
-                </p>
-                <div class="flex items-center justify-between text-base mt-3 p-3.5 bg-white rounded-xl border border-blue-200 shadow-sm">
-                  <span class="font-semibold text-slate-700">V lần Dijkstra: O(V<sup>2</sup> log V)</span>
-                  <span class="text-emerald-700 font-semibold">VƯỢT TRỘI TRÊN ĐỒ THỊ THƯA</span>
-                </div>
-              </div>
-
-              <div class="spec-card border-indigo-200 bg-indigo-50/40 flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-indigo-600 text-white self-start">KHI ĐỒ THỊ DÀY ĐẶC (DENSE: E ≈ V<sup>2</sup>)</span>
-                <p class="spec-text font-medium text-slate-800 mt-1">
-                  Với đồ thị dày đặc (<strong>E ≈ V<sup>2</sup></strong>), khi cần khoảng cách giữa mọi cặp:
-                </p>
-                <div class="flex items-center justify-between text-base mt-3 p-3.5 bg-white rounded-xl border border-indigo-200 shadow-sm">
-                  <span class="font-semibold text-slate-700">Floyd-Warshall: Θ(V<sup>3</sup>)</span>
-                  <span class="text-indigo-700 font-semibold">ƯU THẾ TIỆM CẬN &amp; CÀI ĐẶT GỌN</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           SLIDE 16 (#16) - ĐỘ PHỨC TẠP KHÔNG GIAN & HIỆU NĂNG CPU CACHE
-           =================================================================== -->
-      <section class="slide" id="slide-16" data-slide="16">
+      <section class="slide" id="slide-17" data-slide="17">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Độ phức tạp Không gian &amp; <em>Hiệu năng CPU Cache Locality</em></h2>
@@ -2035,7 +2119,7 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
               <div class="spec-card flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-blue-100 text-blue-800 self-start">BỘ NHỚ CỦA DIJKSTRA: O(V + E)</span>
                 <p class="spec-text">
-                  Rất tiết kiệm trên đồ thị thưa. Danh sách kề lưu đúng số cạnh thực tế; với <strong>IndexMinPQ</strong>, Min-Heap chứa tối đa <strong>V</strong> đỉnh.
+                  Rất tiết kiệm trên đồ thị thưa. Danh sách kề lưu đúng số cạnh thực tế; dùng <strong>Min-Heap (Lazy Deletion)</strong> khiến Heap tối đa $O(E)$ nên tổng bộ nhớ vẫn là <strong>O(V + E)</strong> (có thể thu gọn phần Heap về <strong>O(V)</strong> bằng <code>IndexMinPQ</code>).
                 </p>
               </div>
 
@@ -2062,7 +2146,7 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
                   <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                     <span class="text-blue-900 font-semibold block mb-1.5">Dijkstra: Nhảy con trỏ ngẫu nhiên trong Heap</span>
                     <p class="leading-relaxed">
-                      Cấu trúc cây nhị phân trong Heap và danh sách kề phải liên tục nhảy địa chỉ nhớ ngẫu nhiên khi thực hiện <code>_swim</code> / <code>_sink</code>, gây nhiều <strong>Cache Miss</strong> hơn khi đồ thị dày đặc.
+                      Cấu trúc cây nhị phân trong Heap và danh sách kề phải liên tục nhảy địa chỉ nhớ ngẫu nhiên khi thực hiện <code>heappop</code> / <code>heappush</code>, gây nhiều <strong>Cache Miss</strong> hơn khi đồ thị dày đặc.
                     </p>
                   </div>
                 </div>
@@ -2073,9 +2157,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 17 (#17) - ỨNG DỤNG DIJKSTRA: ĐIỀU PHỐI XE CẤP CỨU (LC 743)
+           SLIDE 18 (#18) - ỨNG DỤNG DIJKSTRA: ĐIỀU PHỐI XE CẤP CỨU (LC 743)
            =================================================================== -->
-      <section class="slide" id="slide-17" data-slide="17">
+      <section class="slide" id="slide-18" data-slide="18">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -2142,9 +2226,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 18 (#18) - ỨNG DỤNG FLOYD-WARSHALL: BÀI TOÁN CHUẨN LEETCODE 1334
+           SLIDE 19 (#19) - ỨNG DỤNG FLOYD-WARSHALL: BÀI TOÁN CHUẨN LEETCODE 1334
            =================================================================== -->
-      <section class="slide" id="slide-18" data-slide="18">
+      <section class="slide" id="slide-19" data-slide="19">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -2204,9 +2288,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 19 (#19) - MỞ RỘNG THỰC TẾ & SO SÁNH 5 THUẬT TOÁN KINH ĐIỂN
+           SLIDE 20 (#20) - MỞ RỘNG THỰC TẾ & SO SÁNH 5 THUẬT TOÁN KINH ĐIỂN
            =================================================================== -->
-      <section class="slide" id="slide-19" data-slide="19">
+      <section class="slide" id="slide-20" data-slide="20">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Mở rộng Thực tế: <em>Bản đồ Quy mô Lớn &amp; 5 Thuật toán Kinh điển</em></h2>
@@ -2262,9 +2346,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 20 (#20) - TỔNG KẾT & LỜI CẢM ƠN
+           SLIDE 21 (#21) - TỔNG KẾT & LỜI CẢM ƠN
            =================================================================== -->
-      <section class="slide" id="slide-20" data-slide="20">
+      <section class="slide" id="slide-21" data-slide="21">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Tổng kết: <em>Khi nào nên chọn Thuật toán nào?</em></h2>
@@ -2275,7 +2359,7 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
               <div class="spec-card border-blue-200 bg-blue-50/40 my-auto py-7">
                 <span class="spec-badge bg-blue-600 text-white self-start mb-3">CẨM NANG BỎ TÚI</span>
                 <ul class="list-disc pl-5 space-y-3.5 text-lg text-slate-800 font-normal leading-relaxed">
-                  <li><strong class="font-semibold text-slate-900">Tìm đường từ 1 điểm, cạnh không âm (w ≥ 0):</strong> Chọn ngay <strong class="font-semibold">DijkstraSP</strong> (kết hợp <code>IndexMinPQ</code>).</li>
+                  <li><strong class="font-semibold text-slate-900">Tìm đường từ 1 điểm, cạnh không âm (w ≥ 0):</strong> Chọn ngay <strong class="font-semibold">DijkstraSP</strong> (kết hợp <code>Min-Heap</code>; nâng cấp lên <code>IndexMinPQ</code> khi đồ thị rất dày cần siết Heap $\le V$).</li>
                   <li><strong class="font-semibold text-slate-900">Tra cứu giữa mọi cặp điểm, đồ thị vừa và nhỏ (V ≤ 500):</strong> Chọn <strong class="font-semibold">FloydWarshall</strong> khi ma trận <strong>V × V</strong> vừa bộ nhớ.</li>
                   <li><strong class="font-semibold text-slate-900">Đồ thị có cạnh âm:</strong> Dùng <strong class="font-semibold">Bellman-Ford</strong> hoặc <strong class="font-semibold">FloydWarshall</strong>.</li>
                   <li><strong class="font-semibold text-slate-900">Bản đồ số quy mô lớn:</strong> Dùng <strong class="font-semibold">A*</strong>, <strong class="font-semibold">Contraction Hierarchies (CH)</strong>, <strong class="font-semibold">Multi-Level Dijkstra (MLD)</strong> hoặc các biến thể.</li>
@@ -2299,8 +2383,8 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
                   <button class="pill-btn px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm" onclick="goToSlide(7)">
                     Mô phỏng Dijkstra [Slide 7]
                   </button>
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-sm" onclick="goToSlide(12)">
-                    Mô phỏng Floyd [Slide 12]
+                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-sm" onclick="goToSlide(13)">
+                    Mô phỏng Floyd [Slide 13]
                   </button>
                 </div>
               </div>
@@ -2327,7 +2411,7 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
     <div class="p-5 border-b border-slate-200 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
-        <h3 class="font-semibold text-base text-slate-900">DANH SÁCH 20 SLIDE</h3>
+        <h3 class="font-semibold text-base text-slate-900">DANH SÁCH 21 SLIDE</h3>
       </div>
       <button class="bar-btn p-1.5 text-slate-400 hover:text-slate-800" id="btn-close-timeline">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -2365,11 +2449,11 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
           <span class="kbd-badge">F</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="font-medium">Tự động Chạy Mô phỏng (Slide 7, 12):</span>
+          <span class="font-medium">Tự động Chạy Mô phỏng (Slide 7, 13):</span>
           <span class="kbd-badge">P</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="font-medium">Bước tiếp Mô phỏng (Slide 7, 12):</span>
+          <span class="font-medium">Bước tiếp Mô phỏng (Slide 7, 13):</span>
           <span class="kbd-badge">N</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
@@ -2415,18 +2499,22 @@ class EdgeWeightedDigraph:
     def edges(self) -> list[DirectedEdge]:
         return [e for v in range(self.V) for e in self._adj[v]]</script>
 
-  <script type="text/plain" id="src-dijkstra">class DijkstraSP:
+  <script type="text/plain" id="src-dijkstra">import heapq
+
+class DijkstraSP:
     def __init__(self, G: EdgeWeightedDigraph, s: int):
         self._s = s
         self._edge_to = [None] * G.V
         self._dist_to = [float('inf')] * G.V
-        self._pq = IndexMinPQ(G.V)
+        self._pq = []
 
         self._dist_to[s] = 0.0
-        self._pq.insert(s, 0.0)
+        heapq.heappush(self._pq, (0.0, s))
 
-        while not self._pq.is_empty():
-            v = self._pq.del_min()
+        while self._pq:
+            dist_v, v = heapq.heappop(self._pq)
+            if dist_v > self._dist_to[v]:
+                continue  # Lazy Deletion: bỏ qua bản ghi cũ
             for e in G.adj(v):
                 self._relax(e)
 
@@ -2436,10 +2524,7 @@ class EdgeWeightedDigraph:
         if new_dist < self._dist_to[w]:
             self._dist_to[w] = new_dist
             self._edge_to[w] = e
-            if self._pq.contains(w):
-                self._pq.decrease_key(w, self._dist_to[w])
-            else:
-                self._pq.insert(w, self._dist_to[w])
+            heapq.heappush(self._pq, (new_dist, w))
 
     def dist_to(self, v: int) -> float:
         return self._dist_to[v]
@@ -2475,10 +2560,10 @@ class EdgeWeightedDigraph:
         for k in range(self.V):
             for i in range(self.V):
                 for j in range(self.V):
-                    if self._dist[i][k] != float('inf') and self._dist[k][j] != float('inf'):
-                        new_dist = self._dist[i][k] + self._dist[k][j]
-                        if new_dist < self._dist[i][j]:
-                            self._dist[i][j] = new_dist
+                    d_ik, d_kj = self._dist[i][k], self._dist[k][j]
+                    if d_ik < float('inf') and d_kj < float('inf'):
+                        if d_ik + d_kj < self._dist[i][j]:
+                            self._dist[i][j] = d_ik + d_kj
                             self._parent[i][j] = self._parent[k][j]
 
     def has_negative_cycle(self) -> bool:
@@ -2506,16 +2591,16 @@ class EdgeWeightedDigraph:
   <script>
     /**
  * trace_data.js
- * Dữ liệu vết thực thi thuật toán sinh tự động từ EdgeWeightedDigraph, IndexMinPQ, DijkstraSP, FloydWarshall
- * Cập nhật: 2026-11-25
+ * Dữ liệu vết thực thi thuật toán sinh tự động từ EdgeWeightedDigraph, Min-Heap (heapq + Lazy Deletion), DijkstraSP, FloydWarshall
+ * Cập nhật: 2026-12-08
  */
 window.PRESENTATION_DATA = {
   "metadata": {
     "title": "Thuật toán tìm đường đi ngắn nhất: Dijkstra và Floyd-Warshall",
-    "version": "2.1.0",
-    "generated_at": "2026-10-25",
+    "version": "3.0.0",
+    "generated_at": "2026-12-08",
     "author": "DSA Academic Teaching & Engineering Team",
-    "architecture": "EdgeWeightedDigraph + IndexMinPQ + DijkstraSP + FloydWarshall (_parent)"
+    "architecture": "EdgeWeightedDigraph + Min-Heap (heapq + Lazy Deletion) + DijkstraSP + FloydWarshall (_parent)"
   },
   "sample_graph_5": {
     "vertices": [
@@ -2675,16 +2760,19 @@ window.PRESENTATION_DATA = {
         {
           "step_index": 0,
           "phase": "INIT",
+          "is_lazy_skip": false,
           "current_vertex": null,
           "current_vertex_idx": null,
           "current_dist": null,
+          "best_known_dist": null,
           "settled_vertices": [],
           "pq_snapshot": [
             {
               "vertex": "A",
               "idx": 0,
               "dist": 0.0,
-              "heap_pos": 1
+              "is_stale": false,
+              "best_dist": 0.0
             }
           ],
           "dist_to": {
@@ -2702,16 +2790,18 @@ window.PRESENTATION_DATA = {
             "E": null
           },
           "relaxed_edges": [],
-          "decrease_key_nodes": [],
+          "stale_pushed_nodes": [],
           "spt_edges": [],
-          "action_summary": "Khởi tạo nguồn s = A: gán _dist_to[A] = 0.0, gọi pq.insert(A, 0.0)."
+          "action_summary": "Khởi tạo nguồn s = A: gán _dist_to[A] = 0.0, đẩy (0.0, A) vào Min-Heap."
         },
         {
           "step_index": 1,
-          "phase": "DEL_MIN",
+          "phase": "SETTLE_AND_RELAX",
+          "is_lazy_skip": false,
           "current_vertex": "A",
           "current_vertex_idx": 0,
           "current_dist": 0.0,
+          "best_known_dist": 0.0,
           "settled_vertices": [
             "A"
           ],
@@ -2720,13 +2810,15 @@ window.PRESENTATION_DATA = {
               "vertex": "C",
               "idx": 2,
               "dist": 2.0,
-              "heap_pos": 1
+              "is_stale": false,
+              "best_dist": 2.0
             },
             {
               "vertex": "B",
               "idx": 1,
               "dist": 5.0,
-              "heap_pos": 2
+              "is_stale": false,
+              "best_dist": 5.0
             }
           ],
           "dist_to": {
@@ -2761,8 +2853,8 @@ window.PRESENTATION_DATA = {
               "weight": 5.0,
               "old_dist": null,
               "new_dist": 5.0,
-              "action": "insert",
-              "detail": "pq.insert(B, 5.0)"
+              "action": "push",
+              "detail": "heappush((5.0, B))"
             },
             {
               "edge_id": "e_A_C",
@@ -2771,23 +2863,25 @@ window.PRESENTATION_DATA = {
               "weight": 2.0,
               "old_dist": null,
               "new_dist": 2.0,
-              "action": "insert",
-              "detail": "pq.insert(C, 2.0)"
+              "action": "push",
+              "detail": "heappush((2.0, C))"
             }
           ],
-          "decrease_key_nodes": [],
+          "stale_pushed_nodes": [],
           "spt_edges": [
             "e_A_B",
             "e_A_C"
           ],
-          "action_summary": "Bước 1: pq.del_min() rút đỉnh nguồn A (dist=0.0). Nới lỏng các cạnh kề, thêm vào IndexMinPQ."
+          "action_summary": "Bước 1: Pop (A: 0.0) và chốt nguồn A. Nới lỏng các cạnh kề, đẩy vào Min-Heap."
         },
         {
           "step_index": 2,
-          "phase": "DEL_MIN",
+          "phase": "SETTLE_AND_RELAX",
+          "is_lazy_skip": false,
           "current_vertex": "C",
           "current_vertex_idx": 2,
           "current_dist": 2.0,
+          "best_known_dist": 2.0,
           "settled_vertices": [
             "A",
             "C"
@@ -2797,19 +2891,29 @@ window.PRESENTATION_DATA = {
               "vertex": "B",
               "idx": 1,
               "dist": 3.0,
-              "heap_pos": 1
+              "is_stale": false,
+              "best_dist": 3.0
+            },
+            {
+              "vertex": "B",
+              "idx": 1,
+              "dist": 5.0,
+              "is_stale": true,
+              "best_dist": 3.0
             },
             {
               "vertex": "D",
               "idx": 3,
               "dist": 9.0,
-              "heap_pos": 2
+              "is_stale": false,
+              "best_dist": 9.0
             },
             {
               "vertex": "E",
               "idx": 4,
               "dist": 11.0,
-              "heap_pos": 3
+              "is_stale": false,
+              "best_dist": 11.0
             }
           ],
           "dist_to": {
@@ -2854,8 +2958,8 @@ window.PRESENTATION_DATA = {
               "weight": 1.0,
               "old_dist": 5.0,
               "new_dist": 3.0,
-              "action": "decrease_key",
-              "detail": "pq.decrease_key(B, 3.0): giảm từ 5.0 xuống 3.0"
+              "action": "push_better",
+              "detail": "heappush((3.0, B)): giảm từ 5.0 → 3.0 (bản cũ thành lỗi thời)"
             },
             {
               "edge_id": "e_C_D",
@@ -2864,8 +2968,8 @@ window.PRESENTATION_DATA = {
               "weight": 7.0,
               "old_dist": null,
               "new_dist": 9.0,
-              "action": "insert",
-              "detail": "pq.insert(D, 9.0)"
+              "action": "push",
+              "detail": "heappush((9.0, D))"
             },
             {
               "edge_id": "e_C_E",
@@ -2874,11 +2978,11 @@ window.PRESENTATION_DATA = {
               "weight": 9.0,
               "old_dist": null,
               "new_dist": 11.0,
-              "action": "insert",
-              "detail": "pq.insert(E, 11.0)"
+              "action": "push",
+              "detail": "heappush((11.0, E))"
             }
           ],
-          "decrease_key_nodes": [
+          "stale_pushed_nodes": [
             "B"
           ],
           "spt_edges": [
@@ -2887,14 +2991,16 @@ window.PRESENTATION_DATA = {
             "e_C_D",
             "e_C_E"
           ],
-          "action_summary": "Bước 2: pq.del_min() rút đỉnh C (dist=2.0). Nới lỏng: giảm B (5.0→3.0) qua decrease_key, thêm D (9.0) qua insert, thêm E (11.0) qua insert."
+          "action_summary": "Bước 2: Pop (C: 2.0) và chốt C. Nới lỏng: đẩy B (3.0, thay 5.0 cũ), đẩy D (9.0), đẩy E (11.0)."
         },
         {
           "step_index": 3,
-          "phase": "DEL_MIN",
+          "phase": "SETTLE_AND_RELAX",
+          "is_lazy_skip": false,
           "current_vertex": "B",
           "current_vertex_idx": 1,
           "current_dist": 3.0,
+          "best_known_dist": 3.0,
           "settled_vertices": [
             "A",
             "C",
@@ -2902,16 +3008,32 @@ window.PRESENTATION_DATA = {
           ],
           "pq_snapshot": [
             {
+              "vertex": "B",
+              "idx": 1,
+              "dist": 5.0,
+              "is_stale": true,
+              "best_dist": 3.0
+            },
+            {
               "vertex": "D",
               "idx": 3,
               "dist": 7.0,
-              "heap_pos": 1
+              "is_stale": false,
+              "best_dist": 7.0
+            },
+            {
+              "vertex": "D",
+              "idx": 3,
+              "dist": 9.0,
+              "is_stale": true,
+              "best_dist": 7.0
             },
             {
               "vertex": "E",
               "idx": 4,
               "dist": 11.0,
-              "heap_pos": 2
+              "is_stale": false,
+              "best_dist": 11.0
             }
           ],
           "dist_to": {
@@ -2956,8 +3078,8 @@ window.PRESENTATION_DATA = {
               "weight": 4.0,
               "old_dist": 9.0,
               "new_dist": 7.0,
-              "action": "decrease_key",
-              "detail": "pq.decrease_key(D, 7.0): giảm từ 9.0 xuống 7.0"
+              "action": "push_better",
+              "detail": "heappush((7.0, D)): giảm từ 9.0 → 7.0 (bản cũ thành lỗi thời)"
             },
             {
               "edge_id": "e_B_E",
@@ -2970,7 +3092,7 @@ window.PRESENTATION_DATA = {
               "detail": "Bỏ qua: khoảng cách cũ 11.0 <= đường mới 11.0"
             }
           ],
-          "decrease_key_nodes": [
+          "stale_pushed_nodes": [
             "D"
           ],
           "spt_edges": [
@@ -2979,14 +3101,96 @@ window.PRESENTATION_DATA = {
             "e_B_D",
             "e_C_E"
           ],
-          "action_summary": "Bước 3: pq.del_min() rút đỉnh B (dist=3.0). Nới lỏng: giảm D (9.0→7.0) qua decrease_key."
+          "action_summary": "Bước 3: Pop (B: 3.0) và chốt B. Nới lỏng: đẩy D (7.0, thay 9.0 cũ)."
         },
         {
           "step_index": 4,
-          "phase": "DEL_MIN",
+          "phase": "LAZY_SKIP",
+          "is_lazy_skip": true,
+          "current_vertex": "B",
+          "current_vertex_idx": 1,
+          "current_dist": 5.0,
+          "best_known_dist": 3.0,
+          "settled_vertices": [
+            "A",
+            "C",
+            "B"
+          ],
+          "pq_snapshot": [
+            {
+              "vertex": "D",
+              "idx": 3,
+              "dist": 7.0,
+              "is_stale": false,
+              "best_dist": 7.0
+            },
+            {
+              "vertex": "D",
+              "idx": 3,
+              "dist": 9.0,
+              "is_stale": true,
+              "best_dist": 7.0
+            },
+            {
+              "vertex": "E",
+              "idx": 4,
+              "dist": 11.0,
+              "is_stale": false,
+              "best_dist": 11.0
+            }
+          ],
+          "dist_to": {
+            "A": 0.0,
+            "B": 3.0,
+            "C": 2.0,
+            "D": 7.0,
+            "E": 11.0
+          },
+          "edge_to": {
+            "A": null,
+            "B": {
+              "from": "C",
+              "to": "B",
+              "weight": 1.0,
+              "edge_id": "e_C_B"
+            },
+            "C": {
+              "from": "A",
+              "to": "C",
+              "weight": 2.0,
+              "edge_id": "e_A_C"
+            },
+            "D": {
+              "from": "B",
+              "to": "D",
+              "weight": 4.0,
+              "edge_id": "e_B_D"
+            },
+            "E": {
+              "from": "C",
+              "to": "E",
+              "weight": 9.0,
+              "edge_id": "e_C_E"
+            }
+          },
+          "relaxed_edges": [],
+          "stale_pushed_nodes": [],
+          "spt_edges": [
+            "e_C_B",
+            "e_A_C",
+            "e_B_D",
+            "e_C_E"
+          ],
+          "action_summary": "Bước 4 (LAZY_SKIP): Pop (B: 5.0) > _dist_to[B] = 3.0 → Bỏ qua bản sao cũ!"
+        },
+        {
+          "step_index": 5,
+          "phase": "SETTLE_AND_RELAX",
+          "is_lazy_skip": false,
           "current_vertex": "D",
           "current_vertex_idx": 3,
           "current_dist": 7.0,
+          "best_known_dist": 7.0,
           "settled_vertices": [
             "A",
             "C",
@@ -2995,10 +3199,25 @@ window.PRESENTATION_DATA = {
           ],
           "pq_snapshot": [
             {
+              "vertex": "D",
+              "idx": 3,
+              "dist": 9.0,
+              "is_stale": true,
+              "best_dist": 7.0
+            },
+            {
               "vertex": "E",
               "idx": 4,
               "dist": 10.0,
-              "heap_pos": 1
+              "is_stale": false,
+              "best_dist": 10.0
+            },
+            {
+              "vertex": "E",
+              "idx": 4,
+              "dist": 11.0,
+              "is_stale": true,
+              "best_dist": 10.0
             }
           ],
           "dist_to": {
@@ -3043,11 +3262,11 @@ window.PRESENTATION_DATA = {
               "weight": 3.0,
               "old_dist": 11.0,
               "new_dist": 10.0,
-              "action": "decrease_key",
-              "detail": "pq.decrease_key(E, 10.0): giảm từ 11.0 xuống 10.0"
+              "action": "push_better",
+              "detail": "heappush((10.0, E)): giảm từ 11.0 → 10.0 (bản cũ thành lỗi thời)"
             }
           ],
-          "decrease_key_nodes": [
+          "stale_pushed_nodes": [
             "E"
           ],
           "spt_edges": [
@@ -3056,14 +3275,158 @@ window.PRESENTATION_DATA = {
             "e_B_D",
             "e_D_E"
           ],
-          "action_summary": "Bước 4: pq.del_min() rút đỉnh D (dist=7.0). Nới lỏng: giảm E (11.0→10.0) qua decrease_key."
+          "action_summary": "Bước 5: Pop (D: 7.0) và chốt D. Nới lỏng: đẩy E (10.0, thay 11.0 cũ)."
         },
         {
-          "step_index": 5,
-          "phase": "DEL_MIN",
+          "step_index": 6,
+          "phase": "LAZY_SKIP",
+          "is_lazy_skip": true,
+          "current_vertex": "D",
+          "current_vertex_idx": 3,
+          "current_dist": 9.0,
+          "best_known_dist": 7.0,
+          "settled_vertices": [
+            "A",
+            "C",
+            "B",
+            "D"
+          ],
+          "pq_snapshot": [
+            {
+              "vertex": "E",
+              "idx": 4,
+              "dist": 10.0,
+              "is_stale": false,
+              "best_dist": 10.0
+            },
+            {
+              "vertex": "E",
+              "idx": 4,
+              "dist": 11.0,
+              "is_stale": true,
+              "best_dist": 10.0
+            }
+          ],
+          "dist_to": {
+            "A": 0.0,
+            "B": 3.0,
+            "C": 2.0,
+            "D": 7.0,
+            "E": 10.0
+          },
+          "edge_to": {
+            "A": null,
+            "B": {
+              "from": "C",
+              "to": "B",
+              "weight": 1.0,
+              "edge_id": "e_C_B"
+            },
+            "C": {
+              "from": "A",
+              "to": "C",
+              "weight": 2.0,
+              "edge_id": "e_A_C"
+            },
+            "D": {
+              "from": "B",
+              "to": "D",
+              "weight": 4.0,
+              "edge_id": "e_B_D"
+            },
+            "E": {
+              "from": "D",
+              "to": "E",
+              "weight": 3.0,
+              "edge_id": "e_D_E"
+            }
+          },
+          "relaxed_edges": [],
+          "stale_pushed_nodes": [],
+          "spt_edges": [
+            "e_C_B",
+            "e_A_C",
+            "e_B_D",
+            "e_D_E"
+          ],
+          "action_summary": "Bước 6 (LAZY_SKIP): Pop (D: 9.0) > _dist_to[D] = 7.0 → Bỏ qua bản sao cũ!"
+        },
+        {
+          "step_index": 7,
+          "phase": "SETTLE_AND_RELAX",
+          "is_lazy_skip": false,
           "current_vertex": "E",
           "current_vertex_idx": 4,
           "current_dist": 10.0,
+          "best_known_dist": 10.0,
+          "settled_vertices": [
+            "A",
+            "C",
+            "B",
+            "D",
+            "E"
+          ],
+          "pq_snapshot": [
+            {
+              "vertex": "E",
+              "idx": 4,
+              "dist": 11.0,
+              "is_stale": true,
+              "best_dist": 10.0
+            }
+          ],
+          "dist_to": {
+            "A": 0.0,
+            "B": 3.0,
+            "C": 2.0,
+            "D": 7.0,
+            "E": 10.0
+          },
+          "edge_to": {
+            "A": null,
+            "B": {
+              "from": "C",
+              "to": "B",
+              "weight": 1.0,
+              "edge_id": "e_C_B"
+            },
+            "C": {
+              "from": "A",
+              "to": "C",
+              "weight": 2.0,
+              "edge_id": "e_A_C"
+            },
+            "D": {
+              "from": "B",
+              "to": "D",
+              "weight": 4.0,
+              "edge_id": "e_B_D"
+            },
+            "E": {
+              "from": "D",
+              "to": "E",
+              "weight": 3.0,
+              "edge_id": "e_D_E"
+            }
+          },
+          "relaxed_edges": [],
+          "stale_pushed_nodes": [],
+          "spt_edges": [
+            "e_C_B",
+            "e_A_C",
+            "e_B_D",
+            "e_D_E"
+          ],
+          "action_summary": "Bước 7: Pop (E: 10.0) và chốt đỉnh E. Đỉnh không có cạnh đi ra."
+        },
+        {
+          "step_index": 8,
+          "phase": "LAZY_SKIP",
+          "is_lazy_skip": true,
+          "current_vertex": "E",
+          "current_vertex_idx": 4,
+          "current_dist": 11.0,
+          "best_known_dist": 10.0,
           "settled_vertices": [
             "A",
             "C",
@@ -3107,14 +3470,14 @@ window.PRESENTATION_DATA = {
             }
           },
           "relaxed_edges": [],
-          "decrease_key_nodes": [],
+          "stale_pushed_nodes": [],
           "spt_edges": [
             "e_C_B",
             "e_A_C",
             "e_B_D",
             "e_D_E"
           ],
-          "action_summary": "Bước 5: pq.del_min() rút đỉnh E (dist=10.0). Đỉnh không có cạnh đi ra. Hàng đợi rỗng."
+          "action_summary": "Bước 8 (LAZY_SKIP): Pop (E: 11.0) > _dist_to[E] = 10.0 → Bỏ qua bản sao cũ!"
         }
       ]
     },
@@ -4366,16 +4729,19 @@ window.PRESENTATION_DATA = {
       {
         "step_index": 0,
         "phase": "INIT",
+        "is_lazy_skip": false,
         "current_vertex": null,
         "current_vertex_idx": null,
         "current_dist": null,
+        "best_known_dist": null,
         "settled_vertices": [],
         "pq_snapshot": [
           {
             "vertex": "H1",
             "idx": 0,
             "dist": 0.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 0.0
           }
         ],
         "dist_to": {
@@ -4395,16 +4761,18 @@ window.PRESENTATION_DATA = {
           "R4": null
         },
         "relaxed_edges": [],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [],
-        "action_summary": "Khởi tạo nguồn s = H1: gán _dist_to[H1] = 0.0, gọi pq.insert(H1, 0.0)."
+        "action_summary": "Khởi tạo nguồn s = H1: gán _dist_to[H1] = 0.0, đẩy (0.0, H1) vào Min-Heap."
       },
       {
         "step_index": 1,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "H1",
         "current_vertex_idx": 0,
         "current_dist": 0.0,
+        "best_known_dist": 0.0,
         "settled_vertices": [
           "H1"
         ],
@@ -4413,13 +4781,15 @@ window.PRESENTATION_DATA = {
             "vertex": "R1",
             "idx": 2,
             "dist": 4.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 4.0
           },
           {
             "vertex": "R2",
             "idx": 3,
             "dist": 6.0,
-            "heap_pos": 2
+            "is_stale": false,
+            "best_dist": 6.0
           }
         ],
         "dist_to": {
@@ -4456,8 +4826,8 @@ window.PRESENTATION_DATA = {
             "weight": 4.0,
             "old_dist": null,
             "new_dist": 4.0,
-            "action": "insert",
-            "detail": "pq.insert(R1, 4.0)"
+            "action": "push",
+            "detail": "heappush((4.0, R1))"
           },
           {
             "edge_id": "e_H1_R2",
@@ -4466,23 +4836,25 @@ window.PRESENTATION_DATA = {
             "weight": 6.0,
             "old_dist": null,
             "new_dist": 6.0,
-            "action": "insert",
-            "detail": "pq.insert(R2, 6.0)"
+            "action": "push",
+            "detail": "heappush((6.0, R2))"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_H1_R1",
           "e_H1_R2"
         ],
-        "action_summary": "Bước 1: pq.del_min() rút đỉnh nguồn H1 (dist=0.0). Nới lỏng các cạnh kề, thêm vào IndexMinPQ."
+        "action_summary": "Bước 1: Pop (H1: 0.0) và chốt nguồn H1. Nới lỏng các cạnh kề, đẩy vào Min-Heap."
       },
       {
         "step_index": 2,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R1",
         "current_vertex_idx": 2,
         "current_dist": 4.0,
+        "best_known_dist": 4.0,
         "settled_vertices": [
           "H1",
           "R1"
@@ -4492,13 +4864,15 @@ window.PRESENTATION_DATA = {
             "vertex": "R2",
             "idx": 3,
             "dist": 6.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 6.0
           },
           {
             "vertex": "R3",
             "idx": 4,
             "dist": 12.0,
-            "heap_pos": 2
+            "is_stale": false,
+            "best_dist": 12.0
           }
         ],
         "dist_to": {
@@ -4550,24 +4924,26 @@ window.PRESENTATION_DATA = {
             "weight": 8.0,
             "old_dist": null,
             "new_dist": 12.0,
-            "action": "insert",
-            "detail": "pq.insert(R3, 12.0)"
+            "action": "push",
+            "detail": "heappush((12.0, R3))"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_H1_R1",
           "e_H1_R2",
           "e_R1_R3"
         ],
-        "action_summary": "Bước 2: pq.del_min() rút đỉnh R1 (dist=4.0). Nới lỏng: thêm R3 (12.0) qua insert."
+        "action_summary": "Bước 2: Pop (R1: 4.0) và chốt R1. Nới lỏng: đẩy R3 (12.0)."
       },
       {
         "step_index": 3,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R2",
         "current_vertex_idx": 3,
         "current_dist": 6.0,
+        "best_known_dist": 6.0,
         "settled_vertices": [
           "H1",
           "R1",
@@ -4578,13 +4954,22 @@ window.PRESENTATION_DATA = {
             "vertex": "R3",
             "idx": 4,
             "dist": 10.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 10.0
+          },
+          {
+            "vertex": "R3",
+            "idx": 4,
+            "dist": 12.0,
+            "is_stale": true,
+            "best_dist": 10.0
           },
           {
             "vertex": "R4",
             "idx": 5,
             "dist": 18.0,
-            "heap_pos": 2
+            "is_stale": false,
+            "best_dist": 18.0
           }
         ],
         "dist_to": {
@@ -4631,8 +5016,8 @@ window.PRESENTATION_DATA = {
             "weight": 4.0,
             "old_dist": 12.0,
             "new_dist": 10.0,
-            "action": "decrease_key",
-            "detail": "pq.decrease_key(R3, 10.0): giảm từ 12.0 xuống 10.0"
+            "action": "push_better",
+            "detail": "heappush((10.0, R3)): giảm từ 12.0 → 10.0 (bản cũ thành lỗi thời)"
           },
           {
             "edge_id": "e_R2_R4",
@@ -4641,11 +5026,11 @@ window.PRESENTATION_DATA = {
             "weight": 12.0,
             "old_dist": null,
             "new_dist": 18.0,
-            "action": "insert",
-            "detail": "pq.insert(R4, 18.0)"
+            "action": "push",
+            "detail": "heappush((18.0, R4))"
           }
         ],
-        "decrease_key_nodes": [
+        "stale_pushed_nodes": [
           "R3"
         ],
         "spt_edges": [
@@ -4654,14 +5039,16 @@ window.PRESENTATION_DATA = {
           "e_R2_R3",
           "e_R2_R4"
         ],
-        "action_summary": "Bước 3: pq.del_min() rút đỉnh R2 (dist=6.0). Nới lỏng: giảm R3 (12.0→10.0) qua decrease_key, thêm R4 (18.0) qua insert."
+        "action_summary": "Bước 3: Pop (R2: 6.0) và chốt R2. Nới lỏng: đẩy R3 (10.0, thay 12.0 cũ), đẩy R4 (18.0)."
       },
       {
         "step_index": 4,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R3",
         "current_vertex_idx": 4,
         "current_dist": 10.0,
+        "best_known_dist": 10.0,
         "settled_vertices": [
           "H1",
           "R1",
@@ -4670,10 +5057,25 @@ window.PRESENTATION_DATA = {
         ],
         "pq_snapshot": [
           {
+            "vertex": "R3",
+            "idx": 4,
+            "dist": 12.0,
+            "is_stale": true,
+            "best_dist": 10.0
+          },
+          {
             "vertex": "R4",
             "idx": 5,
             "dist": 15.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 15.0
+          },
+          {
+            "vertex": "R4",
+            "idx": 5,
+            "dist": 18.0,
+            "is_stale": true,
+            "best_dist": 15.0
           }
         ],
         "dist_to": {
@@ -4720,11 +5122,11 @@ window.PRESENTATION_DATA = {
             "weight": 5.0,
             "old_dist": 18.0,
             "new_dist": 15.0,
-            "action": "decrease_key",
-            "detail": "pq.decrease_key(R4, 15.0): giảm từ 18.0 xuống 15.0"
+            "action": "push_better",
+            "detail": "heappush((15.0, R4)): giảm từ 18.0 → 15.0 (bản cũ thành lỗi thời)"
           }
         ],
-        "decrease_key_nodes": [
+        "stale_pushed_nodes": [
           "R4"
         ],
         "spt_edges": [
@@ -4733,14 +5135,92 @@ window.PRESENTATION_DATA = {
           "e_R2_R3",
           "e_R3_R4"
         ],
-        "action_summary": "Bước 4: pq.del_min() rút đỉnh R3 (dist=10.0). Nới lỏng: giảm R4 (18.0→15.0) qua decrease_key."
+        "action_summary": "Bước 4: Pop (R3: 10.0) và chốt R3. Nới lỏng: đẩy R4 (15.0, thay 18.0 cũ)."
       },
       {
         "step_index": 5,
-        "phase": "DEL_MIN",
+        "phase": "LAZY_SKIP",
+        "is_lazy_skip": true,
+        "current_vertex": "R3",
+        "current_vertex_idx": 4,
+        "current_dist": 12.0,
+        "best_known_dist": 10.0,
+        "settled_vertices": [
+          "H1",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "pq_snapshot": [
+          {
+            "vertex": "R4",
+            "idx": 5,
+            "dist": 15.0,
+            "is_stale": false,
+            "best_dist": 15.0
+          },
+          {
+            "vertex": "R4",
+            "idx": 5,
+            "dist": 18.0,
+            "is_stale": true,
+            "best_dist": 15.0
+          }
+        ],
+        "dist_to": {
+          "H1": 0.0,
+          "H2": null,
+          "R1": 4.0,
+          "R2": 6.0,
+          "R3": 10.0,
+          "R4": 15.0
+        },
+        "edge_to": {
+          "H1": null,
+          "H2": null,
+          "R1": {
+            "from": "H1",
+            "to": "R1",
+            "weight": 4.0,
+            "edge_id": "e_H1_R1"
+          },
+          "R2": {
+            "from": "H1",
+            "to": "R2",
+            "weight": 6.0,
+            "edge_id": "e_H1_R2"
+          },
+          "R3": {
+            "from": "R2",
+            "to": "R3",
+            "weight": 4.0,
+            "edge_id": "e_R2_R3"
+          },
+          "R4": {
+            "from": "R3",
+            "to": "R4",
+            "weight": 5.0,
+            "edge_id": "e_R3_R4"
+          }
+        },
+        "relaxed_edges": [],
+        "stale_pushed_nodes": [],
+        "spt_edges": [
+          "e_H1_R1",
+          "e_H1_R2",
+          "e_R2_R3",
+          "e_R3_R4"
+        ],
+        "action_summary": "Bước 5 (LAZY_SKIP): Pop (R3: 12.0) > _dist_to[R3] = 10.0 → Bỏ qua bản sao cũ!"
+      },
+      {
+        "step_index": 6,
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R4",
         "current_vertex_idx": 5,
         "current_dist": 15.0,
+        "best_known_dist": 15.0,
         "settled_vertices": [
           "H1",
           "R1",
@@ -4748,7 +5228,15 @@ window.PRESENTATION_DATA = {
           "R3",
           "R4"
         ],
-        "pq_snapshot": [],
+        "pq_snapshot": [
+          {
+            "vertex": "R4",
+            "idx": 5,
+            "dist": 18.0,
+            "is_stale": true,
+            "best_dist": 15.0
+          }
+        ],
         "dist_to": {
           "H1": 0.0,
           "H2": null,
@@ -4797,30 +5285,95 @@ window.PRESENTATION_DATA = {
             "detail": "Bỏ qua: khoảng cách cũ 4.0 <= đường mới 30.0"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_H1_R1",
           "e_H1_R2",
           "e_R2_R3",
           "e_R3_R4"
         ],
-        "action_summary": "Bước 5: pq.del_min() rút đỉnh R4 (dist=15.0). Nới lỏng: các cạnh không cải thiện."
+        "action_summary": "Bước 6: Pop (R4: 15.0) và chốt R4. Nới lỏng: các cạnh không cải thiện."
+      },
+      {
+        "step_index": 7,
+        "phase": "LAZY_SKIP",
+        "is_lazy_skip": true,
+        "current_vertex": "R4",
+        "current_vertex_idx": 5,
+        "current_dist": 18.0,
+        "best_known_dist": 15.0,
+        "settled_vertices": [
+          "H1",
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "pq_snapshot": [],
+        "dist_to": {
+          "H1": 0.0,
+          "H2": null,
+          "R1": 4.0,
+          "R2": 6.0,
+          "R3": 10.0,
+          "R4": 15.0
+        },
+        "edge_to": {
+          "H1": null,
+          "H2": null,
+          "R1": {
+            "from": "H1",
+            "to": "R1",
+            "weight": 4.0,
+            "edge_id": "e_H1_R1"
+          },
+          "R2": {
+            "from": "H1",
+            "to": "R2",
+            "weight": 6.0,
+            "edge_id": "e_H1_R2"
+          },
+          "R3": {
+            "from": "R2",
+            "to": "R3",
+            "weight": 4.0,
+            "edge_id": "e_R2_R3"
+          },
+          "R4": {
+            "from": "R3",
+            "to": "R4",
+            "weight": 5.0,
+            "edge_id": "e_R3_R4"
+          }
+        },
+        "relaxed_edges": [],
+        "stale_pushed_nodes": [],
+        "spt_edges": [
+          "e_H1_R1",
+          "e_H1_R2",
+          "e_R2_R3",
+          "e_R3_R4"
+        ],
+        "action_summary": "Bước 7 (LAZY_SKIP): Pop (R4: 18.0) > _dist_to[R4] = 15.0 → Bỏ qua bản sao cũ!"
       }
     ],
     "dijkstra_h2_trace": [
       {
         "step_index": 0,
         "phase": "INIT",
+        "is_lazy_skip": false,
         "current_vertex": null,
         "current_vertex_idx": null,
         "current_dist": null,
+        "best_known_dist": null,
         "settled_vertices": [],
         "pq_snapshot": [
           {
             "vertex": "H2",
             "idx": 1,
             "dist": 0.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 0.0
           }
         ],
         "dist_to": {
@@ -4840,16 +5393,18 @@ window.PRESENTATION_DATA = {
           "R4": null
         },
         "relaxed_edges": [],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [],
-        "action_summary": "Khởi tạo nguồn s = H2: gán _dist_to[H2] = 0.0, gọi pq.insert(H2, 0.0)."
+        "action_summary": "Khởi tạo nguồn s = H2: gán _dist_to[H2] = 0.0, đẩy (0.0, H2) vào Min-Heap."
       },
       {
         "step_index": 1,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "H2",
         "current_vertex_idx": 1,
         "current_dist": 0.0,
+        "best_known_dist": 0.0,
         "settled_vertices": [
           "H2"
         ],
@@ -4858,13 +5413,15 @@ window.PRESENTATION_DATA = {
             "vertex": "R3",
             "idx": 4,
             "dist": 6.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 6.0
           },
           {
             "vertex": "R4",
             "idx": 5,
             "dist": 7.0,
-            "heap_pos": 2
+            "is_stale": false,
+            "best_dist": 7.0
           }
         ],
         "dist_to": {
@@ -4901,8 +5458,8 @@ window.PRESENTATION_DATA = {
             "weight": 6.0,
             "old_dist": null,
             "new_dist": 6.0,
-            "action": "insert",
-            "detail": "pq.insert(R3, 6.0)"
+            "action": "push",
+            "detail": "heappush((6.0, R3))"
           },
           {
             "edge_id": "e_H2_R4",
@@ -4911,23 +5468,25 @@ window.PRESENTATION_DATA = {
             "weight": 7.0,
             "old_dist": null,
             "new_dist": 7.0,
-            "action": "insert",
-            "detail": "pq.insert(R4, 7.0)"
+            "action": "push",
+            "detail": "heappush((7.0, R4))"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_H2_R3",
           "e_H2_R4"
         ],
-        "action_summary": "Bước 1: pq.del_min() rút đỉnh nguồn H2 (dist=0.0). Nới lỏng các cạnh kề, thêm vào IndexMinPQ."
+        "action_summary": "Bước 1: Pop (H2: 0.0) và chốt nguồn H2. Nới lỏng các cạnh kề, đẩy vào Min-Heap."
       },
       {
         "step_index": 2,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R3",
         "current_vertex_idx": 4,
         "current_dist": 6.0,
+        "best_known_dist": 6.0,
         "settled_vertices": [
           "H2",
           "R3"
@@ -4937,7 +5496,8 @@ window.PRESENTATION_DATA = {
             "vertex": "R4",
             "idx": 5,
             "dist": 7.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 7.0
           }
         ],
         "dist_to": {
@@ -4978,19 +5538,21 @@ window.PRESENTATION_DATA = {
             "detail": "Bỏ qua: khoảng cách cũ 7.0 <= đường mới 11.0"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_H2_R3",
           "e_H2_R4"
         ],
-        "action_summary": "Bước 2: pq.del_min() rút đỉnh R3 (dist=6.0). Nới lỏng: các cạnh không cải thiện."
+        "action_summary": "Bước 2: Pop (R3: 6.0) và chốt R3. Nới lỏng: các cạnh không cải thiện."
       },
       {
         "step_index": 3,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R4",
         "current_vertex_idx": 5,
         "current_dist": 7.0,
+        "best_known_dist": 7.0,
         "settled_vertices": [
           "H2",
           "R3",
@@ -5001,7 +5563,8 @@ window.PRESENTATION_DATA = {
             "vertex": "R1",
             "idx": 2,
             "dist": 22.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 22.0
           }
         ],
         "dist_to": {
@@ -5043,24 +5606,26 @@ window.PRESENTATION_DATA = {
             "weight": 15.0,
             "old_dist": null,
             "new_dist": 22.0,
-            "action": "insert",
-            "detail": "pq.insert(R1, 22.0)"
+            "action": "push",
+            "detail": "heappush((22.0, R1))"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_R4_R1",
           "e_H2_R3",
           "e_H2_R4"
         ],
-        "action_summary": "Bước 3: pq.del_min() rút đỉnh R4 (dist=7.0). Nới lỏng: thêm R1 (22.0) qua insert."
+        "action_summary": "Bước 3: Pop (R4: 7.0) và chốt R4. Nới lỏng: đẩy R1 (22.0)."
       },
       {
         "step_index": 4,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R1",
         "current_vertex_idx": 2,
         "current_dist": 22.0,
+        "best_known_dist": 22.0,
         "settled_vertices": [
           "H2",
           "R3",
@@ -5072,7 +5637,8 @@ window.PRESENTATION_DATA = {
             "vertex": "R2",
             "idx": 3,
             "dist": 25.0,
-            "heap_pos": 1
+            "is_stale": false,
+            "best_dist": 25.0
           }
         ],
         "dist_to": {
@@ -5119,8 +5685,8 @@ window.PRESENTATION_DATA = {
             "weight": 3.0,
             "old_dist": null,
             "new_dist": 25.0,
-            "action": "insert",
-            "detail": "pq.insert(R2, 25.0)"
+            "action": "push",
+            "detail": "heappush((25.0, R2))"
           },
           {
             "edge_id": "e_R1_R3",
@@ -5133,21 +5699,23 @@ window.PRESENTATION_DATA = {
             "detail": "Bỏ qua: khoảng cách cũ 6.0 <= đường mới 30.0"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_R4_R1",
           "e_R1_R2",
           "e_H2_R3",
           "e_H2_R4"
         ],
-        "action_summary": "Bước 4: pq.del_min() rút đỉnh R1 (dist=22.0). Nới lỏng: thêm R2 (25.0) qua insert."
+        "action_summary": "Bước 4: Pop (R1: 22.0) và chốt R1. Nới lỏng: đẩy R2 (25.0)."
       },
       {
         "step_index": 5,
-        "phase": "DEL_MIN",
+        "phase": "SETTLE_AND_RELAX",
+        "is_lazy_skip": false,
         "current_vertex": "R2",
         "current_vertex_idx": 3,
         "current_dist": 25.0,
+        "best_known_dist": 25.0,
         "settled_vertices": [
           "H2",
           "R3",
@@ -5214,14 +5782,14 @@ window.PRESENTATION_DATA = {
             "detail": "Bỏ qua: khoảng cách cũ 7.0 <= đường mới 37.0"
           }
         ],
-        "decrease_key_nodes": [],
+        "stale_pushed_nodes": [],
         "spt_edges": [
           "e_R4_R1",
           "e_R1_R2",
           "e_H2_R3",
           "e_H2_R4"
         ],
-        "action_summary": "Bước 5: pq.del_min() rút đỉnh R2 (dist=25.0). Nới lỏng: các cạnh không cải thiện."
+        "action_summary": "Bước 5: Pop (R2: 25.0) và chốt R2. Nới lỏng: các cạnh không cải thiện."
       }
     ],
     "floyd_warshall_trace": [
@@ -6760,7 +7328,7 @@ window.PRESENTATION_DATA = {
       window.__DSA_DECK_INITIALIZED__ = true;
 
       let currentSlide = 1;
-      const TOTAL_SLIDES = 20;
+      const TOTAL_SLIDES = 21;
       const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const SLIDE_METADATA = [
@@ -6769,21 +7337,22 @@ window.PRESENTATION_DATA = {
         { num: 3, title: "Biểu diễn đồ thị: EdgeWeightedDigraph & DirectedEdge", tag: "Đồ thị" },
         { num: 4, title: "Bài toán của Dijkstra (SSSP)", tag: "Dijkstra" },
         { num: 5, title: "Ý tưởng Dijkstra: Tham lam & Nới lỏng cạnh", tag: "Dijkstra" },
-        { num: 6, title: "Hàng đợi Định chỉ mục: IndexMinPQ (Khái quát)", tag: "Dijkstra" },
-        { num: 7, title: "Mô phỏng DijkstraSP & IndexMinPQ (5 Đỉnh)", tag: "Dijkstra" },
-        { num: 8, title: "Cài đặt Python: Lớp DijkstraSP", tag: "Dijkstra" },
-        { num: 9, title: "Bài toán của Floyd-Warshall (APSP)", tag: "Floyd-Warshall" },
-        { num: 10, title: "Ý tưởng Floyd: Đỉnh trung gian k", tag: "Floyd-Warshall" },
-        { num: 11, title: "Ý tưởng Floyd: Truy hồi Bellman & In-place", tag: "Floyd-Warshall" },
-        { num: 12, title: "Mô phỏng Floyd-Warshall (_dist & _parent)", tag: "Floyd-Warshall" },
-        { num: 13, title: "Cài đặt Python: Lớp FloydWarshall", tag: "Floyd-Warshall" },
-        { num: 14, title: "Đối chiếu Đặc trưng & Kết quả Chạy thực tế", tag: "Đối chiếu" },
-        { num: 15, title: "Phân tích Độ phức tạp Thời gian", tag: "Hiệu năng" },
-        { num: 16, title: "Độ phức tạp Bộ nhớ & CPU Cache Locality", tag: "Phần cứng" },
-        { num: 17, title: "Ứng dụng Dijkstra: Điều phối Cấp cứu (LC 743)", tag: "Ứng dụng" },
-        { num: 18, title: "Ứng dụng Floyd: LeetCode 1334 (Find the City)", tag: "Ứng dụng" },
-        { num: 19, title: "Mở rộng: Bản đồ lớn & 5 Thuật toán Kinh điển", tag: "Mở rộng" },
-        { num: 20, title: "Tổng kết & Lời cảm ơn", tag: "Kết luận" }
+        { num: 6, title: "Hàng đợi Ưu tiên: Min-Heap & Lazy Deletion", tag: "Dijkstra" },
+        { num: 7, title: "Mô phỏng DijkstraSP & Min-Heap (5 Đỉnh)", tag: "Dijkstra" },
+        { num: 8, title: "Cài đặt Python: Lớp DijkstraSP (Min-Heap)", tag: "Dijkstra" },
+        { num: 9, title: "Độ phức tạp Dijkstra & Mở rộng IndexMinPQ", tag: "Dijkstra" },
+        { num: 10, title: "Bài toán của Floyd-Warshall (APSP)", tag: "Floyd-Warshall" },
+        { num: 11, title: "Ý tưởng Floyd: Đỉnh trung gian k", tag: "Floyd-Warshall" },
+        { num: 12, title: "Ý tưởng Floyd: Truy hồi Bellman & In-place", tag: "Floyd-Warshall" },
+        { num: 13, title: "Mô phỏng Floyd-Warshall (_dist & _parent)", tag: "Floyd-Warshall" },
+        { num: 14, title: "Cài đặt Python: Lớp FloydWarshall", tag: "Floyd-Warshall" },
+        { num: 15, title: "Độ phức tạp Floyd-Warshall & So sánh APSP", tag: "Floyd-Warshall" },
+        { num: 16, title: "Đối chiếu Đặc trưng & Kết quả Chạy thực tế", tag: "Đối chiếu" },
+        { num: 17, title: "Độ phức tạp Bộ nhớ & CPU Cache Locality", tag: "Phần cứng" },
+        { num: 18, title: "Ứng dụng Dijkstra: Điều phối Cấp cứu (LC 743)", tag: "Ứng dụng" },
+        { num: 19, title: "Ứng dụng Floyd: LeetCode 1334 (Find the City)", tag: "Ứng dụng" },
+        { num: 20, title: "Mở rộng: Bản đồ lớn & 5 Thuật toán Kinh điển", tag: "Mở rộng" },
+        { num: 21, title: "Tổng kết & Lời cảm ơn", tag: "Kết luận" }
       ];
 
       /* ======================================================================
@@ -6916,7 +7485,7 @@ window.PRESENTATION_DATA = {
           setTimeout(() => CodeView.upgradeAll(), 60);
         });
 
-        setupInteractiveCodeCards("s8", "s8-code-view", "s8-code-pre", "s8-code-badge", "EdgeWeightedDigraph + IndexMinPQ");
+        setupInteractiveCodeCards("s8", "s8-code-view", "s8-code-pre", "s8-code-badge", "EdgeWeightedDigraph + heapq Min-Heap");
         setupInteractiveCodeCards("s13", "s13-code-view", "s13-code-pre", "s13-code-badge", "_dist & _parent Matrix");
       }
 
@@ -6935,6 +7504,9 @@ window.PRESENTATION_DATA = {
           if (!card) {
             lines.forEach(l => l.classList.remove("hl", "dim"));
             if (badge) badge.textContent = defaultLabel;
+            if (pre.scrollTop > 0) {
+              pre.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+            }
             return;
           }
           const [start, end] = card.dataset.lines.split("-").map(Number);
@@ -6947,9 +7519,29 @@ window.PRESENTATION_DATA = {
           if (badge) badge.textContent = card.dataset.label || defaultLabel;
 
           const firstHit = view.querySelector(`.cw-line[data-l="${start}"]`);
-          if (firstHit) {
-            const targetTop = Math.max(0, firstHit.offsetTop - 36);
-            pre.scrollTo({ top: targetTop, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+          const lastHit = view.querySelector(`.cw-line[data-l="${end}"]`) || firstHit;
+          if (firstHit && lastHit) {
+            const blockTop = firstHit.offsetTop - view.offsetTop;
+            const blockBottom = (lastHit.offsetTop - view.offsetTop) + lastHit.offsetHeight;
+            const viewTop = pre.scrollTop;
+            const viewBottom = viewTop + pre.clientHeight;
+            const pad = 14;
+
+            if (blockTop < viewTop + pad) {
+              pre.scrollTo({
+                top: Math.max(0, blockTop - pad),
+                behavior: REDUCED_MOTION ? "auto" : "smooth"
+              });
+            } else if (blockBottom > viewBottom - pad) {
+              const targetTop = Math.min(
+                Math.max(0, blockTop - pad),
+                Math.max(0, blockBottom - pre.clientHeight + pad)
+              );
+              pre.scrollTo({
+                top: targetTop,
+                behavior: REDUCED_MOTION ? "auto" : "smooth"
+              });
+            }
           }
         }
 
@@ -7049,13 +7641,13 @@ window.PRESENTATION_DATA = {
             toggleFullscreen();
           } else if (e.key === "p" || e.key === "P") {
             if (currentSlide === 7) s7_togglePlay();
-            if (currentSlide === 12) s12_togglePlay();
+            if (currentSlide === 13) s12_togglePlay();
           } else if (e.key === "n" || e.key === "N") {
             if (currentSlide === 7) s7_changeStep(1);
-            if (currentSlide === 12) s12_changeStep(1);
+            if (currentSlide === 13) s12_changeStep(1);
           } else if (e.key === "r" || e.key === "R") {
             if (currentSlide === 7) { s7_stopPlay(); window.s7_step = 0; window.s7_renderStep(0); }
-            if (currentSlide === 12) { s12_stopPlay(); window.s12_step = 0; window.s12_renderStep(0); }
+            if (currentSlide === 13) { s12_stopPlay(); window.s12_step = 0; window.s12_renderStep(0); }
           } else if (e.key === "t" || e.key === "T") {
             e.preventDefault();
             toggleTimelineDrawer();
@@ -7099,11 +7691,11 @@ window.PRESENTATION_DATA = {
 
         if (currentSlide === 7 && typeof window.s7_renderStep === "function") {
           window.s7_renderStep(window.s7_step || 0);
-        } else if (currentSlide === 12 && typeof window.s12_renderStep === "function") {
+        } else if (currentSlide === 13 && typeof window.s12_renderStep === "function") {
           window.s12_renderStep(window.s12_step || 0);
-        } else if (currentSlide === 17) {
-          renderEmergencyMap(window.s17_activeDispatch || "H2");
         } else if (currentSlide === 18) {
+          renderEmergencyMap(window.s17_activeDispatch || "H2");
+        } else if (currentSlide === 19) {
           initLeetCode1334Slide();
         }
 
@@ -7265,72 +7857,72 @@ window.PRESENTATION_DATA = {
 
         function setRelaxed(relaxed) {
           if (relaxed) {
-            oldEdge.setAttribute("stroke", "#D6D1C7");
+            oldEdge.setAttribute("stroke", "#D8B698");
             oldEdge.setAttribute("stroke-width", "2.2");
             oldEdge.setAttribute("marker-end", "url(#s5-arrow-muted)");
             oldEdge.style.opacity = "0.55";
-            oldBox.setAttribute("fill", "#FAF8F5");
-            oldBox.setAttribute("stroke", "#D6D1C7");
-            oldText.setAttribute("fill", "#9AA0B3");
+            oldBox.setAttribute("fill", "#FFF9F0");
+            oldBox.setAttribute("stroke", "#D8B698");
+            oldText.setAttribute("fill", "#A58077");
             oldText.textContent = "Cũ = 9 (Bỏ)";
 
-            newEdge.setAttribute("stroke", "#1E6F5C");
+            newEdge.setAttribute("stroke", "#1B664E");
             newEdge.setAttribute("stroke-width", "4.5");
             newEdge.setAttribute("marker-end", "url(#s5-arrow-green)");
             newEdge.style.setProperty("--path-len", "170");
             newEdge.classList.remove("path-draw-anim");
             void newEdge.offsetWidth;
             newEdge.classList.add("path-draw-anim");
-            newBox.setAttribute("fill", "#EFF8F5");
-            newBox.setAttribute("stroke", "#1E6F5C");
-            newText.setAttribute("fill", "#114539");
+            newBox.setAttribute("fill", "#EDF7F2");
+            newBox.setAttribute("stroke", "#1B664E");
+            newText.setAttribute("fill", "#0F3E2F");
 
-            nodeV.setAttribute("fill", "#D6F0E8");
-            nodeV.setAttribute("stroke", "#1E6F5C");
+            nodeV.setAttribute("fill", "#D3ECE0");
+            nodeV.setAttribute("stroke", "#1B664E");
             nodeV.classList.remove("node-pop");
             void nodeV.offsetWidth;
             nodeV.classList.add("node-pop");
-            nodeVTxt.setAttribute("fill", "#114539");
+            nodeVTxt.setAttribute("fill", "#0F3E2F");
 
             rippleU.classList.remove("hidden");
             rippleU.classList.add("node-ripple");
             rippleV.classList.remove("hidden");
             rippleV.classList.add("node-ripple");
 
-            resBg.setAttribute("fill", "#1E6F5C");
-            resBg.setAttribute("stroke", "#1E6F5C");
-            resTxt.setAttribute("fill", "#FFFFFF");
+            resBg.setAttribute("fill", "#1B664E");
+            resBg.setAttribute("stroke", "#1B664E");
+            resTxt.setAttribute("fill", "#FFF0DC");
             resTxt.textContent = "3 + 4 = 7 < 9  ➔  Cập nhật dist[v] = 7!";
             if (caption) caption.textContent = "Đã nới lỏng thành công: khoảng cách tới v giảm từ 9 xuống 7 qua đỉnh u.";
           } else {
-            oldEdge.setAttribute("stroke", "#A61C3C");
+            oldEdge.setAttribute("stroke", "#B91C1C");
             oldEdge.setAttribute("stroke-width", "3.5");
             oldEdge.setAttribute("marker-end", "url(#s5-arrow-red)");
             oldEdge.style.opacity = "1";
-            oldBox.setAttribute("fill", "#FDF2F4");
-            oldBox.setAttribute("stroke", "#F5C2CE");
-            oldText.setAttribute("fill", "#8A1430");
+            oldBox.setAttribute("fill", "#FEF1F1");
+            oldBox.setAttribute("stroke", "#F8BDBD");
+            oldText.setAttribute("fill", "#991B1B");
             oldText.textContent = "Đường cũ = 9";
 
-            newEdge.setAttribute("stroke", "#A8A29E");
+            newEdge.setAttribute("stroke", "#A58077");
             newEdge.setAttribute("stroke-width", "3");
             newEdge.setAttribute("marker-end", "url(#s5-arrow-muted)");
             newEdge.classList.remove("path-draw-anim");
-            newBox.setAttribute("fill", "#FFFFFF");
-            newBox.setAttribute("stroke", "#D6D1C7");
-            newText.setAttribute("fill", "#555E6B");
+            newBox.setAttribute("fill", "#FFF9F0");
+            newBox.setAttribute("stroke", "#D8B698");
+            newText.setAttribute("fill", "#643E42");
 
-            nodeV.setAttribute("fill", "#FDF2F4");
-            nodeV.setAttribute("stroke", "#A61C3C");
+            nodeV.setAttribute("fill", "#FEF1F1");
+            nodeV.setAttribute("stroke", "#B91C1C");
             nodeV.classList.remove("node-pop");
-            nodeVTxt.setAttribute("fill", "#8A1430");
+            nodeVTxt.setAttribute("fill", "#991B1B");
 
             rippleU.classList.add("hidden");
             rippleV.classList.add("hidden");
 
-            resBg.setAttribute("fill", "#F3F0EA");
-            resBg.setAttribute("stroke", "#D6D1C7");
-            resTxt.setAttribute("fill", "#434B57");
+            resBg.setAttribute("fill", "#F5E1C8");
+            resBg.setAttribute("stroke", "#D8B698");
+            resTxt.setAttribute("fill", "#522C30");
             resTxt.textContent = 'Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"';
             if (caption) caption.textContent = "Bấm nút phía trên để quan sát đường đi vòng qua u rút ngắn dist[v]";
           }
@@ -7362,12 +7954,12 @@ window.PRESENTATION_DATA = {
 
         function setViaK(active) {
           if (active) {
-            direct.setAttribute("stroke", "#D6D1C7");
+            direct.setAttribute("stroke", "#D8B698");
             direct.setAttribute("stroke-width", "2.2");
             direct.style.opacity = "0.55";
-            directBox.setAttribute("fill", "#FAF8F5");
-            directBox.setAttribute("stroke", "#D6D1C7");
-            directTxt.setAttribute("fill", "#9AA0B3");
+            directBox.setAttribute("fill", "#FFF9F0");
+            directBox.setAttribute("stroke", "#D8B698");
+            directTxt.setAttribute("fill", "#A58077");
 
             [ik, kj].forEach(p => {
               p.setAttribute("stroke", "#0F4C5C");
@@ -7393,35 +7985,35 @@ window.PRESENTATION_DATA = {
 
             resBg.setAttribute("fill", "#0F4C5C");
             resBg.setAttribute("stroke", "#0F4C5C");
-            resTxt.setAttribute("fill", "#FFFFFF");
+            resTxt.setAttribute("fill", "#FFF0DC");
             resTxt.textContent = "4 + 5 = 9 < 12  ➔  Cập nhật D^(k)[i][j] = 9!";
             if (caption) caption.textContent = "Đi qua trạm trung gian k giúp rút ngắn D[i][j] từ 12 xuống 9.";
           } else {
-            direct.setAttribute("stroke", "#C84B31");
+            direct.setAttribute("stroke", "#790B13");
             direct.setAttribute("stroke-width", "3.5");
             direct.style.opacity = "1";
-            directBox.setAttribute("fill", "#FDF3F0");
-            directBox.setAttribute("stroke", "#F5D0C5");
-            directTxt.setAttribute("fill", "#872B18");
+            directBox.setAttribute("fill", "#FBF0EC");
+            directBox.setAttribute("stroke", "#E8BBB3");
+            directTxt.setAttribute("fill", "#4B070B");
 
             [ik, kj].forEach(p => {
-              p.setAttribute("stroke", "#A8A29E");
+              p.setAttribute("stroke", "#A58077");
               p.setAttribute("stroke-width", "3");
               p.setAttribute("marker-end", "url(#s10idea-arrow-muted)");
               p.classList.remove("path-draw-anim");
             });
             [ikBox, kjBox].forEach(b => {
-              b.setAttribute("fill", "#FFFFFF");
-              b.setAttribute("stroke", "#D6D1C7");
+              b.setAttribute("fill", "#FFF9F0");
+              b.setAttribute("stroke", "#D8B698");
             });
-            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#555E6B"));
+            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#643E42"));
 
             rippleK.classList.add("hidden");
             nodeK.classList.remove("node-pop");
 
-            resBg.setAttribute("fill", "#F3F0EA");
-            resBg.setAttribute("stroke", "#D6D1C7");
-            resTxt.setAttribute("fill", "#434B57");
+            resBg.setAttribute("fill", "#F5E1C8");
+            resBg.setAttribute("stroke", "#D8B698");
+            resTxt.setAttribute("fill", "#522C30");
             resTxt.textContent = 'Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"';
             if (caption) caption.textContent = "Hỏi: Đi vòng qua k (đoạn i → k cộng k → j) có ngắn hơn đường cũ không?";
           }
@@ -7475,19 +8067,22 @@ window.PRESENTATION_DATA = {
       }
 
       /* ======================================================================
-         8. Simulation Engine: Slide 7 (DijkstraSP + IndexMinPQ)
+         8. Simulation Engine: Slide 7 (DijkstraSP + Min-Heap & Lazy Deletion)
          ====================================================================== */
       window.s7_step = 0;
       let s7_playTimer = null;
       let s7_speed = 1;
 
       const DIJKSTRA_HUMAN_DESCRIPTIONS = [
-        "Bước 0 (Khởi tạo): Đặt _dist_to[A] = 0.0, các đỉnh còn lại là vô cùng (∞). Đưa (A: 0.0) vào IndexMinPQ.",
-        "Bước 1: pq.del_min() rút đỉnh nguồn A (dist=0.0) và chốt đỉnh A. Nới lỏng cạnh A→B (5.0) và A→C (2.0) qua lệnh pq.insert(B, 5.0) và pq.insert(C, 2.0).",
-        "Bước 2: pq.del_min() rút đỉnh C (dist=2.0) và chốt đỉnh C. Cạnh C→B (2+1=3.0 < 5.0) gọi pq.decrease_key(B, 3.0) trực tiếp giảm khóa! Thêm D (9.0) và E (11.0).",
-        "Bước 3: pq.del_min() rút đỉnh B (dist=3.0) và chốt đỉnh B. Cạnh B→D (3+4=7.0 < 9.0) gọi pq.decrease_key(D, 7.0) trực tiếp giảm khóa! Cạnh B→E (11.0) không cải thiện.",
-        "Bước 4: pq.del_min() rút đỉnh D (dist=7.0) và chốt đỉnh D. Cạnh D→E (7+3=10.0 < 11.0) gọi pq.decrease_key(E, 10.0) trực tiếp giảm khóa!",
-        "Bước 5: pq.del_min() rút đỉnh E (dist=10.0) và chốt đỉnh E. Đỉnh E không có cạnh đi ra. Hàng đợi IndexMinPQ rỗng. Toàn bộ 5 đỉnh đã chốt tối ưu!"
+        "Bước 0 (Khởi tạo): Đặt _dist_to[A] = 0.0, các đỉnh còn lại là vô cùng (∞). Đẩy (A: 0.0) vào Min-Heap.",
+        "Bước 1: heappop() rút (A: 0.0) và chốt nguồn A. Nới lỏng cạnh A→B (5.0) và A→C (2.0), đẩy vào Min-Heap.",
+        "Bước 2: heappop() rút (C: 2.0) và chốt C. Cạnh C→B (3.0 < 5.0) đẩy bản mới (B: 3.0) khiến (B: 5.0) thành bản cũ! Đồng thời đẩy D (9.0), E (11.0).",
+        "Bước 3: heappop() rút (B: 3.0) và chốt B. Cạnh B→D (7.0 < 9.0) đẩy (D: 7.0), để lại bản cũ (D: 9.0). Cạnh B→E (11.0) không cải thiện.",
+        "Bước 4 (Lazy Deletion): heappop() rút bản sao cũ (B: 5.0). Thấy 5.0 > _dist_to[B] (3.0) ➔ Bỏ qua ngay trong O(1)!",
+        "Bước 5: heappop() rút (D: 7.0) và chốt D. Cạnh D→E (10.0 < 11.0) đẩy bản mới (E: 10.0), khiến (E: 11.0) trở thành bản cũ.",
+        "Bước 6 (Lazy Deletion): heappop() rút bản sao cũ (D: 9.0). Thấy 9.0 > _dist_to[D] (7.0) ➔ Bỏ qua ngay trong O(1)!",
+        "Bước 7: heappop() rút (E: 10.0) và chốt đỉnh đích E (không có cạnh đi ra). Toàn bộ 5 đỉnh đã đạt tối ưu!",
+        "Bước 8 (Lazy Deletion): heappop() rút bản sao cũ cuối cùng (E: 11.0) > 10.0 và bỏ qua. Min-Heap rỗng, kết thúc thuật toán!"
       ];
 
       function initDijkstraSim() {
@@ -7517,7 +8112,7 @@ window.PRESENTATION_DATA = {
             const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
             path.setAttribute("id", `s7-edge-${edge.id}`);
             path.setAttribute("d", geom.dStr);
-            path.setAttribute("stroke", "#A8A29E");
+            path.setAttribute("stroke", "#A58077");
             path.setAttribute("stroke-width", "3");
             path.setAttribute("fill", "none");
             path.setAttribute("marker-end", "url(#s7-arrowhead)");
@@ -7530,15 +8125,15 @@ window.PRESENTATION_DATA = {
             rect.setAttribute("width", "36");
             rect.setAttribute("height", "24");
             rect.setAttribute("rx", "6");
-            rect.setAttribute("fill", "#FFFFFF");
-            rect.setAttribute("stroke", "#D6D1C7");
+            rect.setAttribute("fill", "#FFF9F0");
+            rect.setAttribute("stroke", "#D8B698");
             rect.setAttribute("stroke-width", "1.5");
             labelG.appendChild(rect);
 
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", geom.midX);
             text.setAttribute("y", geom.midY + 5);
-            text.setAttribute("fill", "#C84B31");
+            text.setAttribute("fill", "#790B13");
             text.setAttribute("font-size", "14");
             text.setAttribute("font-weight", "600");
             text.setAttribute("text-anchor", "middle");
@@ -7557,7 +8152,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", node.y);
             ripple.setAttribute("r", "40");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", "#1E6F5C");
+            ripple.setAttribute("stroke", "#1B664E");
             ripple.setAttribute("stroke-width", "2.5");
             ripple.setAttribute("class", "hidden");
             g.appendChild(ripple);
@@ -7567,8 +8162,8 @@ window.PRESENTATION_DATA = {
             circle.setAttribute("cx", node.x);
             circle.setAttribute("cy", node.y);
             circle.setAttribute("r", "34");
-            circle.setAttribute("fill", "#FFFFFF");
-            circle.setAttribute("stroke", "#6E7785");
+            circle.setAttribute("fill", "#FFF9F0");
+            circle.setAttribute("stroke", "#7A5458");
             circle.setAttribute("stroke-width", "3.2");
             circle.style.transition = "fill 0.25s ease, stroke 0.25s ease";
             g.appendChild(circle);
@@ -7576,7 +8171,7 @@ window.PRESENTATION_DATA = {
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", node.x);
             text.setAttribute("y", node.y + 6);
-            text.setAttribute("fill", "#1F242D");
+            text.setAttribute("fill", "#2A1215");
             text.setAttribute("font-weight", "700");
             text.setAttribute("font-size", "19");
             text.setAttribute("text-anchor", "middle");
@@ -7588,16 +8183,16 @@ window.PRESENTATION_DATA = {
           });
         }
 
-        // Clickable step pills (0..5)
+        // Clickable step pills (0..8, đánh dấu Lazy Skip bằng dấu ×)
         const pillsBox = document.getElementById("s7-step-pills");
         if (pillsBox) {
           pillsBox.innerHTML = "";
           trace.forEach((fr, idx) => {
             const b = document.createElement("button");
-            b.className = "pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700";
+            b.className = "pill-btn px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-700";
             b.dataset.s7Pill = idx;
-            b.textContent = idx === 0 ? "B0" : fr.current_vertex;
-            b.title = `Nhảy tới Bước ${idx}`;
+            b.textContent = idx === 0 ? "B0" : (fr.is_lazy_skip ? `${fr.current_vertex}×` : fr.current_vertex);
+            b.title = fr.is_lazy_skip ? `Bước ${idx}: Lazy Skip (${fr.current_vertex})` : `Nhảy tới Bước ${idx}`;
             b.addEventListener("click", () => {
               s7_stopPlay();
               window.s7_step = idx;
@@ -7696,20 +8291,32 @@ window.PRESENTATION_DATA = {
 
         document.querySelectorAll("[data-s7-pill]").forEach((btn) => {
           const idx = Number(btn.dataset.s7Pill);
-          btn.className = idx === stepIdx
-            ? "pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm"
-            : "pill-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100";
+          const fr = trace[idx];
+          if (idx === stepIdx) {
+            btn.className = fr && fr.is_lazy_skip
+              ? "pill-btn px-2 py-1 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-sm"
+              : "pill-btn px-2 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm";
+          } else {
+            btn.className = fr && fr.is_lazy_skip
+              ? "pill-btn px-2 py-1 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50"
+              : "pill-btn px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100";
+          }
         });
+
+        const stalePushed = frame.stale_pushed_nodes || [];
 
         if (badge) {
           if (stepIdx === 0) {
             badge.textContent = "KHỞI TẠO NGUỒN A (ĐỈNH 0)";
             badge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800";
-          } else if (frame.decrease_key_nodes && frame.decrease_key_nodes.length > 0) {
-            badge.textContent = `RÚT ĐỈNH ${frame.current_vertex} • CÓ DECREASE_KEY`;
+          } else if (frame.is_lazy_skip) {
+            badge.textContent = `LAZY_SKIP • BỎ QUA (${frame.current_vertex}: ${frame.current_dist.toFixed(1)})`;
+            badge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300";
+          } else if (stalePushed.length > 0) {
+            badge.textContent = `CHỐT ${frame.current_vertex} • SINH BẢN SAO CŨ`;
             badge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300";
           } else {
-            badge.textContent = `RÚT ĐỈNH ${frame.current_vertex} (dist = ${frame.current_dist !== null ? frame.current_dist.toFixed(1) : "0.0"})`;
+            badge.textContent = `RÚT & CHỐT ${frame.current_vertex} (dist = ${frame.current_dist !== null ? frame.current_dist.toFixed(1) : "0.0"})`;
             badge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
           }
         }
@@ -7721,7 +8328,6 @@ window.PRESENTATION_DATA = {
         const nodes = data.sample_graph_5.nodes_layout;
         const settled = frame.settled_vertices || [];
         const inPQ = (frame.pq_snapshot || []).map(p => p.vertex);
-        const decNodes = frame.decrease_key_nodes || [];
 
         nodes.forEach((n) => {
           const circle = document.getElementById(`s7-node-${n.id}`);
@@ -7729,54 +8335,58 @@ window.PRESENTATION_DATA = {
           if (!circle) return;
 
           if (ripple) {
-            if (frame.current_vertex === n.id || decNodes.includes(n.id)) {
-              ripple.setAttribute("stroke", decNodes.includes(n.id) ? "#B4690E" : "#1E6F5C");
+            if (frame.current_vertex === n.id || stalePushed.includes(n.id)) {
+              ripple.setAttribute("stroke", (frame.is_lazy_skip || stalePushed.includes(n.id)) ? "#914E07" : "#1B664E");
               ripple.setAttribute("class", "node-ripple");
             } else {
               ripple.setAttribute("class", "hidden");
             }
           }
 
-          if (settled.includes(n.id)) {
-            circle.setAttribute("fill", "#D6F0E8");
-            circle.setAttribute("stroke", "#1E6F5C");
+          if (frame.is_lazy_skip && frame.current_vertex === n.id) {
+            circle.setAttribute("fill", "#D3ECE0");
+            circle.setAttribute("stroke", "#914E07");
+            circle.setAttribute("stroke-width", "4.2");
+          } else if (settled.includes(n.id)) {
+            circle.setAttribute("fill", "#D3ECE0");
+            circle.setAttribute("stroke", "#1B664E");
             circle.setAttribute("stroke-width", "3.8");
-          } else if (decNodes.includes(n.id)) {
-            circle.setAttribute("fill", "#FDEFD2");
-            circle.setAttribute("stroke", "#B4690E");
+          } else if (stalePushed.includes(n.id)) {
+            circle.setAttribute("fill", "#FAEBCE");
+            circle.setAttribute("stroke", "#914E07");
             circle.setAttribute("stroke-width", "4");
           } else if (inPQ.includes(n.id)) {
-            circle.setAttribute("fill", "#FDF3F0");
-            circle.setAttribute("stroke", "#C84B31");
+            circle.setAttribute("fill", "#FBF0EC");
+            circle.setAttribute("stroke", "#790B13");
             circle.setAttribute("stroke-width", "3.2");
           } else {
-            circle.setAttribute("fill", "#FFFFFF");
-            circle.setAttribute("stroke", "#6E7785");
+            circle.setAttribute("fill", "#FFF9F0");
+            circle.setAttribute("stroke", "#7A5458");
             circle.setAttribute("stroke-width", "3.2");
           }
         });
 
         const edges = data.sample_graph_5.edges;
         const sptEdges = frame.spt_edges || [];
-        const decEdges = (frame.relaxed_edges || []).filter(r => r.action === "decrease_key").map(r => r.edge_id);
+        const pushedBetterEdges = (frame.relaxed_edges || []).filter(r => r.action === "push_better").map(r => r.edge_id);
 
         edges.forEach((edge) => {
           const path = document.getElementById(`s7-edge-${edge.id}`);
           if (!path) return;
 
           path.classList.remove("edge-flow-active");
-          if (decEdges.includes(edge.id)) {
-            path.setAttribute("stroke", "#B4690E");
+          if (pushedBetterEdges.includes(edge.id)) {
+            path.setAttribute("stroke", "#914E07");
             path.setAttribute("stroke-width", "4.2");
             path.setAttribute("marker-end", "url(#s7-arrowhead-amber)");
             path.classList.add("edge-flow-active");
           } else if (sptEdges.includes(edge.id)) {
-            path.setAttribute("stroke", "#1E6F5C");
+            path.setAttribute("stroke", "#1B664E");
             path.setAttribute("stroke-width", "3.8");
             path.setAttribute("marker-end", "url(#s7-arrowhead-active)");
             path.classList.add("edge-flow-active");
           } else {
-            path.setAttribute("stroke", "#D6D1C7");
+            path.setAttribute("stroke", "#D8B698");
             path.setAttribute("stroke-width", "2.4");
             path.setAttribute("marker-end", "url(#s7-arrowhead)");
           }
@@ -7787,19 +8397,21 @@ window.PRESENTATION_DATA = {
           const pqItems = frame.pq_snapshot || [];
           if (pqItems.length > 0) {
             pqItems.forEach((item) => {
-              const isDecreased = decNodes.includes(item.vertex);
               const span = document.createElement("span");
-              if (isDecreased) {
-                span.className = "px-3 py-1 rounded-xl bg-amber-50 border-2 border-amber-500 text-amber-900 font-semibold shadow-sm flex items-center gap-1.5";
-                span.innerHTML = `<span>(${item.vertex}: ${item.dist.toFixed(1)})</span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-semibold uppercase">decrease_key</span>`;
+              if (item.is_stale) {
+                span.className = "px-2.5 py-1 rounded-xl bg-amber-50/90 border border-dashed border-amber-400 text-amber-800 font-medium shadow-sm flex items-center gap-1.5 opacity-85";
+                span.innerHTML = `<span class="line-through">(${item.vertex}: ${item.dist.toFixed(1)})</span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-semibold uppercase">cũ</span>`;
+              } else if (stalePushed.includes(item.vertex)) {
+                span.className = "px-2.5 py-1 rounded-xl bg-blue-50 border-2 border-blue-600 text-blue-900 font-semibold shadow-sm flex items-center gap-1.5";
+                span.innerHTML = `<span>(${item.vertex}: ${item.dist.toFixed(1)})</span> <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white font-semibold uppercase">mới</span>`;
               } else {
-                span.className = "px-3 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-semibold shadow-sm";
+                span.className = "px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-semibold shadow-sm";
                 span.textContent = `(${item.vertex}: ${item.dist.toFixed(1)})`;
               }
               heapBox.appendChild(span);
             });
           } else {
-            heapBox.innerHTML = `<span class="text-slate-500 text-sm font-medium">IndexMinPQ rỗng (Cả 5 đỉnh đã chốt tối ưu)</span>`;
+            heapBox.innerHTML = `<span class="text-slate-500 text-sm font-medium">Min-Heap rỗng (Cả 5 đỉnh đã chốt tối ưu)</span>`;
           }
         }
 
@@ -7827,9 +8439,12 @@ window.PRESENTATION_DATA = {
         });
 
         if (pathBox) {
-          if (stepIdx >= 4) {
-            pathBox.textContent = "A → C → B → D → E (Tổng chi phí = 10.0)";
+          if (stepIdx >= 7) {
+            pathBox.textContent = "A → C → B → D → E (Tổng chi phí = 10.0 • Đã chốt)";
             pathBox.className = "font-semibold text-emerald-700 text-base";
+          } else if (stepIdx >= 5) {
+            pathBox.textContent = "A → C → B → D → E (Tổng chi phí tạm = 10.0)";
+            pathBox.className = "font-semibold text-blue-700 text-base";
           } else {
             pathBox.textContent = "Đang thực thi các bước nới lỏng...";
             pathBox.className = "font-medium text-slate-500 text-sm";
@@ -7881,7 +8496,7 @@ window.PRESENTATION_DATA = {
             const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
             path.setAttribute("id", `s12-edge-${edge.id}`);
             path.setAttribute("d", geom.dStr);
-            path.setAttribute("stroke", "#A8A29E");
+            path.setAttribute("stroke", "#A58077");
             path.setAttribute("stroke-width", "3");
             path.setAttribute("fill", "none");
             path.setAttribute("marker-end", "url(#s12-arrowhead)");
@@ -7894,8 +8509,8 @@ window.PRESENTATION_DATA = {
             rect.setAttribute("width", "36");
             rect.setAttribute("height", "24");
             rect.setAttribute("rx", "6");
-            rect.setAttribute("fill", "#FFFFFF");
-            rect.setAttribute("stroke", "#D6D1C7");
+            rect.setAttribute("fill", "#FFF9F0");
+            rect.setAttribute("stroke", "#D8B698");
             rect.setAttribute("stroke-width", "1.5");
             labelG.appendChild(rect);
 
@@ -7931,8 +8546,8 @@ window.PRESENTATION_DATA = {
             circle.setAttribute("cx", node.x);
             circle.setAttribute("cy", node.y);
             circle.setAttribute("r", "34");
-            circle.setAttribute("fill", "#FFFFFF");
-            circle.setAttribute("stroke", "#6E7785");
+            circle.setAttribute("fill", "#FFF9F0");
+            circle.setAttribute("stroke", "#7A5458");
             circle.setAttribute("stroke-width", "3.2");
             circle.style.transition = "fill 0.25s ease, stroke 0.25s ease";
             g.appendChild(circle);
@@ -7940,7 +8555,7 @@ window.PRESENTATION_DATA = {
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", node.x);
             text.setAttribute("y", node.y + 6);
-            text.setAttribute("fill", "#1F242D");
+            text.setAttribute("fill", "#2A1215");
             text.setAttribute("font-weight", "700");
             text.setAttribute("font-size", "19");
             text.setAttribute("text-anchor", "middle");
@@ -8089,7 +8704,7 @@ window.PRESENTATION_DATA = {
 
           if (ripple) {
             if (isFrom || isTo || isK) {
-              ripple.setAttribute("stroke", isFrom ? "#C84B31" : (isTo ? "#1E6F5C" : "#0F4C5C"));
+              ripple.setAttribute("stroke", isFrom ? "#790B13" : (isTo ? "#1B664E" : "#0F4C5C"));
               ripple.setAttribute("class", "node-ripple");
             } else {
               ripple.setAttribute("class", "hidden");
@@ -8097,20 +8712,20 @@ window.PRESENTATION_DATA = {
           }
 
           if (isFrom) {
-            circle.setAttribute("fill", "#FDF3F0");
-            circle.setAttribute("stroke", "#C84B31");
+            circle.setAttribute("fill", "#FBF0EC");
+            circle.setAttribute("stroke", "#790B13");
             circle.setAttribute("stroke-width", "4.2");
           } else if (isTo) {
-            circle.setAttribute("fill", "#D6F0E8");
-            circle.setAttribute("stroke", "#1E6F5C");
+            circle.setAttribute("fill", "#D3ECE0");
+            circle.setAttribute("stroke", "#1B664E");
             circle.setAttribute("stroke-width", "4.2");
           } else if (isK) {
             circle.setAttribute("fill", "#DCEEF2");
             circle.setAttribute("stroke", "#0F4C5C");
             circle.setAttribute("stroke-width", "4");
           } else {
-            circle.setAttribute("fill", "#FFFFFF");
-            circle.setAttribute("stroke", "#6E7785");
+            circle.setAttribute("fill", "#FFF9F0");
+            circle.setAttribute("stroke", "#7A5458");
             circle.setAttribute("stroke-width", "3.2");
           }
         });
@@ -8128,12 +8743,12 @@ window.PRESENTATION_DATA = {
                 (edge.source === frame.k_vertex && edge.target === pair.to)
               ));
             if (touchesPair) {
-              path.setAttribute("stroke", "#C84B31");
+              path.setAttribute("stroke", "#790B13");
               path.setAttribute("stroke-width", "4");
               path.setAttribute("marker-end", "url(#s12-arrowhead-hover)");
               path.classList.add("edge-flow-active");
             } else {
-              path.setAttribute("stroke", "#E6E1D6");
+              path.setAttribute("stroke", "#E8CEB0");
               path.setAttribute("stroke-width", "2.2");
               path.setAttribute("marker-end", "url(#s12-arrowhead)");
             }
@@ -8145,7 +8760,7 @@ window.PRESENTATION_DATA = {
               path.setAttribute("marker-end", "url(#s12-arrowhead-active)");
               path.classList.add("edge-flow-active");
             } else {
-              path.setAttribute("stroke", "#D6D1C7");
+              path.setAttribute("stroke", "#D8B698");
               path.setAttribute("stroke-width", "2.5");
               path.setAttribute("marker-end", "url(#s12-arrowhead)");
             }
@@ -8336,13 +8951,13 @@ window.PRESENTATION_DATA = {
         mapSvg.innerHTML = `
           <defs>
             <marker id="em-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#6E7785" />
+              <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
             </marker>
             <marker id="em-arrowhead-green" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#1E6F5C" />
+              <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
             </marker>
             <marker id="em-arrowhead-blue" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#C84B31" />
+              <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
             </marker>
           </defs>
         `;
@@ -8355,17 +8970,17 @@ window.PRESENTATION_DATA = {
           path.setAttribute("fill", "none");
 
           if (isH2Edge) {
-            path.setAttribute("stroke", "#1E6F5C");
+            path.setAttribute("stroke", "#1B664E");
             path.setAttribute("stroke-width", "4.5");
             path.classList.add("edge-flow-active");
             path.setAttribute("marker-end", "url(#em-arrowhead-green)");
           } else if (isH1Edge) {
-            path.setAttribute("stroke", "#C84B31");
+            path.setAttribute("stroke", "#790B13");
             path.setAttribute("stroke-width", "4.2");
             path.classList.add("edge-flow-active");
             path.setAttribute("marker-end", "url(#em-arrowhead-blue)");
           } else {
-            path.setAttribute("stroke", "#CBD5E1");
+            path.setAttribute("stroke", "#D8B698");
             path.setAttribute("stroke-width", "2.4");
             path.setAttribute("marker-end", "url(#em-arrowhead)");
           }
@@ -8384,15 +8999,15 @@ window.PRESENTATION_DATA = {
           rect.setAttribute("width", boxW);
           rect.setAttribute("height", "25");
           rect.setAttribute("rx", "7");
-          rect.setAttribute("fill", isH2Edge ? "#EFF8F5" : (isH1Edge ? "#FDF3F0" : "#FFFFFF"));
-          rect.setAttribute("stroke", isH2Edge ? "#1E6F5C" : (isH1Edge ? "#C84B31" : "#D6D1C7"));
+          rect.setAttribute("fill", isH2Edge ? "#EDF7F2" : (isH1Edge ? "#FBF0EC" : "#FFF9F0"));
+          rect.setAttribute("stroke", isH2Edge ? "#1B664E" : (isH1Edge ? "#790B13" : "#D8B698"));
           rect.setAttribute("stroke-width", (isH1Edge || isH2Edge) ? "1.8" : "1.3");
           labelG.appendChild(rect);
 
           const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
           text.setAttribute("x", e.lx);
           text.setAttribute("y", e.ly + 4);
-          text.setAttribute("fill", isH2Edge ? "#114539" : (isH1Edge ? "#872B18" : "#555E6B"));
+          text.setAttribute("fill", isH2Edge ? "#0F3E2F" : (isH1Edge ? "#4B070B" : "#643E42"));
           text.setAttribute("font-size", "13");
           text.setAttribute("font-weight", "600");
           text.setAttribute("text-anchor", "middle");
@@ -8414,7 +9029,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", n.y);
             ripple.setAttribute("r", isHospital ? "35" : "32");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", activeMode === "H2" ? "#1E6F5C" : "#C84B31");
+            ripple.setAttribute("stroke", activeMode === "H2" ? "#1B664E" : "#790B13");
             ripple.setAttribute("stroke-width", "2.4");
             ripple.setAttribute("class", "node-ripple");
             g.appendChild(ripple);
@@ -8424,15 +9039,15 @@ window.PRESENTATION_DATA = {
           circle.setAttribute("cx", n.x);
           circle.setAttribute("cy", n.y);
           circle.setAttribute("r", isHospital ? "30" : "26");
-          circle.setAttribute("fill", isHospital ? "#FCE4E8" : "#F0F7F9");
-          circle.setAttribute("stroke", isHospital ? "#A61C3C" : "#0F4C5C");
+          circle.setAttribute("fill", isHospital ? "#F5DDD6" : "#F0F7F9");
+          circle.setAttribute("stroke", isHospital ? "#790B13" : "#0F4C5C");
           circle.setAttribute("stroke-width", isSource ? "4.2" : "3.2");
           g.appendChild(circle);
 
           const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
           text.setAttribute("x", n.x);
           text.setAttribute("y", n.y + 5);
-          text.setAttribute("fill", isHospital ? "#701026" : "#082D36");
+          text.setAttribute("fill", isHospital ? "#4B070B" : "#082D36");
           text.setAttribute("font-size", "14");
           text.setAttribute("font-weight", "700");
           text.setAttribute("text-anchor", "middle");
@@ -8443,7 +9058,7 @@ window.PRESENTATION_DATA = {
           const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
           label.setAttribute("x", n.labelX);
           label.setAttribute("y", n.labelY);
-          label.setAttribute("fill", "#1F242D");
+          label.setAttribute("fill", "#2A1215");
           label.setAttribute("font-size", "13");
           label.setAttribute("font-weight", "600");
           label.setAttribute("text-anchor", "middle");
@@ -8524,7 +9139,7 @@ window.PRESENTATION_DATA = {
           line.setAttribute("y1", nu.y);
           line.setAttribute("x2", nv.x);
           line.setAttribute("y2", nv.y);
-          line.setAttribute("stroke", isActive ? "#1E6F5C" : "#B8C1CE");
+          line.setAttribute("stroke", isActive ? "#1B664E" : "#C4A595");
           line.setAttribute("stroke-width", isActive ? "4.5" : "2.4");
           if (e.dashed) {
             line.setAttribute("stroke-dasharray", "7,5");
@@ -8544,15 +9159,15 @@ window.PRESENTATION_DATA = {
           rect.setAttribute("width", "36");
           rect.setAttribute("height", "26");
           rect.setAttribute("rx", "7");
-          rect.setAttribute("fill", isActive ? "#EFF8F5" : "#FFFFFF");
-          rect.setAttribute("stroke", isActive ? "#1E6F5C" : "#D6D1C7");
+          rect.setAttribute("fill", isActive ? "#EDF7F2" : "#FFF9F0");
+          rect.setAttribute("stroke", isActive ? "#1B664E" : "#D8B698");
           rect.setAttribute("stroke-width", "1.6");
           g.appendChild(rect);
 
           const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
           txt.setAttribute("x", e.lx);
           txt.setAttribute("y", e.ly + 5);
-          txt.setAttribute("fill", isActive ? "#114539" : "#434B57");
+          txt.setAttribute("fill", isActive ? "#0F3E2F" : "#522C30");
           txt.setAttribute("font-size", "14");
           txt.setAttribute("font-weight", "600");
           txt.setAttribute("text-anchor", "middle");
@@ -8578,7 +9193,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", n.y);
             ripple.setAttribute("r", "36");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", isFocused ? "#0F4C5C" : "#1E6F5C");
+            ripple.setAttribute("stroke", isFocused ? "#0F4C5C" : "#1B664E");
             ripple.setAttribute("stroke-width", "2.4");
             ripple.setAttribute("class", "node-ripple");
             g.appendChild(ripple);
@@ -8588,8 +9203,8 @@ window.PRESENTATION_DATA = {
           circle.setAttribute("cx", n.x);
           circle.setAttribute("cy", n.y);
           circle.setAttribute("r", isFocused || isAnswer ? "31" : "28");
-          circle.setAttribute("fill", isFocused ? "#0F4C5C" : (isAnswer ? "#1E6F5C" : (isReachable ? (isTie ? "#FEF8EC" : "#F0F7F9") : "#F8FAFC")));
-          circle.setAttribute("stroke", isFocused ? "#082D36" : (isAnswer ? "#0C332A" : (isReachable ? (isTie ? "#B4690E" : "#0F4C5C") : "#CBD5E1")));
+          circle.setAttribute("fill", isFocused ? "#0F4C5C" : (isAnswer ? "#1B664E" : (isReachable ? (isTie ? "#FDF6EA" : "#F0F7F9") : "#FFF9F0")));
+          circle.setAttribute("stroke", isFocused ? "#082D36" : (isAnswer ? "#0A2E22" : (isReachable ? (isTie ? "#914E07" : "#0F4C5C") : "#D8B698")));
           circle.setAttribute("stroke-width", isFocused || isAnswer ? "3.8" : "2.8");
           if (!isReachable) circle.setAttribute("opacity", "0.45");
           g.appendChild(circle);
@@ -8597,7 +9212,7 @@ window.PRESENTATION_DATA = {
           const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
           label.setAttribute("x", n.x);
           label.setAttribute("y", n.y + 7);
-          label.setAttribute("fill", (isFocused || isAnswer) ? "#FFFFFF" : "#1F242D");
+          label.setAttribute("fill", (isFocused || isAnswer) ? "#FFF0DC" : "#2A1215");
           label.setAttribute("font-size", "20");
           label.setAttribute("font-weight", "700");
           label.setAttribute("text-anchor", "middle");
@@ -8609,7 +9224,7 @@ window.PRESENTATION_DATA = {
           const cap = document.createElementNS("http://www.w3.org/2000/svg", "text");
           cap.setAttribute("x", n.x);
           cap.setAttribute("y", capY);
-          cap.setAttribute("fill", (isFocused || isAnswer) ? "#114539" : "#555E6B");
+          cap.setAttribute("fill", (isFocused || isAnswer) ? "#0F3E2F" : "#643E42");
           cap.setAttribute("font-size", "12");
           cap.setAttribute("font-weight", (isFocused || isAnswer) ? "700" : "500");
           cap.setAttribute("text-anchor", "middle");

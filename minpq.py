@@ -1,3 +1,9 @@
+"""
+Module tham khảo cho phương án mở rộng/cải tiến của thuật toán Dijkstra:
+Hàng đợi ưu tiên định chỉ mục (IndexMinPQ) hỗ trợ decrease_key() tại chỗ O(log V),
+giúp giới hạn kích thước Heap luôn <= V thay vì dùng Lazy Deletion trên Min-Heap.
+"""
+
 class IndexMinPQ:
     def __init__(self, max_n: int):
         self.max_n = max_n

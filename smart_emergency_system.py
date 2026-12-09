@@ -3,7 +3,7 @@ smart_emergency_system.py
 Hệ thống Điều phối Cấp cứu Đô thị tích hợp LeetCode 743 & LeetCode 1334.
 Sử dụng kiến trúc hướng đối tượng chuẩn học thuật:
 - DirectedEdge, EdgeWeightedDigraph từ edge.py
-- DijkstraSP từ dijkstra_v2.py (dùng IndexMinPQ)
+- DijkstraSP từ dijkstra_v2.py (dùng Min-Heap & Lazy Deletion)
 - FloydWarshall từ floyd_v2.py (dùng ma trận truy ngược _parent)
 """
 
@@ -16,7 +16,7 @@ from floyd_v2 import FloydWarshall
 def run_emergency_system() -> None:
     print("=" * 85)
     print("HỆ THỐNG ĐIỀU PHỐI CẤP CỨU & QUY HOẠCH TRẠM Y TẾ THÔNG MINH")
-    print("Sử dụng EdgeWeightedDigraph, DijkstraSP (IndexMinPQ) & FloydWarshall (_parent)")
+    print("Sử dụng EdgeWeightedDigraph, DijkstraSP (Min-Heap) & FloydWarshall (_parent)")
     print("=" * 85)
 
     locations = ["H1", "H2", "R1", "R2", "R3", "R4"]

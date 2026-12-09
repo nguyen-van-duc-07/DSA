@@ -1,20 +1,23 @@
+import heapq
 from edge import DirectedEdge, EdgeWeightedDigraph
-from minpq import IndexMinPQ
 
 class DijkstraSP:
     def __init__(self, G: EdgeWeightedDigraph, s: int):
         self._s = s
         self._edge_to = [None] * G.V
         self._dist_to = [float('inf')] * G.V
-        self._pq = IndexMinPQ(G.V)
+        self._pq: list[tuple[float, int]] = []
 
         # Khởi tạo khoảng cách ban đầu
         self._dist_to[s] = 0.0
-        self._pq.insert(s, 0.0)
+        heapq.heappush(self._pq, (0.0, s))
 
         # Lặp rút đỉnh có khoảng cách nhỏ nhất và relax các cạnh liên kề
-        while not self._pq.is_empty():
-            v = self._pq.del_min()
+        while self._pq:
+            dist_v, v = heapq.heappop(self._pq)
+            # Kỹ thuật Lazy Deletion: bỏ qua bản ghi cũ lỗi thời
+            if dist_v > self._dist_to[v]:
+                continue
             for e in G.adj(v):
                 self._relax(e)
 
@@ -25,10 +28,7 @@ class DijkstraSP:
         if new_dist < self._dist_to[w]:
             self._dist_to[w] = new_dist
             self._edge_to[w] = e
-            if self._pq.contains(w):
-                self._pq.decrease_key(w, self._dist_to[w])
-            else:
-                self._pq.insert(w, self._dist_to[w])
+            heapq.heappush(self._pq, (new_dist, w))
 
     def dist_to(self, v: int) -> float:
         """Trả về khoảng cách ngắn nhất từ s đến v"""

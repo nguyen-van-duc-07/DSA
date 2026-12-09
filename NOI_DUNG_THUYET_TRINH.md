@@ -9,7 +9,7 @@
 1. [Phần 1. Bài toán (Problem Definition)](#phần-1-bài-toán-problem-definition)
 2. [Phần 2. Ý tưởng cốt lõi (Core Principles)](#phần-2-ý-tưởng-cốt-lõi-core-principles)
 3. [Phần 3. Minh họa bằng tay (Step-by-step Hand Trace)](#phần-3-minh-họa-bằng-tay-step-by-step-hand-trace)
-4. [Phần 4. Cài đặt bằng Python (Thiết kế hướng đối tượng với 2 Class)](#phần-4-cài-đặt-bằng-python-thiết-kế-hướng-đối-tượng-với-2-class)
+4. [Phần 4. Cài đặt bằng Python (Thiết kế hướng đối tượng chuẩn mực)](#phần-4-cài-đặt-bằng-python-thiết-kế-hướng-đối-tượng-chuẩn-mực)
 5. [Phần 5. Đặc tả dữ liệu Trực quan hóa (Visualization Specification)](#phần-5-đặc-tả-dữ-liệu-trực-quan-hóa-visualization-specification)
 6. [Phần 6 & 7. Phân tích Độ phức tạp Thời gian và Không gian](#phần-6--7-phân-tích-độ-phức-tạp-thời-gian-và-không-gian)
 7. [Phần 8. Bài toán ứng dụng thực tế gây ấn tượng (Real-world & LeetCode Integration)](#phần-8-bài-toán-ứng-dụng-thực-tế-gây-ấn-tượng-real-world--leetcode-integration)
@@ -145,15 +145,12 @@ $$\delta(s, v) \le \delta(s, u) + w(u, v)$$
 **Thuật toán nới lỏng cạnh $(u, v)$:**
 $$\text{Relax}(u, v, w): \quad \text{if } dist[u] + w(u, v) < dist[v] \text{ then } \begin{cases} dist[v] \leftarrow dist[u] + w(u, v) \\ parent[v] \leftarrow u \end{cases}$$
 
-#### 3. Cấu trúc Hàng đợi ưu tiên định chỉ mục (IndexMinPQ)
+#### 3. Cấu trúc Hàng đợi ưu tiên Min-Heap & Kỹ thuật Lazy Deletion
 - Nếu dùng mảng tuyến tính để tìm $\arg\min_{v \in Q} dist[v]$, mỗi lần trích xuất tốn $O(V)$, tổng chi phí tìm kiếm cho $V$ bước là $O(V^2)$.
-- Thay vì sử dụng kỹ thuật trễ (Lazy Deletion) đẩy nhiều bản sao rác vào Min-Heap thông thường làm phình bộ nhớ tới $O(E)$, ta sử dụng cấu trúc **Hàng đợi ưu tiên định chỉ mục (IndexMinPQ)** chuẩn học thuật:
-  - **Mảng `keys[i]`:** Lưu giá trị khoảng cách/độ ưu tiên hiện tại của đỉnh $i$.
-  - **Mảng nhị phân `pq[k]`:** Heap 1-indexed lưu định danh chỉ số đỉnh, thỏa mãn tính chất Heap: `keys[pq[k]] <= keys[pq[2k]]` và `keys[pq[k]] <= keys[pq[2k+1]]`.
-  - **Mảng chỉ mục ngược `qp[i]`:** Lưu vị trí hiện tại của đỉnh $i$ trong mảng `pq` (thỏa mãn quan hệ song ánh `qp[pq[k]] = k`, và `qp[i] = -1` nếu đỉnh $i$ không có trong Heap). Nhờ `qp`, thao tác kiểm tra đỉnh tồn tại `contains(i)` đạt độ phức tạp $O(1)$.
-  - **Thao tác `decrease_key(i, new_dist)`:** Cập nhật trực tiếp `keys[i] = new_dist`, sau đó kích hoạt thao tác bơi lên `_swim(qp[i])` để phục hồi cấu trúc Min-Heap trong thời gian $O(\log V)$. Không sinh bất kỳ đỉnh rác nào, kích thước heap luôn $\le V$.
-  - **Thao tác `del_min()`:** Trích xuất đỉnh có khoảng cách nhỏ nhất ở gốc `pq[1]`, hoán đổi với phần tử cuối và chìm xuống qua `_sink(1)` trong thời gian $O(\log V)$.
-  - **Tổng độ phức tạp thời gian:** $V \times \text{del\_min}() + E \times \text{decrease\_key}() = O(V \log V + E \log V) = O((V + E) \log V)$ với bộ nhớ cố định $O(V)$.
+- Nhóm sử dụng **Binary Min-Heap** (qua module chuẩn `heapq` của Python) kết hợp **Lazy Deletion**:
+  - **Cấu trúc phần tử:** Lưu cặp `(dist_v, v)` theo thứ tự Min-Heap (độ ưu tiên nhỏ nhất nằm ở gốc cây `pq[0]`), hỗ trợ `heappush` và `heappop` trong $O(\log n)$.
+  - **Kỹ thuật Lazy Deletion:** Khi nới lỏng cạnh $(u, w)$ tìm thấy đường đi ngắn hơn `new_dist < _dist_to[w]`, thay vì tìm và sửa khóa tại chỗ, ta đẩy trực tiếp cặp mới `(new_dist, w)` vào Heap. Bản sao cũ có khoảng cách lớn hơn tạm thời ở lại trong Heap; khi `heappop()` rút ra `(dist_v, v)`, chỉ cần kiểm tra `if dist_v > self._dist_to[v]: continue` trong $O(1)$ để bỏ qua bản ghi lỗi thời.
+  - **Tổng độ phức tạp thời gian:** Với đồ thị đơn $|E| \le |V|^2$, số phần tử đẩy vào Heap tối đa là $E$, nên $\log E \le 2\log V = O(\log V)$. Tổng thời gian thực thi đạt **$O((V + E) \log V)$** tương đương về tiệm cận so với `IndexMinPQ` (xem mục mở rộng ở Phần 6.1), trong khi mã nguồn gọn nhẹ và tận dụng `heapq` cài bằng C.
 
 ---
 
@@ -412,13 +409,13 @@ $\implies$ Kết quả hoàn toàn trùng khớp với Thuật toán Dijkstra!
 
 ---
 
-## PHẦN 4. CÀI ĐẶT BẰNG PYTHON (THIẾT KẾ HƯỚNG ĐỐI TƯỢNG VỚI 4 MODULE CHUẨN HỌC THUẬT)
+## PHẦN 4. CÀI ĐẶT BẰNG PYTHON (THIẾT KẾ HƯỚNG ĐỐI TƯỢNG CHUẨN MỰC)
 
-Hệ thống mã nguồn được tổ chức thành 4 module chuẩn mực theo kiến trúc hướng đối tượng (OOP) kinh điển của Algorithms (Robert Sedgewick & Kevin Wayne):
+Hệ thống mã nguồn chính gồm 3 module cốt lõi (và 1 module mở rộng tham khảo):
 1. **`edge.py`**: Định nghĩa lớp cạnh có hướng có trọng số `DirectedEdge` và lớp đồ thị `EdgeWeightedDigraph`.
-2. **`minpq.py`**: Hàng đợi ưu tiên định chỉ mục `IndexMinPQ` hỗ trợ `insert`, `del_min`, `decrease_key` qua hai thao tác tái cân bằng Heap `_swim` và `_sink`.
-3. **`dijkstra_v2.py`**: Lớp giải thuật toán Dijkstra `DijkstraSP` dựa trên `IndexMinPQ`.
-4. **`floyd_v2.py`**: Lớp giải thuật toán Floyd-Warshall `FloydWarshall` với ma trận khoảng cách `_dist` và ma trận tiền nhiệm `_parent` phục vụ truy vết lộ trình.
+2. **`dijkstra_v2.py`**: Lớp giải thuật toán Dijkstra `DijkstraSP` sử dụng **Min-Heap (`heapq`)** kết hợp kỹ thuật **Lazy Deletion**.
+3. **`floyd_v2.py`**: Lớp giải thuật toán Floyd-Warshall `FloydWarshall` với ma trận khoảng cách `_dist` và ma trận tiền nhiệm `_parent` phục vụ truy vết lộ trình.
+4. **`minpq.py` *(Mở rộng / Tham khảo)*:** Hàng đợi ưu tiên định chỉ mục `IndexMinPQ` hỗ trợ `insert`, `del_min`, `decrease_key` qua hai thao tác tái cân bằng Heap `_swim` và `_sink` (trình bày ở mục cải tiến trong Phần 6.1).
 
 ---
 
@@ -468,7 +465,62 @@ class EdgeWeightedDigraph:
 
 ---
 
-### 4.2. Module `minpq.py` (IndexMinPQ)
+### 4.2. Module `dijkstra_v2.py` (DijkstraSP dùng Min-Heap & Lazy Deletion)
+
+```python
+import heapq
+from edge import DirectedEdge, EdgeWeightedDigraph
+
+class DijkstraSP:
+    def __init__(self, G: EdgeWeightedDigraph, s: int):
+        self._s = s
+        self._edge_to = [None] * G.V
+        self._dist_to = [float('inf')] * G.V
+        self._pq: list[tuple[float, int]] = []
+
+        # Khởi tạo khoảng cách ban đầu
+        self._dist_to[s] = 0.0
+        heapq.heappush(self._pq, (0.0, s))
+
+        # Lặp rút đỉnh có khoảng cách nhỏ nhất và relax các cạnh liên kề
+        while self._pq:
+            dist_v, v = heapq.heappop(self._pq)
+            # Kỹ thuật Lazy Deletion: bỏ qua bản ghi cũ lỗi thời
+            if dist_v > self._dist_to[v]:
+                continue
+            for e in G.adj(v):
+                self._relax(e)
+
+    def _relax(self, e: DirectedEdge):
+        v = e.from_vertex()
+        w = e.to_vertex()
+        new_dist = self._dist_to[v] + e.weight()
+        if new_dist < self._dist_to[w]:
+            self._dist_to[w] = new_dist
+            self._edge_to[w] = e
+            heapq.heappush(self._pq, (new_dist, w))
+
+    def dist_to(self, v: int) -> float:
+        return self._dist_to[v]
+
+    def has_path_to(self, v: int) -> bool:
+        return self._dist_to[v] < float('inf')
+
+    def path_to(self, v: int) -> list[DirectedEdge] | None:
+        if not self.has_path_to(v):
+            return None
+        path = []
+        e = self._edge_to[v]
+        while e is not None:
+            path.append(e)
+            e = self._edge_to[e.from_vertex()]
+        path.reverse()
+        return path
+```
+
+---
+
+### 4.3. Module Mở rộng tham khảo `minpq.py` (IndexMinPQ)
 
 ```python
 class IndexMinPQ:
@@ -536,61 +588,6 @@ class IndexMinPQ:
                 break
             self._exch(k, j)
             k = j
-```
-
----
-
-### 4.3. Module `dijkstra_v2.py` (DijkstraSP)
-
-```python
-from edge import DirectedEdge, EdgeWeightedDigraph
-from minpq import IndexMinPQ
-
-class DijkstraSP:
-    def __init__(self, G: EdgeWeightedDigraph, s: int):
-        self._s = s
-        self._edge_to = [None] * G.V
-        self._dist_to = [float('inf')] * G.V
-        self._pq = IndexMinPQ(G.V)
-
-        # Khởi tạo khoảng cách ban đầu
-        self._dist_to[s] = 0.0
-        self._pq.insert(s, 0.0)
-
-        # Lặp rút đỉnh có khoảng cách nhỏ nhất và relax các cạnh liên kề
-        while not self._pq.is_empty():
-            v = self._pq.del_min()
-            for e in G.adj(v):
-                self._relax(e)
-
-    def _relax(self, e: DirectedEdge):
-        v = e.from_vertex()
-        w = e.to_vertex()
-        new_dist = self._dist_to[v] + e.weight()
-        if new_dist < self._dist_to[w]:
-            self._dist_to[w] = new_dist
-            self._edge_to[w] = e
-            if self._pq.contains(w):
-                self._pq.decrease_key(w, self._dist_to[w])
-            else:
-                self._pq.insert(w, self._dist_to[w])
-
-    def dist_to(self, v: int) -> float:
-        return self._dist_to[v]
-
-    def has_path_to(self, v: int) -> bool:
-        return self._dist_to[v] < float('inf')
-
-    def path_to(self, v: int) -> list[DirectedEdge] | None:
-        if not self.has_path_to(v):
-            return None
-        path = []
-        e = self._edge_to[v]
-        while e is not None:
-            path.append(e)
-            e = self._edge_to[e.from_vertex()]
-        path.reverse()
-        return path
 ```
 
 ---
@@ -697,7 +694,7 @@ class FloydWarshall:
 ```text
 =====================================================================================
 HỆ THỐNG ĐIỀU PHỐI CẤP CỨU & QUY HOẠCH TRẠM Y TẾ THÔNG MINH
-Sử dụng EdgeWeightedDigraph, DijkstraSP (IndexMinPQ) & FloydWarshall (_parent)
+Sử dụng EdgeWeightedDigraph, DijkstraSP (Min-Heap) & FloydWarshall (_parent)
 =====================================================================================
 
 [BÀI TOÁN 1: ĐIỀU PHỐI KHẨN CẤP ĐẾN KHU R4 & LAN TRUYỀN TÍN HIỆU]
@@ -885,10 +882,17 @@ Ta xét 3 cấu trúc dữ liệu cơ sở:
 | **Fibonacci Heap (Lý thuyết)** | $O(\log V)$ | $O(1)$ *(Amortized)* | $\mathbf{O(E + V \log V)}$ | $O(V \log V)$ | $O(V^2)$ |
 
 **Phân tích các trường hợp (Best / Average / Worst):**
-- **Trường hợp tốt nhất (Best Case): $\Omega(V \log V)$**  
-  Xảy ra khi đồ thị hoàn toàn ngắt kết nối hoặc đỉnh nguồn không có cạnh đi ra. Thuật toán chỉ thực hiện đúng $V$ thao tác `heappop` và không có cạnh nào được nới lỏng.
+- **Trường hợp tốt nhất (Best Case): $\Omega(V)$ đến $\Omega(V \log V)$**  
+  Nếu đỉnh nguồn hoàn toàn cô lập (không có cạnh đi ra), vòng lặp Heap chỉ pop 1 lần và khởi tạo mảng tốn $\Omega(V)$; nếu duyệt hết đồ thị thưa ($E \approx V$) mà không cần đẩy bản sao thừa, chi phí là $\Omega(V \log V)$.
 - **Trường hợp xấu nhất (Worst Case): $O((V + E) \log V)$**  
   Xảy ra trên đồ thị liên thông dày đặc mà mọi lần duyệt cạnh đều thỏa mãn điều kiện nới lỏng, kích hoạt tối đa $|E|$ lần `heappush`. Với kỹ thuật Lazy Deletion, kích thước heap có thể đạt tới $O(E)$, khi đó chi phí là $O(E \log E) = O(E \log(V^2)) = O(2E \log V) = O(E \log V)$.
+
+**Phương án Mở rộng / Cải tiến: Sử dụng `IndexMinPQ` thay thế Min-Heap**
+- **Nguyên lý:** Bổ sung mảng chỉ mục ngược `qp[i]` lưu vị trí của đỉnh $i$ trong Binary Heap để cập nhật khóa trực tiếp qua `decrease_key(w, new_dist)` trong $O(\log V)$ thay vì đẩy bản sao trùng lặp.
+- **Đánh giá lợi ích khi dùng `IndexMinPQ`:**
+  1. Giữ dung lượng riêng của Heap luôn $\le V$ (thay vì phình tới $O(E)$ trên đồ thị dày).
+  2. Loại bỏ các lần `heappop` dư thừa (`Lazy Deletion`) và giữ chiều cao Heap tối đa $\log_2 V$ thay vì $\log_2 E$.
+  3. **Đánh đổi:** Độ phức tạp tiệm cận vẫn giữ nguyên $O((V + E)\log V)$, nhưng đòi hỏi cài đặt & bảo trì 3 mảng (`keys`, `pq`, `qp`) phức tạp hơn nhiều; trong Python, `heapq` cài bằng C thường chạy thực tế nhanh hơn `IndexMinPQ` thuần Python.
 
 ---
 

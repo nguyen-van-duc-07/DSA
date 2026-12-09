@@ -1,19 +1,20 @@
 """
 generate_trace_data.py
-Script tự động chạy các thuật toán từ edge.py, minpq.py, dijkstra_v2.py và floyd_v2.py,
+Script tự động chạy các thuật toán từ edge.py, dijkstra_v2.py (Min-Heap + Lazy Deletion) và floyd_v2.py,
 sau đó xuất ra file data/trace_data.js gán vào biến toàn cục window.PRESENTATION_DATA.
-Tất cả các bước chạy của DijkstraSP dùng IndexMinPQ (với insert / decrease_key)
+Tất cả các bước chạy của DijkstraSP dùng heapq Min-Heap (bao gồm các bước LAZY_SKIP)
 và FloydWarshall (với ma trận khoảng cách _dist và ma trận truy vết _parent)
 được lưu lại chi tiết, chính xác tuyệt đối.
 """
 
+import os
 import json
 import math
 import copy
+import heapq
 from typing import Any, List, Dict, Tuple, Optional
 
 from edge import DirectedEdge, EdgeWeightedDigraph
-from minpq import IndexMinPQ
 from dijkstra_v2 import DijkstraSP
 from floyd_v2 import FloydWarshall
 
@@ -33,8 +34,8 @@ def sanitize_value(val: Any) -> Any:
 
 class InstrumentedDijkstra:
     """
-    Theo dõi chi tiết từng bước thực thi của DijkstraSP kết hợp IndexMinPQ.
-    Ghi nhận chính xác các lệnh pq.insert(w, dist) và pq.decrease_key(w, dist).
+    Theo dõi chi tiết từng bước thực thi của DijkstraSP kết hợp Min-Heap (heapq) & Lazy Deletion.
+    Ghi nhận chính xác các thao tác heappush, SETTLE_AND_RELAX và LAZY_SKIP (bỏ qua bản sao lỗi thời).
     """
     def __init__(self, G: EdgeWeightedDigraph, s: int, v_names: List[str]):
         self.G = G
@@ -43,30 +44,51 @@ class InstrumentedDijkstra:
         self.V = G.V
         self._edge_to: List[Optional[DirectedEdge]] = [None] * self.V
         self._dist_to: List[float] = [float('inf')] * self.V
-        self._pq = IndexMinPQ(self.V)
+        self._pq: List[Tuple[float, int]] = []
         self.trace_steps: List[Dict[str, Any]] = []
         self.settled: List[int] = []
 
         # Bước 0: Khởi tạo nguồn
         self._dist_to[s] = 0.0
-        self._pq.insert(s, 0.0)
+        heapq.heappush(self._pq, (0.0, s))
         self._record_step(
             step_idx=0,
             phase="INIT",
             current_v=None,
-            action_summary=f"Khởi tạo nguồn s = {v_names[s]}: gán _dist_to[{v_names[s]}] = 0.0, gọi pq.insert({v_names[s]}, 0.0).",
+            popped_dist=None,
+            action_summary=f"Khởi tạo nguồn s = {v_names[s]}: gán _dist_to[{v_names[s]}] = 0.0, đẩy (0.0, {v_names[s]}) vào Min-Heap.",
             relaxed_edges=[],
-            decrease_keys=[]
+            stale_pushed_nodes=[]
         )
 
         # Các bước lặp rút đỉnh và nới lỏng
         step_counter = 1
-        while not self._pq.is_empty():
-            v = self._pq.del_min()
-            self.settled.append(v)
+        while self._pq:
+            dist_v, v = heapq.heappop(self._pq)
             v_name = self.v_names[v]
+
+            # Lazy Deletion: bỏ qua bản ghi cũ lỗi thời
+            if dist_v > self._dist_to[v]:
+                best_d = self._dist_to[v]
+                summary = (
+                    f"Bước {step_counter} (LAZY_SKIP): Pop ({v_name}: {dist_v:.1f}) > "
+                    f"_dist_to[{v_name}] = {best_d:.1f} → Bỏ qua bản sao cũ!"
+                )
+                self._record_step(
+                    step_idx=step_counter,
+                    phase="LAZY_SKIP",
+                    current_v=v,
+                    popped_dist=dist_v,
+                    action_summary=summary,
+                    relaxed_edges=[],
+                    stale_pushed_nodes=[]
+                )
+                step_counter += 1
+                continue
+
+            self.settled.append(v)
             relaxed_edges: List[Dict[str, Any]] = []
-            decrease_keys: List[str] = []
+            stale_pushed_nodes: List[str] = []
 
             for e in self.G.adj(v):
                 u = e.from_vertex()
@@ -78,17 +100,17 @@ class InstrumentedDijkstra:
                 old_dist = self._dist_to[w]
 
                 if new_dist < old_dist:
+                    had_stale = any(idx == w for _, idx in self._pq)
                     self._dist_to[w] = new_dist
                     self._edge_to[w] = e
-                    if self._pq.contains(w):
-                        action = "decrease_key"
-                        self._pq.decrease_key(w, new_dist)
-                        decrease_keys.append(w_name)
-                        detail = f"pq.decrease_key({w_name}, {new_dist:.1f}): giảm từ {old_dist:.1f} xuống {new_dist:.1f}"
+                    heapq.heappush(self._pq, (new_dist, w))
+                    if had_stale:
+                        action = "push_better"
+                        stale_pushed_nodes.append(w_name)
+                        detail = f"heappush(({new_dist:.1f}, {w_name})): giảm từ {old_dist:.1f} → {new_dist:.1f} (bản cũ thành lỗi thời)"
                     else:
-                        action = "insert"
-                        self._pq.insert(w, new_dist)
-                        detail = f"pq.insert({w_name}, {new_dist:.1f})"
+                        action = "push"
+                        detail = f"heappush(({new_dist:.1f}, {w_name}))"
                     relaxed_edges.append({
                         "edge_id": edge_id,
                         "from": self.v_names[u],
@@ -113,44 +135,44 @@ class InstrumentedDijkstra:
 
             # Tóm tắt hành động
             if v == s:
-                summary = f"Bước {step_counter}: pq.del_min() rút đỉnh nguồn {v_name} (dist={self._dist_to[v]:.1f}). Nới lỏng các cạnh kề, thêm vào IndexMinPQ."
+                summary = f"Bước {step_counter}: Pop ({v_name}: {dist_v:.1f}) và chốt nguồn {v_name}. Nới lỏng các cạnh kề, đẩy vào Min-Heap."
             elif not self.G.adj(v):
-                summary = f"Bước {step_counter}: pq.del_min() rút đỉnh {v_name} (dist={self._dist_to[v]:.1f}). Đỉnh không có cạnh đi ra. Hàng đợi rỗng."
+                summary = f"Bước {step_counter}: Pop ({v_name}: {dist_v:.1f}) và chốt đỉnh {v_name}. Đỉnh không có cạnh đi ra."
             else:
                 relax_strs = []
                 for r in relaxed_edges:
-                    if r["action"] == "decrease_key":
-                        relax_strs.append(f"giảm {r['to']} ({r['old_dist']:.1f}→{r['new_dist']:.1f}) qua decrease_key")
-                    elif r["action"] == "insert":
-                        relax_strs.append(f"thêm {r['to']} ({r['new_dist']:.1f}) qua insert")
-                summary = f"Bước {step_counter}: pq.del_min() rút đỉnh {v_name} (dist={self._dist_to[v]:.1f}). Nới lỏng: {', '.join(relax_strs) if relax_strs else 'các cạnh không cải thiện'}."
+                    if r["action"] == "push_better":
+                        relax_strs.append(f"đẩy {r['to']} ({r['new_dist']:.1f}, thay {r['old_dist']:.1f} cũ)")
+                    elif r["action"] == "push":
+                        relax_strs.append(f"đẩy {r['to']} ({r['new_dist']:.1f})")
+                summary = f"Bước {step_counter}: Pop ({v_name}: {dist_v:.1f}) và chốt {v_name}. Nới lỏng: {', '.join(relax_strs) if relax_strs else 'các cạnh không cải thiện'}."
 
             self._record_step(
                 step_idx=step_counter,
-                phase="DEL_MIN",
+                phase="SETTLE_AND_RELAX",
                 current_v=v,
+                popped_dist=dist_v,
                 action_summary=summary,
                 relaxed_edges=relaxed_edges,
-                decrease_keys=decrease_keys
+                stale_pushed_nodes=stale_pushed_nodes
             )
             step_counter += 1
 
     def _record_step(self, step_idx: int, phase: str, current_v: Optional[int],
-                     action_summary: str, relaxed_edges: List[Dict[str, Any]],
-                     decrease_keys: List[str]):
-        # Lấy danh sách phần tử trong IndexMinPQ
+                     popped_dist: Optional[float], action_summary: str,
+                     relaxed_edges: List[Dict[str, Any]], stale_pushed_nodes: List[str]):
+        # Lấy danh sách phần tử hiện có trong Min-Heap, đánh dấu các bản sao lỗi thời (is_stale)
         pq_items = []
-        for k in range(1, self._pq.n + 1):
-            idx = self._pq.pq[k]
+        for d, idx in sorted(self._pq, key=lambda pair: (pair[0], pair[1])):
             pq_items.append({
                 "vertex": self.v_names[idx],
                 "idx": idx,
-                "dist": self._pq.keys[idx],
-                "heap_pos": k
+                "dist": d,
+                "is_stale": d > self._dist_to[idx],
+                "best_dist": None if math.isinf(self._dist_to[idx]) else self._dist_to[idx],
             })
-        pq_items.sort(key=lambda item: item["dist"])
 
-        # Mảng dist_to dạng dict và list
+        # Mảng dist_to dạng dict
         dist_dict = {self.v_names[i]: (None if math.isinf(self._dist_to[i]) else self._dist_to[i]) for i in range(self.V)}
         edge_dict = {}
         for i in range(self.V):
@@ -171,15 +193,17 @@ class InstrumentedDijkstra:
         self.trace_steps.append({
             "step_index": step_idx,
             "phase": phase,
+            "is_lazy_skip": phase == "LAZY_SKIP",
             "current_vertex": self.v_names[current_v] if current_v is not None else None,
             "current_vertex_idx": current_v,
-            "current_dist": None if current_v is None else self._dist_to[current_v],
+            "current_dist": popped_dist,
+            "best_known_dist": None if current_v is None else self._dist_to[current_v],
             "settled_vertices": [self.v_names[i] for i in self.settled],
             "pq_snapshot": pq_items,
             "dist_to": dist_dict,
             "edge_to": edge_dict,
             "relaxed_edges": relaxed_edges,
-            "decrease_key_nodes": decrease_keys,
+            "stale_pushed_nodes": stale_pushed_nodes,
             "spt_edges": spt_edges,
             "action_summary": action_summary
         })
@@ -478,10 +502,10 @@ def build_data() -> Dict[str, Any]:
     presentation_data = {
         "metadata": {
             "title": "Thuật toán tìm đường đi ngắn nhất: Dijkstra và Floyd-Warshall",
-            "version": "2.1.0",
-            "generated_at": "2026-10-25",
+            "version": "3.0.0",
+            "generated_at": "2026-12-08",
             "author": "DSA Academic Teaching & Engineering Team",
-            "architecture": "EdgeWeightedDigraph + IndexMinPQ + DijkstraSP + FloydWarshall (_parent)",
+            "architecture": "EdgeWeightedDigraph + Min-Heap (heapq + Lazy Deletion) + DijkstraSP + FloydWarshall (_parent)",
         },
         "sample_graph_5": {
             "vertices": vertices_5,
@@ -552,11 +576,14 @@ def build_data() -> Dict[str, Any]:
 def export_to_javascript(filepath: str = "data/trace_data.js"):
     data = build_data()
     json_str = json.dumps(data, indent=2, ensure_ascii=False)
-    js_content = f"/**\n * trace_data.js\n * Dữ liệu vết thực thi thuật toán sinh tự động từ EdgeWeightedDigraph, IndexMinPQ, DijkstraSP, FloydWarshall\n * Cập nhật: 2026-11-25\n */\nwindow.PRESENTATION_DATA = {json_str};\n"
+    js_content = f"/**\n * trace_data.js\n * Dữ liệu vết thực thi thuật toán sinh tự động từ EdgeWeightedDigraph, Min-Heap (heapq + Lazy Deletion), DijkstraSP, FloydWarshall\n * Cập nhật: 2026-12-08\n */\nwindow.PRESENTATION_DATA = {json_str};\n"
+    parent_dir = os.path.dirname(filepath)
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(js_content)
     print(f"Xuất file thành công: {filepath}")
-    print(f"Tổng số bước Dijkstra mẫu 5 đỉnh: {len(data['sample_graph_5']['dijkstra']['trace_steps'])} (Khởi tạo + 5 bước del_min)")
+    print(f"Tổng số bước Dijkstra mẫu 5 đỉnh: {len(data['sample_graph_5']['dijkstra']['trace_steps'])} (Khởi tạo + các bước pop/Lazy Skip)")
     print(f"Tổng số trạng thái Floyd-Warshall mẫu 5 đỉnh: {len(data['sample_graph_5']['floyd_warshall']['trace_steps'])} (Khởi tạo + 5 bước k)")
 
 
