@@ -1033,9 +1033,9 @@
 
             <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(19)">
               <div>
-                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 06 • TỔNG KẾT</span>
-                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Mở rộng &amp; Kết luận</h3>
-                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Định tuyến bản đồ lớn (A*, CH, MLD), so sánh 5 thuật toán kinh điển và cẩm nang chọn thuật toán.</p>
+                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 06 • ÁP DỤNG ĐỀ THI</span>
+                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Giải Bài tập Đề thi (Dijkstra)</h3>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Minh họa từng bước và kết quả 2 câu Đề thi Kì 2 (2025–2026) &amp; Đề thi Kì 1 (2022–2023).</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
                 <span class="font-medium text-slate-700">Slide 19 – 20</span>
@@ -1161,7 +1161,7 @@
           <div class="slide-body-grid">
             <div class="slide-col gap-4 justify-between">
               <div class="spec-card border-blue-200 bg-blue-50/40 flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-blue-600 text-white self-start">Ý TƯỞNG 1: CHIẾN LƯỢC THAM LAM (GREEDY)</span>
+                <span class="spec-badge bg-blue-600 text-white self-start">CHIẾN LƯỢC THAM LAM (GREEDY)</span>
                 <p class="spec-text font-medium text-slate-800 mt-1">
                   Tại mỗi bước, ta luôn lấy ra đỉnh <strong class="text-blue-700 font-semibold">u</strong> chưa chốt có khoảng cách tạm thời <code>dist[u]</code> nhỏ nhất và <strong>chốt luôn đỉnh này</strong>.
                 </p>
@@ -1171,7 +1171,7 @@
               </div>
 
               <div class="spec-card flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-emerald-100 text-emerald-800 self-start">Ý TƯỞNG 2: PHÉP NỚI LỎNG CẠNH (EDGE RELAXATION)</span>
+                <span class="spec-badge bg-emerald-100 text-emerald-800 self-start">PHÉP NỚI LỎNG CẠNH (EDGE RELAXATION)</span>
                 <p class="spec-text">
                   Dựa trên bất đẳng thức tam giác: nếu đi vòng qua <strong>u</strong> tới <strong>v</strong> mà ngắn hơn đường cũ tới <strong>v</strong>, ta lập tức cập nhật:
                 </p>
@@ -2369,56 +2369,75 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 19 (#19) - MỞ RỘNG THỰC TẾ & SO SÁNH 5 THUẬT TOÁN KINH ĐIỂN
+           SLIDE 19 (#19) - ÁP DỤNG ĐỀ THI (BÀI 1): KÌ 2 NĂM 2025 - 2026 (CÂU 4)
            =================================================================== -->
       <section class="slide" id="slide-19" data-slide="19">
         <div class="slide-container">
-          <header class="slide-header">
-            <h2 class="slide-title">Mở rộng Thực tế: <em>Bản đồ Quy mô Lớn &amp; 5 Thuật toán Kinh điển</em></h2>
+          <header class="slide-header flex items-center justify-between gap-4">
+            <div>
+              <h2 class="slide-title">Áp dụng Đề thi: <em>Kì 2 năm 2025 – 2026 (Câu 4)</em></h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+                <button type="button" id="s19-btn-reset" class="pill-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Reset</button>
+                <button type="button" id="s19-btn-prev" class="pill-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">← Trước</button>
+                <button type="button" id="s19-btn-next" class="pill-btn px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Tiếp →</button>
+                <button type="button" id="s19-btn-final" class="pill-btn px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold">Đáp án</button>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-semibold text-blue-700">Bước: <span id="s19-step-badge">6 / 6</span></span>
+            </div>
           </header>
 
           <div class="slide-body-grid">
-            <div class="slide-col">
-              <div class="bento-box p-6 h-full flex flex-col justify-center overflow-hidden">
-                <span class="text-sm uppercase tracking-wider text-slate-500 font-semibold block mb-3">SO SÁNH 5 THUẬT TOÁN TÌM ĐƯỜNG KINH ĐIỂN</span>
-                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
-                  <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-100 text-slate-700">
-                      <tr>
-                        <th class="p-3.5">Thuật toán</th>
-                        <th class="p-3.5">Loại bài toán</th>
-                        <th class="p-3.5">Cạnh âm?</th>
-                        <th class="p-3.5">Thời gian</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                      <tr><td class="p-3.5 font-semibold text-blue-700">Dijkstra</td><td class="p-3.5">Một nguồn (SSSP)</td><td class="p-3.5 text-rose-700 font-semibold">Không</td><td class="p-3.5 font-medium">O((V+E) log V)</td></tr>
-                      <tr><td class="p-3.5 font-semibold text-indigo-700">Floyd-Warshall</td><td class="p-3.5">Mọi cặp (APSP)</td><td class="p-3.5 text-emerald-700 font-semibold">Có</td><td class="p-3.5 font-medium">Θ(V<sup>3</sup>)</td></tr>
-                      <tr><td class="p-3.5 font-semibold text-amber-700">Bellman-Ford</td><td class="p-3.5">Một nguồn (SSSP)</td><td class="p-3.5 text-emerald-700 font-semibold">Có</td><td class="p-3.5 font-medium">O(V · E)</td></tr>
-                      <tr><td class="p-3.5 font-semibold text-emerald-700">Johnson</td><td class="p-3.5">Mọi cặp (APSP)</td><td class="p-3.5 text-emerald-700 font-semibold">Có</td><td class="p-3.5 font-medium">O(V<sup>2</sup> log V + VE)</td></tr>
-                      <tr><td class="p-3.5 font-semibold text-slate-900">Thuật toán A*</td><td class="p-3.5">Điểm đến Điểm</td><td class="p-3.5 text-rose-700 font-semibold">Không</td><td class="p-3.5 font-medium">O(E) có định hướng</td></tr>
-                    </tbody>
-                  </table>
+            <div class="slide-col gap-3 justify-between">
+              <div class="spec-card border-blue-200 bg-blue-50/40 shrink-0 py-3 px-4">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="spec-badge bg-blue-600 text-white mb-0">ĐỀ BÀI CÂU 4 (2 ĐIỂM) • VÔ HƯỚNG 6 ĐỈNH</span>
+                  <span class="text-[11px] font-medium text-blue-800">Quy đổi <code>EdgeWeightedDigraph</code>: 18 cạnh có hướng</span>
+                </div>
+                <p class="text-[13px] text-slate-800 leading-snug">
+                  Cho đồ thị vô hướng liên thông <strong>V = {A, B, C, D, E, F}</strong> với 9 cạnh:
+                  <code class="text-[12px]">(A,B,4) (A,C,2) (B,C,1) (B,D,5) (C,D,8) (C,E,10) (D,E,2) (D,F,6) (E,F,3)</code>.<br>
+                  <strong>1)</strong> Dijkstra tìm ĐDNN từ nguồn <strong>A</strong> theo từng bước. <strong>2)</strong> Chỉ ra đường đi ngắn nhất &amp; chi phí từ <strong>A → F</strong>.
+                </p>
+              </div>
+
+              <div class="bento-box p-4 flex-1 flex flex-col justify-between min-h-0">
+                <div class="flex items-center justify-between text-xs text-slate-500 pb-1.5 border-b border-slate-100 shrink-0">
+                  <span class="font-semibold uppercase">MÔ HÌNH ĐỒ THỊ 6 ĐỈNH &amp; DIỄN TIẾN TRÊN ĐỒ THỊ</span>
+                  <div class="flex items-center gap-3 font-medium">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>Đang xét</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Đã chốt (*)</span>
+                  </div>
+                </div>
+                <div class="w-full flex-1 flex items-center justify-center min-h-0 py-1">
+                  <svg id="s19-graph-svg" viewBox="20 15 960 400" class="w-full h-full max-h-[340px]"></svg>
+                </div>
+                <div id="s19-step-note" class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium text-slate-800 shrink-0">
+                  Hoàn tất! Đường đi ngắn nhất A → F = A → C → B → D → E → F (Tổng chi phí = 13).
                 </div>
               </div>
             </div>
 
-            <div class="slide-col gap-4 justify-between">
-              <div class="spec-card border-indigo-200 bg-indigo-50/40 flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-indigo-600 text-white self-start">VÌ SAO HỆ THỐNG ĐỊNH TUYẾN HIỆN ĐẠI CẦN KỸ THUẬT TĂNG TỐC?</span>
-                <p class="spec-text font-medium text-slate-800 mt-1">
-                  Mạng lưới giao thông quy mô toàn cầu có thể có rất nhiều nút; phép tính minh họa dưới đây giả sử <strong>V ≈ 10<sup>8</sup></strong>.
-                </p>
-                <ul class="list-disc pl-5 mt-2.5 space-y-1.5 text-base text-slate-700">
-                  <li><strong>Floyd-Warshall:</strong> Với <strong>V ≈ 10<sup>8</sup></strong> và giả sử 4 byte/ô, ma trận cần khoảng <strong>40 PB dữ liệu thô</strong> (chưa tính overhead).</li>
-                  <li><strong>Dijkstra thuần túy:</strong> Có thể phải mở rộng rất nhiều nút trước khi tới đích, nên kém hiệu quả trên mạng lớn.</li>
-                </ul>
+            <div class="slide-col gap-3 justify-between">
+              <div class="bento-box p-4 flex-1 flex flex-col justify-between min-h-0">
+                <div class="flex items-center justify-between mb-2 shrink-0">
+                  <span class="text-xs text-slate-500 font-semibold uppercase">BẢNG CẬP NHẬT KHOẢNG CÁCH TỪNG BƯỚC (CHUẨN BÀI THI)</span>
+                  <span class="text-[11px] text-slate-500 font-medium">Bấm vào một hàng để soi bước tương ứng</span>
+                </div>
+                <div id="s19-trace-table" class="overflow-hidden rounded-xl border border-slate-200 shadow-sm flex-1"></div>
               </div>
 
-              <div class="spec-card flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-emerald-100 text-emerald-800 self-start">GIẢI PHÁP THỰC TẾ TRONG CÔNG NGHIỆP</span>
-                <p class="spec-text">
-                  Các hệ thống định tuyến hiện đại như <strong>OSRM</strong> hỗ trợ những kỹ thuật như <strong>Contraction Hierarchies (CH)</strong> và <strong>Multi-Level Dijkstra (MLD)</strong> để tăng tốc truy vấn trên mạng đường lớn; thuật toán cụ thể và hiệu năng phụ thuộc hệ thống và dữ liệu.
+              <div class="spec-card border-emerald-300 bg-emerald-50/60 shrink-0 py-3 px-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="spec-badge bg-emerald-600 text-white mb-0">KẾT LUẬN ĐÁP ÁN CÂU 4</span>
+                  <span class="text-xs font-semibold text-emerald-800">Khớp 100% với <code>dijkstra_v2.py</code> (Min-Heap)</span>
+                </div>
+                <div class="mt-2 p-2.5 rounded-xl bg-white border border-emerald-200 text-center text-sm font-bold text-emerald-800">
+                  Đường đi ngắn nhất A → F: A → C → B → D → E → F &nbsp;|&nbsp; Tổng trọng số = 2 + 1 + 5 + 2 + 3 = 13
+                </div>
+                <p class="text-xs text-slate-700 mt-1.5">
+                  Khoảng cách tới mọi đỉnh: <strong>B = 3</strong> (A→C→B), <strong>C = 2</strong> (A→C), <strong>D = 8</strong> (A→C→B→D), <strong>E = 10</strong> (A→C→B→D→E), <strong>F = 13</strong>.
                 </p>
               </div>
             </div>
@@ -2427,46 +2446,86 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 20 (#20) - TỔNG KẾT & LỜI CẢM ƠN
+           SLIDE 20 (#20) - ÁP DỤNG ĐỀ THI (BÀI 2): KÌ 1 NĂM 2022 - 2023 (CÂU 2)
            =================================================================== -->
       <section class="slide" id="slide-20" data-slide="20">
         <div class="slide-container">
-          <header class="slide-header">
-            <h2 class="slide-title">Tổng kết: <em>Khi nào nên chọn Thuật toán nào?</em></h2>
+          <header class="slide-header flex items-center justify-between gap-4">
+            <div>
+              <h2 class="slide-title">Áp dụng Đề thi: <em>Kì 1 năm 2022 – 2023 (Câu 2)</em></h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+                <button type="button" id="s20-btn-reset" class="pill-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Reset</button>
+                <button type="button" id="s20-btn-prev" class="pill-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">← Trước</button>
+                <button type="button" id="s20-btn-next" class="pill-btn px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Tiếp →</button>
+                <button type="button" id="s20-btn-final" class="pill-btn px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold">Đáp án</button>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-semibold text-indigo-700">Bước: <span id="s20-step-badge">6 / 6</span></span>
+              <button type="button" class="pill-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold" onclick="goToSlide(2)" title="Quay lại Mục lục">Mục lục</button>
+            </div>
           </header>
 
           <div class="slide-body-grid">
-            <div class="slide-col">
-              <div class="spec-card border-blue-200 bg-blue-50/40 my-auto py-7">
-                <span class="spec-badge bg-blue-600 text-white self-start mb-3">CẨM NANG BỎ TÚI</span>
-                <ul class="list-disc pl-5 space-y-3.5 text-lg text-slate-800 font-normal leading-relaxed">
-                  <li><strong class="font-semibold text-slate-900">Tìm đường từ 1 điểm, cạnh không âm (w ≥ 0):</strong> Chọn ngay <strong class="font-semibold">DijkstraSP</strong> (kết hợp <code>Min-Heap</code>; nâng cấp lên <code>IndexMinPQ</code> khi đồ thị rất dày cần siết Heap $\le V$).</li>
-                  <li><strong class="font-semibold text-slate-900">Tra cứu giữa mọi cặp điểm, đồ thị vừa và nhỏ (V ≤ 500):</strong> Chọn <strong class="font-semibold">FloydWarshall</strong> khi ma trận <strong>V × V</strong> vừa bộ nhớ.</li>
-                  <li><strong class="font-semibold text-slate-900">Đồ thị có cạnh âm:</strong> Dùng <strong class="font-semibold">Bellman-Ford</strong> hoặc <strong class="font-semibold">FloydWarshall</strong>.</li>
-                  <li><strong class="font-semibold text-slate-900">Bản đồ số quy mô lớn:</strong> Dùng <strong class="font-semibold">A*</strong>, <strong class="font-semibold">Contraction Hierarchies (CH)</strong>, <strong class="font-semibold">Multi-Level Dijkstra (MLD)</strong> hoặc các biến thể.</li>
-                </ul>
+            <div class="slide-col gap-3 justify-between">
+              <div class="spec-card border-indigo-200 bg-indigo-50/40 shrink-0 py-2.5 px-4">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="spec-badge bg-indigo-600 text-white mb-0">ĐỀ BÀI CÂU 2 (2 ĐIỂM) • TỪ ĐỈNH 1 ĐẾN {2, 3, 4, 5, 6}</span>
+                  <span class="text-[11px] font-medium text-indigo-800">Đồ thị vô hướng 6 đỉnh, 9 cạnh</span>
+                </div>
+                <div class="overflow-hidden rounded-lg border border-slate-200 bg-white mb-1">
+                  <table class="w-full text-center text-[11px] code-font-only">
+                    <tr class="bg-slate-100 font-semibold text-slate-700">
+                      <td class="py-1 px-1.5 text-left">Cạnh</td><td>1-2</td><td>2-4</td><td>4-6</td><td>5-6</td><td>4-5</td><td>3-4</td><td>2-3</td><td>3-5</td><td>1-3</td>
+                    </tr>
+                    <tr class="text-indigo-800 font-bold border-t border-slate-200">
+                      <td class="py-1 px-1.5 text-left text-slate-600 font-semibold">Trọng số</td><td>3</td><td>5</td><td>9</td><td>5</td><td>6</td><td>3</td><td>2</td><td>2</td><td>6</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bento-box p-4 flex-1 flex flex-col justify-between min-h-0">
+                <div class="flex items-center justify-between text-xs text-slate-500 pb-1.5 border-b border-slate-100 shrink-0">
+                  <span class="font-semibold uppercase">MINH HỌA ĐỒ THỊ &amp; CÂY ĐƯỜNG ĐI NGẮN NHẤT TỪ ĐỈNH 1</span>
+                  <span class="text-amber-700 font-semibold">Cam đứt: 3–4 (=8 đồng độ dài)</span>
+                </div>
+                <div class="w-full flex-1 flex items-center justify-center min-h-0 py-1">
+                  <svg id="s20-graph-svg" viewBox="20 15 960 400" class="w-full h-full max-h-[325px]"></svg>
+                </div>
+                <div id="s20-step-note" class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium text-slate-800 shrink-0">
+                  Hoàn tất! Đường đi ngắn nhất từ 1: 2(3), 3(5), 5(7), 4(8), 6(12).
+                </div>
               </div>
             </div>
 
-            <div class="slide-col">
-              <div class="bento-box p-8 h-full flex flex-col justify-center items-center text-center">
-                <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4 shadow-inner">
-                  <i data-lucide="check-circle" class="w-9 h-9"></i>
+            <div class="slide-col gap-3 justify-between">
+              <div class="bento-box p-4 shrink-0">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs text-slate-500 font-semibold uppercase">BẢNG DIỄN TIẾN TỪNG BƯỚC (CHÚ Ý ĐỈNH 5 CHỐT TRƯỚC ĐỈNH 4)</span>
+                  <span class="text-[11px] text-slate-500 font-medium">Bấm vào hàng để xem bước</span>
                 </div>
-                <h3 class="text-3xl font-bold text-slate-900 mb-2">Xin Trân Trọng Cảm Ơn!</h3>
-                <p class="text-lg text-slate-600 max-w-md mx-auto mb-6">
-                  Cảm ơn Thầy/Cô và các bạn đã chú ý lắng nghe bài thuyết trình của nhóm!
-                </p>
-                <div class="flex items-center gap-3">
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm" onclick="goToSlide(2)">
-                    Quay lại Mục lục [Slide 2]
-                  </button>
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm" onclick="goToSlide(6)">
-                    Mô phỏng Dijkstra [Slide 6]
-                  </button>
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-sm" onclick="goToSlide(12)">
-                    Mô phỏng Floyd [Slide 12]
-                  </button>
+                <div id="s20-trace-table" class="overflow-hidden rounded-xl border border-slate-200 shadow-sm"></div>
+              </div>
+
+              <div class="bento-box p-3.5 flex-1 flex flex-col justify-between min-h-0 border-emerald-200 bg-emerald-50/35">
+                <div class="flex items-center justify-between mb-1.5 shrink-0">
+                  <span class="spec-badge bg-emerald-600 text-white mb-0">TỔNG HỢP KẾT QUẢ TỪ ĐỈNH 1 ĐẾN {2, 3, 4, 5, 6}</span>
+                  <span class="text-[11px] font-semibold text-emerald-800">Khớp 100% với <code>dijkstra_v2.py</code></span>
+                </div>
+                <div class="overflow-hidden rounded-xl border border-emerald-200 bg-white flex-1 flex flex-col justify-center">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-emerald-600 text-white">
+                      <tr><th class="py-1.5 px-3">Đỉnh đích</th><th class="py-1.5 px-3 text-center">Độ dài</th><th class="py-1.5 px-3">Đường đi ngắn nhất từ 1</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-800">
+                      <tr><td class="py-1.5 px-3 font-semibold">Đỉnh 2</td><td class="py-1.5 px-3 text-center font-bold text-blue-700">3</td><td class="py-1.5 px-3 code-font-only">1 → 2</td></tr>
+                      <tr><td class="py-1.5 px-3 font-semibold">Đỉnh 3</td><td class="py-1.5 px-3 text-center font-bold text-blue-700">5</td><td class="py-1.5 px-3 code-font-only">1 → 2 → 3</td></tr>
+                      <tr class="bg-amber-50/50"><td class="py-1.5 px-3 font-semibold">Đỉnh 4</td><td class="py-1.5 px-3 text-center font-bold text-amber-700">8</td><td class="py-1.5 px-3 code-font-only">1 → 2 → 4 <span class="font-sans text-[11px] text-amber-800">(hoặc 1 → 2 → 3 → 4 đều = 8)</span></td></tr>
+                      <tr><td class="py-1.5 px-3 font-semibold">Đỉnh 5</td><td class="py-1.5 px-3 text-center font-bold text-blue-700">7</td><td class="py-1.5 px-3 code-font-only">1 → 2 → 3 → 5</td></tr>
+                      <tr class="bg-emerald-50/60"><td class="py-1.5 px-3 font-semibold text-emerald-900">Đỉnh 6</td><td class="py-1.5 px-3 text-center font-bold text-emerald-700">12</td><td class="py-1.5 px-3 code-font-only font-semibold text-emerald-900">1 → 2 → 3 → 5 → 6</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -7625,8 +7684,8 @@ window.PRESENTATION_DATA = {
         { num: 16, title: "Độ phức tạp Bộ nhớ & CPU Cache Locality", tag: "Phần cứng" },
         { num: 17, title: "Ứng dụng Dijkstra: Điều phối Cấp cứu (LC 743)", tag: "Ứng dụng" },
         { num: 18, title: "Ứng dụng Floyd: LeetCode 1334 (Find the City)", tag: "Ứng dụng" },
-        { num: 19, title: "Mở rộng: Bản đồ lớn & 5 Thuật toán Kinh điển", tag: "Mở rộng" },
-        { num: 20, title: "Tổng kết & Lời cảm ơn", tag: "Kết luận" }
+        { num: 19, title: "Áp dụng Đề thi (Bài 1): Kì 2 2025 – 2026 (Câu 4)", tag: "Đề thi" },
+        { num: 20, title: "Áp dụng Đề thi (Bài 2): Kì 1 2022 – 2023 (Câu 2)", tag: "Đề thi" }
       ];
 
       /* ======================================================================
@@ -7657,6 +7716,7 @@ window.PRESENTATION_DATA = {
         initFloydSim();
         initEmergencySlide();
         initLeetCode1334Slide();
+        initExamSlides();
         handleHashNavigation();
       });
 
@@ -8003,6 +8063,10 @@ window.PRESENTATION_DATA = {
           renderEmergencyMap(window.s17_activeDispatch || "H2");
         } else if (currentSlide === 18) {
           initLeetCode1334Slide();
+        } else if (currentSlide === 19) {
+          window.s19_renderStep?.(window.s19_step ?? 6);
+        } else if (currentSlide === 20) {
+          window.s20_renderStep?.(window.s20_step ?? 6);
         }
 
         setTimeout(initMath, 40);
@@ -9868,6 +9932,320 @@ window.PRESENTATION_DATA = {
           tr.addEventListener("mouseleave", () => setLeetCode1334Focus(null));
           tr.addEventListener("click", () => setLeetCode1334Focus(window.s18_selectedCity === c ? null : c));
         });
+      }
+
+      /* ======================================================================
+         12. Slide 19 & Slide 20: Interactive Exam Problem Walkthroughs
+         ====================================================================== */
+      function setupExamSim(cfg) {
+        const POS = [
+          { x: 125, y: 210, labelPos: "bottom" },
+          { x: 355, y: 95,  labelPos: "top" },
+          { x: 355, y: 325, labelPos: "bottom" },
+          { x: 645, y: 95,  labelPos: "top" },
+          { x: 645, y: 325, labelPos: "bottom" },
+          { x: 875, y: 210, labelPos: "bottom" }
+        ];
+
+        const svg = document.getElementById(`${cfg.prefix}-graph-svg`);
+        const tblWrap = document.getElementById(`${cfg.prefix}-trace-table`);
+        const noteEl = document.getElementById(`${cfg.prefix}-step-note`);
+        const badgeEl = document.getElementById(`${cfg.prefix}-step-badge`);
+        const btnReset = document.getElementById(`${cfg.prefix}-btn-reset`);
+        const btnPrev = document.getElementById(`${cfg.prefix}-btn-prev`);
+        const btnNext = document.getElementById(`${cfg.prefix}-btn-next`);
+        const btnFinal = document.getElementById(`${cfg.prefix}-btn-final`);
+        if (!svg || !tblWrap) return () => {};
+
+        const nodeCoords = {};
+        cfg.nodes.forEach((n, i) => { nodeCoords[n] = POS[i]; });
+
+        function render(stepIdx) {
+          const maxStep = cfg.steps.length - 1;
+          const idx = Math.max(0, Math.min(maxStep, stepIdx));
+          window[`${cfg.prefix}_step`] = idx;
+          const st = cfg.steps[idx];
+
+          if (badgeEl) badgeEl.textContent = `${idx} / ${maxStep}`;
+          if (noteEl) noteEl.textContent = st.note;
+
+          // 1. Render 6-node planar graph SVG
+          let svgHtml = "";
+          const sptSet = new Set(st.sptEdges || []);
+          const relSet = new Set(st.relaxedEdges || []);
+          const tieSet = new Set(st.tieEdges || []);
+          const pathSet = new Set(st.isFinal && cfg.finalPathEdges ? cfg.finalPathEdges : []);
+
+          cfg.edges.forEach(([u, v, w]) => {
+            const key = `${u}-${v}`;
+            const p1 = nodeCoords[u], p2 = nodeCoords[v];
+            const isFinalPath = pathSet.has(key);
+            const isRelax = relSet.has(key);
+            const isSpt = sptSet.has(key);
+            const isTie = tieSet.has(key);
+
+            let stroke = "#94A3B8", sw = 2.8, dash = "", cls = "";
+            let rectFill = "#FFFFFF", rectStroke = "#CBD5E1", txtFill = "#334155";
+
+            if (isFinalPath) {
+              stroke = "#15803D"; sw = 4.8;
+              rectFill = "#DCFCE7"; rectStroke = "#15803D"; txtFill = "#14532D";
+            } else if (isRelax) {
+              stroke = cfg.accentHex; sw = 4.2; dash = 'stroke-dasharray="9,5"'; cls = "animated-dash";
+              rectFill = cfg.accentLightHex; rectStroke = cfg.accentHex; txtFill = cfg.accentDarkHex;
+            } else if (isTie) {
+              stroke = "#D97706"; sw = 3.4; dash = 'stroke-dasharray="8,5"';
+              rectFill = "#FFFBEB"; rectStroke = "#D97706"; txtFill = "#92400E";
+            } else if (isSpt) {
+              stroke = "#0F766E"; sw = 3.8;
+              rectFill = "#F0FDFA"; rectStroke = "#0F766E"; txtFill = "#115E59";
+            }
+
+            svgHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${sw}" ${dash} class="${cls}" />`;
+            const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+            const bw = String(w).length >= 2 ? 36 : 30;
+            svgHtml += `<rect x="${mx - bw / 2}" y="${my - 13}" width="${bw}" height="26" rx="6" fill="${rectFill}" stroke="${rectStroke}" stroke-width="1.8" />`;
+            svgHtml += `<text x="${mx}" y="${my + 5}" fill="${txtFill}" font-size="16" font-weight="700" text-anchor="middle">${w}</text>`;
+          });
+
+          const settledSet = new Set(st.settled || []);
+          const tieCellSet = new Set(st.tieCells || []);
+
+          cfg.nodes.forEach((n) => {
+            const p = nodeCoords[n];
+            const isActive = st.active === n;
+            const isSettled = settledSet.has(n);
+            const isFinalDest = st.isFinal && n === cfg.target;
+
+            let fill = "#FFFFFF", stroke = "#64748B", txtColor = "#0F172A", sw = 3;
+            if (isFinalDest) {
+              fill = "#15803D"; stroke = "#14532D"; txtColor = "#FFFFFF"; sw = 4;
+            } else if (isActive && !st.isFinal) {
+              fill = cfg.accentHex; stroke = cfg.accentDarkHex; txtColor = "#FFFFFF"; sw = 4;
+            } else if (isSettled) {
+              fill = "#ECFDF5"; stroke = "#15803D"; txtColor = "#14532D"; sw = 3.5;
+            }
+
+            if (isActive && !st.isFinal) {
+              svgHtml += `<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="${cfg.accentHex}" stroke-width="2" class="node-ripple" />`;
+            }
+            svgHtml += `<circle cx="${p.x}" cy="${p.y}" r="30" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+            svgHtml += `<text x="${p.x}" y="${p.y + 7}" fill="${txtColor}" font-size="21" font-weight="700" text-anchor="middle">${n}</text>`;
+
+            const dText = st.nodeLabels[n] || "∞";
+            const ly = p.labelPos === "top" ? (p.y - 43) : (p.y + 52);
+            const lColor = isSettled ? "#14532D" : (tieCellSet.has(n) ? "#B45309" : "#334155");
+            svgHtml += `<text x="${p.x}" y="${ly}" fill="${lColor}" font-size="14.5" font-weight="700" text-anchor="middle" class="svg-label-protected">d = ${dText}</text>`;
+          });
+
+          svg.innerHTML = svgHtml;
+
+          // 2. Render interactive textbook Dijkstra step table
+          let tHtml = `<table class="w-full text-center text-xs border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="py-2 px-2 text-left">Bước</th>
+                <th class="py-2 px-2">Chốt</th>
+                ${cfg.nodes.map(n => `<th class="py-2 px-2 font-bold">${n}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">`;
+
+          cfg.steps.forEach((rowSt, rIdx) => {
+            const isCurr = rIdx === idx;
+            const isPast = rIdx < idx;
+            const isFuture = rIdx > idx;
+            const updSet = new Set(rowSt.updated || []);
+            const tieSetRow = new Set(rowSt.tieCells || []);
+
+            let rowCls = "cursor-pointer transition-colors ";
+            if (isCurr) rowCls += cfg.activeRowCls;
+            else if (isFuture) rowCls += "opacity-40 hover:opacity-80";
+            else rowCls += "hover:bg-slate-50";
+
+            tHtml += `<tr data-exam-step="${rIdx}" class="${rowCls}">`;
+            tHtml += `<td class="py-1.5 px-2 text-left font-semibold ${isCurr ? cfg.accentTextCls : "text-slate-700"} whitespace-nowrap">${rowSt.stepLabel}</td>`;
+            tHtml += `<td class="py-1.5 px-2 font-bold ${rowSt.pickLabel === "-" ? "text-slate-400" : "text-emerald-700"}">${rowSt.pickLabel}</td>`;
+
+            cfg.nodes.forEach((n) => {
+              const val = rowSt.cells[n];
+              const isStar = val.endsWith("*");
+              const isUpd = updSet.has(n);
+              const isTieCell = tieSetRow.has(n);
+
+              let cCls = "py-1.5 px-1.5 code-font-only ";
+              if (isStar) cCls += "font-bold text-emerald-800 bg-emerald-50/90 ";
+              else if (isCurr && isUpd) cCls += `font-bold ${cfg.accentTextCls} ${cfg.accentBgSoftCls} `;
+              else if (isCurr && isTieCell) cCls += "font-bold text-amber-800 bg-amber-50 ";
+              else if (val === "-") cCls += "text-slate-300 ";
+              else if (isPast && isUpd) cCls += "font-semibold text-slate-800 ";
+              else cCls += "text-slate-600 ";
+
+              tHtml += `<td class="${cCls}">${val}</td>`;
+            });
+            tHtml += `</tr>`;
+          });
+          tHtml += `</tbody></table>`;
+          tblWrap.innerHTML = tHtml;
+
+          tblWrap.querySelectorAll("tr[data-exam-step]").forEach((tr) => {
+            tr.addEventListener("click", () => render(Number(tr.dataset.examStep)));
+          });
+
+          if (btnPrev) btnPrev.disabled = idx === 0;
+          if (btnNext) btnNext.disabled = idx === maxStep;
+        }
+
+        btnReset?.addEventListener("click", () => render(0));
+        btnPrev?.addEventListener("click", () => render((window[`${cfg.prefix}_step`] ?? 0) - 1));
+        btnNext?.addEventListener("click", () => render((window[`${cfg.prefix}_step`] ?? 0) + 1));
+        btnFinal?.addEventListener("click", () => render(cfg.steps.length - 1));
+
+        render(cfg.steps.length - 1);
+        return render;
+      }
+
+      function initExamSlides() {
+        const exam1 = {
+          prefix: "s19",
+          target: "F",
+          accentHex: "#1D4ED8",
+          accentDarkHex: "#1E40AF",
+          accentLightHex: "#EFF6FF",
+          accentTextCls: "text-blue-700",
+          accentBgSoftCls: "bg-blue-50",
+          activeRowCls: "bg-blue-50/60 ring-1 ring-inset ring-blue-300",
+          nodes: ["A", "B", "C", "D", "E", "F"],
+          edges: [
+            ["A", "B", 4], ["A", "C", 2], ["B", "C", 1],
+            ["B", "D", 5], ["C", "D", 8], ["C", "E", 10],
+            ["D", "E", 2], ["D", "F", 6], ["E", "F", 3]
+          ],
+          finalPathEdges: ["A-C", "B-C", "B-D", "D-E", "E-F"],
+          steps: [
+            {
+              stepLabel: "Khởi tạo", pickLabel: "-", active: "A", settled: [], relaxedEdges: [], sptEdges: [],
+              nodeLabels: { A: "0", B: "∞", C: "∞", D: "∞", E: "∞", F: "∞" },
+              cells: { A: "(0, -)", B: "(∞, -)", C: "(∞, -)", D: "(∞, -)", E: "(∞, -)", F: "(∞, -)" },
+              updated: ["A"],
+              note: "Khởi tạo: gán d[A] = 0, các đỉnh còn lại = ∞. Đẩy (0, A) vào Min-Heap."
+            },
+            {
+              stepLabel: "Bước 1", pickLabel: "A (0)", active: "A", settled: ["A"], relaxedEdges: ["A-B", "A-C"], sptEdges: ["A-C"],
+              nodeLabels: { A: "0", B: "4", C: "2", D: "∞", E: "∞", F: "∞" },
+              cells: { A: "0*", B: "(4, A)", C: "(2, A)", D: "(∞, -)", E: "(∞, -)", F: "(∞, -)" },
+              updated: ["B", "C"],
+              note: "Chốt nguồn A (0): nới lỏng A–B = 4 và A–C = 2. Đỉnh C (2) nhỏ nhất được chọn tiếp theo."
+            },
+            {
+              stepLabel: "Bước 2", pickLabel: "C (2)", active: "C", settled: ["A", "C"], relaxedEdges: ["B-C", "C-D", "C-E"], sptEdges: ["A-C", "B-C"],
+              nodeLabels: { A: "0", B: "3", C: "2", D: "10", E: "12", F: "∞" },
+              cells: { A: "-", B: "(3, C)", C: "2*", D: "(10, C)", E: "(12, C)", F: "(∞, -)" },
+              updated: ["B", "D", "E"],
+              note: "Chốt C (2): rút ngắn B từ 4 → (3, C) [bản cũ (4, B) chờ Lazy Deletion]; mở D = (10, C), E = (12, C)."
+            },
+            {
+              stepLabel: "Bước 3", pickLabel: "B (3)", active: "B", settled: ["A", "C", "B"], relaxedEdges: ["B-D"], sptEdges: ["A-C", "B-C", "B-D"],
+              nodeLabels: { A: "0", B: "3", C: "2", D: "8", E: "12", F: "∞" },
+              cells: { A: "-", B: "3*", C: "-", D: "(8, B)", E: "(12, C)", F: "(∞, -)" },
+              updated: ["D"],
+              note: "Chốt B (3): 3 + 5 = 8 < 10 ➔ rút ngắn D = (8, B). (Min-Heap tự bỏ qua bản cũ (4, B) trong O(1))."
+            },
+            {
+              stepLabel: "Bước 4", pickLabel: "D (8)", active: "D", settled: ["A", "C", "B", "D"], relaxedEdges: ["D-E", "D-F"], sptEdges: ["A-C", "B-C", "B-D", "D-E"],
+              nodeLabels: { A: "0", B: "3", C: "2", D: "8", E: "10", F: "14" },
+              cells: { A: "-", B: "-", C: "-", D: "8*", E: "(10, D)", F: "(14, D)" },
+              updated: ["E", "F"],
+              note: "Chốt D (8): rút ngắn E từ 12 → (10, D) và mở đỉnh F = (14, D). (Min-Heap bỏ qua bản cũ (10, D))."
+            },
+            {
+              stepLabel: "Bước 5", pickLabel: "E (10)", active: "E", settled: ["A", "C", "B", "D", "E"], relaxedEdges: ["E-F"], sptEdges: ["A-C", "B-C", "B-D", "D-E", "E-F"],
+              nodeLabels: { A: "0", B: "3", C: "2", D: "8", E: "10", F: "13" },
+              cells: { A: "-", B: "-", C: "-", D: "-", E: "10*", F: "(13, E)" },
+              updated: ["F"],
+              note: "Chốt E (10): 10 + 3 = 13 < 14 ➔ rút ngắn F = (13, E). (Min-Heap bỏ qua bản cũ (12, E))."
+            },
+            {
+              stepLabel: "Bước 6", pickLabel: "F (13)", active: "F", settled: ["A", "C", "B", "D", "E", "F"], relaxedEdges: [], sptEdges: ["A-C", "B-C", "B-D", "D-E", "E-F"], isFinal: true,
+              nodeLabels: { A: "0", B: "3", C: "2", D: "8", E: "10", F: "13" },
+              cells: { A: "-", B: "-", C: "-", D: "-", E: "-", F: "13*" },
+              updated: ["F"],
+              note: "Hoàn tất! Đường đi ngắn nhất A → F = A → C → B → D → E → F (Tổng chi phí = 13)."
+            }
+          ]
+        };
+
+        const exam2 = {
+          prefix: "s20",
+          target: "6",
+          accentHex: "#0F766E",
+          accentDarkHex: "#115E59",
+          accentLightHex: "#F0FDFA",
+          accentTextCls: "text-indigo-700",
+          accentBgSoftCls: "bg-indigo-50",
+          activeRowCls: "bg-indigo-50/60 ring-1 ring-inset ring-indigo-300",
+          nodes: ["1", "2", "3", "4", "5", "6"],
+          edges: [
+            ["1", "2", 3], ["1", "3", 6], ["2", "3", 2],
+            ["2", "4", 5], ["3", "4", 3], ["3", "5", 2],
+            ["4", "5", 6], ["4", "6", 9], ["5", "6", 5]
+          ],
+          finalPathEdges: ["1-2", "2-3", "3-5", "5-6"],
+          steps: [
+            {
+              stepLabel: "Khởi tạo", pickLabel: "-", active: "1", settled: [], relaxedEdges: [], sptEdges: [],
+              nodeLabels: { "1": "0", "2": "∞", "3": "∞", "4": "∞", "5": "∞", "6": "∞" },
+              cells: { "1": "(0, -)", "2": "(∞, -)", "3": "(∞, -)", "4": "(∞, -)", "5": "(∞, -)", "6": "(∞, -)" },
+              updated: ["1"],
+              note: "Khởi tạo: d[1] = 0, các đỉnh {2, 3, 4, 5, 6} = ∞. Đẩy (0, 1) vào Min-Heap."
+            },
+            {
+              stepLabel: "Bước 1", pickLabel: "1 (0)", active: "1", settled: ["1"], relaxedEdges: ["1-2", "1-3"], sptEdges: ["1-2"],
+              nodeLabels: { "1": "0", "2": "3", "3": "6", "4": "∞", "5": "∞", "6": "∞" },
+              cells: { "1": "0*", "2": "(3, 1)", "3": "(6, 1)", "4": "(∞, -)", "5": "(∞, -)", "6": "(∞, -)" },
+              updated: ["2", "3"],
+              note: "Chốt nguồn 1 (0): mở đỉnh 2 = (3, 1) và đỉnh 3 = (6, 1). Đỉnh 2 nhỏ nhất được chọn tiếp."
+            },
+            {
+              stepLabel: "Bước 2", pickLabel: "2 (3)", active: "2", settled: ["1", "2"], relaxedEdges: ["2-3", "2-4"], sptEdges: ["1-2", "2-3", "2-4"],
+              nodeLabels: { "1": "0", "2": "3", "3": "5", "4": "8", "5": "∞", "6": "∞" },
+              cells: { "1": "-", "2": "3*", "3": "(5, 2)", "4": "(8, 2)", "5": "(∞, -)", "6": "(∞, -)" },
+              updated: ["3", "4"],
+              note: "Chốt 2 (3): 3 + 2 = 5 < 6 ➔ rút ngắn 3 = (5, 2) [bản cũ (6, 3)]; mở 4 = (8, 2)."
+            },
+            {
+              stepLabel: "Bước 3", pickLabel: "3 (5)", active: "3", settled: ["1", "2", "3"], relaxedEdges: ["3-5"], sptEdges: ["1-2", "2-3", "2-4", "3-5"], tieEdges: ["3-4"], tieCells: ["4"],
+              nodeLabels: { "1": "0", "2": "3", "3": "5", "4": "8", "5": "7", "6": "∞" },
+              cells: { "1": "-", "2": "-", "3": "5*", "4": "(8, 2)", "5": "(7, 3)", "6": "(∞, -)" },
+              updated: ["5"],
+              note: "Chốt 3 (5): mở 5 = (7, 3). Cạnh 3–4 cho 5 + 3 = 8 bằng d[4] = 8 hiện có (đồng độ dài với 1→2→4)."
+            },
+            {
+              stepLabel: "Bước 4", pickLabel: "5 (7)", active: "5", settled: ["1", "2", "3", "5"], relaxedEdges: ["4-5", "5-6"], sptEdges: ["1-2", "2-3", "2-4", "3-5", "5-6"],
+              nodeLabels: { "1": "0", "2": "3", "3": "5", "4": "8", "5": "7", "6": "12" },
+              cells: { "1": "-", "2": "-", "3": "-", "4": "(8, 2)", "5": "7*", "6": "(12, 5)" },
+              updated: ["6"],
+              note: "Chốt 5 (7) TRƯỚC đỉnh 4 (8) vì 7 < 8! Cập nhật 6 = (12, 5); cạnh 5–4 cho 7 + 6 = 13 > 8 không đổi."
+            },
+            {
+              stepLabel: "Bước 5", pickLabel: "4 (8)", active: "4", settled: ["1", "2", "3", "5", "4"], relaxedEdges: ["4-6"], sptEdges: ["1-2", "2-3", "2-4", "3-5", "5-6"],
+              nodeLabels: { "1": "0", "2": "3", "3": "5", "4": "8", "5": "7", "6": "12" },
+              cells: { "1": "-", "2": "-", "3": "-", "4": "8*", "5": "-", "6": "(12, 5)" },
+              updated: [],
+              note: "Chốt 4 (8): kiểm tra 4–6 cho 8 + 9 = 17 > 12 ➔ giữ nguyên 6 = (12, 5)."
+            },
+            {
+              stepLabel: "Bước 6", pickLabel: "6 (12)", active: "6", settled: ["1", "2", "3", "5", "4", "6"], relaxedEdges: [], sptEdges: ["1-2", "2-3", "2-4", "3-5", "5-6"], tieEdges: ["3-4"], isFinal: true,
+              nodeLabels: { "1": "0", "2": "3", "3": "5", "4": "8", "5": "7", "6": "12" },
+              cells: { "1": "-", "2": "-", "3": "-", "4": "-", "5": "-", "6": "12*" },
+              updated: ["6"],
+              note: "Hoàn tất! Khoảng cách từ 1: 2(3), 3(5), 5(7), 4(8), 6(12). Đích 6: 1 → 2 → 3 → 5 → 6."
+            }
+          ]
+        };
+
+        window.s19_renderStep = setupExamSim(exam1);
+        window.s20_renderStep = setupExamSim(exam2);
       }
     }
   </script>
