@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN Mapped to Refined "Burgundy & Warm Cream" Palette (#FFF0DC & #790B13) -->
+  <!-- Tailwind CSS CDN Mapped to Crisp "Gallery White & Cobalt–Teal" Palette (#FFFFFF, #1D4ED8, #0F766E) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,73 +20,73 @@
         extend: {
           colors: {
             slate: {
-              50: '#FFF0DC',
-              100: '#F5E1C8',
-              200: '#E8CEB0',
-              300: '#D8B698',
-              400: '#A58077',
-              500: '#7A5458',
-              600: '#643E42',
-              700: '#522C30',
-              800: '#3B1C1F',
-              900: '#2A1215',
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
             },
             blue: {
-              50: '#FBF0EC',
-              100: '#F5DDD6',
-              200: '#E8BBB3',
-              300: '#D38B82',
-              400: '#B04D48',
-              600: '#790B13',
-              700: '#61090F',
-              800: '#4B070B',
-              900: '#380508',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              300: '#93C5FD',
+              400: '#60A5FA',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+              800: '#1E3A8A',
+              900: '#172554',
             },
             indigo: {
-              50: '#F0F7F9',
-              100: '#DCEEF2',
-              200: '#BFE0E8',
-              300: '#92C7D4',
-              400: '#569FB2',
-              600: '#0F4C5C',
-              700: '#0B3B47',
-              800: '#082D36',
-              900: '#052026',
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              300: '#5EEAD4',
+              400: '#2DD4BF',
+              600: '#0F766E',
+              700: '#115E59',
+              800: '#134E4A',
+              900: '#042F2E',
             },
             emerald: {
-              50: '#EDF7F2',
-              100: '#D3ECE0',
-              200: '#ABD9C5',
-              300: '#7AC0A3',
-              400: '#429B7B',
-              500: '#237D60',
-              600: '#1B664E',
-              700: '#144F3C',
-              800: '#0F3E2F',
-              900: '#0A2E22',
-              950: '#061D15',
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              200: '#BBF7D0',
+              300: '#86EFAC',
+              400: '#4ADE80',
+              500: '#22C55E',
+              600: '#15803D',
+              700: '#166534',
+              800: '#14532D',
+              900: '#052E16',
+              950: '#031D0E',
             },
             amber: {
-              50: '#FDF6EA',
-              100: '#FAEBCE',
-              200: '#F2D69E',
-              300: '#E4B864',
-              500: '#C47714',
-              600: '#914E07',
-              700: '#783F05',
-              800: '#5E3104',
-              900: '#492503',
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+              800: '#78350F',
+              900: '#451A03',
             },
             rose: {
-              50: '#FEF1F1',
-              100: '#FDE0E0',
-              200: '#F8BDBD',
-              300: '#EF8F8F',
-              500: '#DC2626',
-              600: '#B91C1C',
-              700: '#991B1B',
-              800: '#7F1D1D',
-              900: '#651515',
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              300: '#FCA5A5',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+              900: '#7F1D1D',
             }
           },
           fontFamily: {
@@ -126,25 +126,25 @@
        Headings: Plus Jakarta Sans (600-700) | Body: Inter (400-500) | Code: JetBrains Mono
        ========================================================================== */
     :root {
-      --bg-page: #FFF0DC;
-      --bg-card: rgba(255, 249, 240, 0.96);
-      --bg-card-subtle: #F5E1C8;
-      --border-card: rgba(121, 11, 19, 0.14);
-      --border-hover: rgba(121, 11, 19, 0.28);
+      --bg-page: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F8FAFC;
+      --border-card: rgba(15, 23, 42, 0.10);
+      --border-hover: rgba(29, 78, 216, 0.28);
 
-      --text-main: #2A1215;
-      --text-secondary: #522C30;
-      --text-muted: #7A5458;
+      --text-main: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
 
-      --accent-dijkstra: #790B13;
-      --accent-floyd: #0F4C5C;
-      --accent-success: #1B664E;
-      --accent-active: #914E07;
-      --accent-danger: #B91C1C;
+      --accent-dijkstra: #1D4ED8;
+      --accent-floyd: #0F766E;
+      --accent-success: #15803D;
+      --accent-active: #B45309;
+      --accent-danger: #DC2626;
 
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --shadow-soft: 0 2px 6px rgba(42, 18, 21, 0.05), 0 12px 28px -12px rgba(121, 11, 19, 0.10);
-      --shadow-hover: 0 6px 14px rgba(42, 18, 21, 0.07), 0 18px 36px -14px rgba(121, 11, 19, 0.16);
+      --shadow-soft: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 28px -12px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 6px 14px rgba(15, 23, 42, 0.06), 0 18px 36px -14px rgba(29, 78, 216, 0.14);
 
       --font-head: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -212,11 +212,11 @@
     p code, li code, td code, .spec-card code, .bento-box code {
       font-family: var(--font-mono);
       font-weight: 500;
-      color: #790B13;
-      background-color: #FBF0EC;
+      color: #1E40AF;
+      background-color: #EFF6FF;
       padding: 0.08rem 0.42rem;
       border-radius: 0.375rem;
-      border: 1px solid rgba(121, 11, 19, 0.22);
+      border: 1px solid rgba(29, 78, 216, 0.18);
       font-size: 0.88em;
     }
 
@@ -225,7 +225,7 @@
       font-variant-ligatures: none;
     }
 
-    /* Subtle Warm Cream & Burgundy Ambient Mesh */
+    /* Crisp White Gallery Base with Whisper-Light Ambient Depth */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -233,9 +233,9 @@
       z-index: 0;
       overflow: hidden;
       background:
-        radial-gradient(48% 54% at 8% 6%, rgba(121, 11, 19, 0.085), transparent 70%),
-        radial-gradient(44% 50% at 92% 94%, rgba(15, 76, 92, 0.065), transparent 70%),
-        radial-gradient(38% 42% at 88% 10%, rgba(121, 11, 19, 0.05), transparent 70%),
+        radial-gradient(46% 52% at 6% 5%, rgba(29, 78, 216, 0.045), transparent 72%),
+        radial-gradient(44% 50% at 94% 94%, rgba(15, 118, 110, 0.045), transparent 72%),
+        radial-gradient(36% 40% at 90% 10%, rgba(21, 128, 61, 0.025), transparent 72%),
         var(--bg-page);
     }
 
@@ -350,13 +350,13 @@
     }
 
     @keyframes cellFlashGreen {
-      0% { background-color: #7AC0A3; transform: scale(1.04); }
-      100% { background-color: #D3ECE0; transform: scale(1); }
+      0% { background-color: #86EFAC; transform: scale(1.04); }
+      100% { background-color: #DCFCE7; transform: scale(1); }
     }
 
     @keyframes cellFlashAmber {
-      0% { background-color: #E4B864; transform: scale(1.04); }
-      100% { background-color: #FAEBCE; transform: scale(1); }
+      0% { background-color: #FCD34D; transform: scale(1.04); }
+      100% { background-color: #FEF3C7; transform: scale(1); }
     }
 
     .cell-flash-green {
@@ -410,7 +410,7 @@
 
     .slide-title em {
       font-style: normal;
-      background: linear-gradient(135deg, #790B13 0%, #A82832 52%, #0F4C5C 100%);
+      background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 58%, #15803D 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -458,29 +458,29 @@
     }
 
     .spec-card {
-      background: rgba(255, 249, 240, 0.97);
+      background: #FFFFFF;
       border: 1px solid var(--border-card);
-      border-left: 3.5px solid #D8B698;
+      border-left: 3.5px solid #CBD5E1;
       border-radius: 1.05rem;
       padding: 1.05rem 1.35rem;
-      box-shadow: 0 2px 10px rgba(42, 18, 21, 0.04);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), 0 8px 20px -14px rgba(15, 23, 42, 0.10);
       transition: transform 0.24s var(--ease-spring), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
       min-width: 0;
     }
 
     .spec-card:hover {
-      border-color: rgba(121, 11, 19, 0.24);
+      border-color: rgba(29, 78, 216, 0.24);
       border-left-color: var(--accent-dijkstra);
       transform: translateX(3px);
       box-shadow: var(--shadow-soft);
     }
 
     .spec-card.code-card-active {
-      border-color: rgba(121, 11, 19, 0.36);
-      border-left-color: #790B13;
-      background: #FFFDF9;
+      border-color: rgba(29, 78, 216, 0.36);
+      border-left-color: #1D4ED8;
+      background: #F8FAFC;
       transform: translateX(5px);
-      box-shadow: 0 8px 24px -8px rgba(121, 11, 19, 0.22);
+      box-shadow: 0 8px 24px -8px rgba(29, 78, 216, 0.20);
     }
 
     .spec-badge {
@@ -504,10 +504,10 @@
        Code Window with Numbered Lines & Interactive Block Highlighting
        ========================================================================== */
     .terminal-window {
-      background: #1D1416;
-      border: 1px solid #3D282C;
+      background: #0F172A;
+      border: 1px solid #334155;
       border-radius: 1.15rem;
-      box-shadow: 0 18px 38px -12px rgba(42, 18, 21, 0.26);
+      box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.22);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -582,11 +582,16 @@
 
     /* Interactive Segmented Pills & Action Buttons */
     .pill-btn {
-      transition: all 0.18s var(--ease-spring);
+      transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer;
     }
     .pill-btn:active {
       transform: scale(0.97);
+    }
+    .pill-btn:focus-visible,
+    .bar-btn:focus-visible {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
     }
 
     /* ==========================================================================
@@ -603,24 +608,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 249, 240, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(121, 11, 19, 0.18);
-      color: #643E42;
-      opacity: 0.55;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: #475569;
+      opacity: 0.6;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(42, 18, 21, 0.08);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       transition: opacity 0.2s ease, transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
     }
 
     .fullscreen-fab:hover,
     .fullscreen-fab:focus-visible {
       opacity: 1;
-      background: #FFF9F0;
+      background: #FFFFFF;
       color: var(--accent-dijkstra);
       transform: scale(1.06);
-      outline: none;
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
     }
 
     /* ==========================================================================
@@ -629,19 +635,19 @@
     .bar-btn {
       background: transparent;
       border: none;
-      color: #643E42;
+      color: #475569;
       cursor: pointer;
       padding: 0.45rem;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
     .bar-btn:hover {
       color: var(--text-main);
-      background: #F5E1C8;
+      background: #F1F5F9;
     }
 
     .timeline-drawer {
@@ -650,14 +656,15 @@
       right: -440px;
       width: 420px;
       height: 100vh;
-      background: rgba(255, 249, 240, 0.98);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(24px);
       border-left: 1px solid var(--border-card);
       z-index: 200;
       display: flex;
       flex-direction: column;
+      overscroll-behavior: contain;
       transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: -20px 0 50px rgba(42, 18, 21, 0.14);
+      box-shadow: -20px 0 50px rgba(15, 23, 42, 0.12);
     }
 
     .timeline-drawer.open { right: 0; }
@@ -665,12 +672,12 @@
     .timeline-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(42, 18, 21, 0.38);
+      background: rgba(15, 23, 42, 0.34);
       backdrop-filter: blur(4px);
       z-index: 190;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
     .timeline-backdrop.open {
@@ -685,30 +692,30 @@
       padding: 0.7rem 0.9rem;
       border-radius: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
       border: 1px solid transparent;
     }
 
     .timeline-item:hover {
-      background: #F5E1C8;
+      background: #F1F5F9;
       border-color: var(--border-card);
     }
 
     .timeline-item.active {
-      background: #FBF0EC;
-      border-color: #E8BBB3;
+      background: #EFF6FF;
+      border-color: #BFDBFE;
     }
 
     .timeline-item.active .timeline-num {
-      background: #790B13;
-      color: #FFF0DC;
+      background: #1D4ED8;
+      color: #FFFFFF;
       font-weight: 600;
     }
 
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(42, 18, 21, 0.42);
+      background: rgba(15, 23, 42, 0.38);
       backdrop-filter: blur(6px);
       z-index: 300;
       display: flex;
@@ -716,7 +723,8 @@
       justify-content: center;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.25s ease;
+      overscroll-behavior: contain;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
     .modal-overlay.open {
@@ -727,11 +735,11 @@
     .modal-card {
       width: 90%;
       max-width: 560px;
-      background: #FFF9F0;
+      background: #FFFFFF;
       border: 1px solid var(--border-card);
       border-radius: 1.5rem;
       padding: 2rem;
-      box-shadow: 0 25px 60px -15px rgba(42, 18, 21, 0.24);
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.22);
       transform: scale(0.95);
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -750,16 +758,16 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
-      background: #F5E1C8;
-      border: 1px solid #D8B698;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
       border-radius: 0.45rem;
       color: var(--text-main);
-      box-shadow: 0 1px 0 1px #E8CEB0;
+      box-shadow: 0 1px 0 1px #E2E8F0;
     }
 
     .svg-label-protected {
       paint-order: stroke fill;
-      stroke: #FFF9F0;
+      stroke: #FFFFFF;
       stroke-width: 8px;
       stroke-linejoin: round;
     }
@@ -783,9 +791,9 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 overflow-hidden font-sans">
+<body class="bg-white text-slate-900 overflow-hidden font-sans">
 
-  <!-- Warm Ambient Mesh Glow -->
+  <!-- Pure White Ambient Mesh Glow -->
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- =========================================================================
@@ -812,7 +820,7 @@
             Nguyễn Tiến Hợi &bull; Nguyễn Quang Huy &bull; Nguyễn Quang Hưng
           </p>
 
-          <button id="hero-start-btn" class="reveal-item pill-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-slate-50 font-semibold text-base shadow-lg shadow-blue-600/25 hover:scale-[1.03]">
+          <button id="hero-start-btn" class="reveal-item pill-btn inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base shadow-lg shadow-blue-600/25 hover:scale-[1.03]">
             <span>Bắt đầu Bài Thuyết trình</span>
             <i data-lucide="arrow-right" class="w-5 h-5"></i>
           </button>
@@ -1034,41 +1042,41 @@
                 <svg viewBox="0 0 540 380" class="w-full flex-1 min-h-0 max-h-[520px]">
                   <defs>
                     <marker id="s4-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#1D4ED8" />
                     </marker>
                   </defs>
 
-                  <line x1="245" y1="104" x2="173" y2="173" stroke="#790B13" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
-                  <line x1="295" y1="104" x2="367" y2="173" stroke="#790B13" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
-                  <line x1="137" y1="220" x2="103" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="163" y1="220" x2="197" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="377" y1="220" x2="343" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
-                  <line x1="403" y1="220" x2="437" y2="285" stroke="#790B13" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="245" y1="104" x2="173" y2="173" stroke="#1D4ED8" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
+                  <line x1="295" y1="104" x2="367" y2="173" stroke="#1D4ED8" stroke-width="3.5" class="edge-flow-active" marker-end="url(#s4-arrow)" />
+                  <line x1="137" y1="220" x2="103" y2="285" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="163" y1="220" x2="197" y2="285" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="377" y1="220" x2="343" y2="285" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#s4-arrow)" />
+                  <line x1="403" y1="220" x2="437" y2="285" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#s4-arrow)" />
 
-                  <rect x="180" y="14" width="180" height="28" rx="14" fill="#FBF0EC" stroke="#E8BBB3" stroke-width="1.5" />
-                  <text x="270" y="33" fill="#61090F" font-size="13" font-weight="600" text-anchor="middle">Nguồn (dist = 0)</text>
+                  <rect x="180" y="14" width="180" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+                  <text x="270" y="33" fill="#1E40AF" font-size="13" font-weight="600" text-anchor="middle">Nguồn (dist = 0)</text>
 
-                  <circle cx="270" cy="80" r="42" fill="none" stroke="#790B13" stroke-width="2" class="node-ripple" />
-                  <circle cx="270" cy="80" r="34" fill="#790B13" stroke="#4B070B" stroke-width="3.5" />
-                  <text x="270" y="87" fill="#FFF0DC" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
+                  <circle cx="270" cy="80" r="42" fill="none" stroke="#1D4ED8" stroke-width="2" class="node-ripple" />
+                  <circle cx="270" cy="80" r="34" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3.5" />
+                  <text x="270" y="87" fill="#FFFFFF" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
 
-                  <circle cx="150" cy="195" r="28" fill="#FBF0EC" stroke="#790B13" stroke-width="3" />
-                  <text x="150" y="202" fill="#4B070B" font-weight="600" font-size="16" text-anchor="middle">v1</text>
+                  <circle cx="150" cy="195" r="28" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" />
+                  <text x="150" y="202" fill="#1E3A8A" font-weight="600" font-size="16" text-anchor="middle">v1</text>
 
-                  <circle cx="390" cy="195" r="28" fill="#FBF0EC" stroke="#790B13" stroke-width="3" />
-                  <text x="390" y="202" fill="#4B070B" font-weight="600" font-size="16" text-anchor="middle">v2</text>
+                  <circle cx="390" cy="195" r="28" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" />
+                  <text x="390" y="202" fill="#1E3A8A" font-weight="600" font-size="16" text-anchor="middle">v2</text>
 
-                  <circle cx="90" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
-                  <text x="90" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u1</text>
+                  <circle cx="90" cy="310" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8" />
+                  <text x="90" y="316" fill="#334155" font-weight="600" font-size="15" text-anchor="middle">u1</text>
 
-                  <circle cx="210" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
-                  <text x="210" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u2</text>
+                  <circle cx="210" cy="310" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8" />
+                  <text x="210" y="316" fill="#334155" font-weight="600" font-size="15" text-anchor="middle">u2</text>
 
-                  <circle cx="330" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
-                  <text x="330" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u3</text>
+                  <circle cx="330" cy="310" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8" />
+                  <text x="330" y="316" fill="#334155" font-weight="600" font-size="15" text-anchor="middle">u3</text>
 
-                  <circle cx="450" cy="310" r="24" fill="#FFF9F0" stroke="#7A5458" stroke-width="2.8" />
-                  <text x="450" y="316" fill="#522C30" font-weight="600" font-size="15" text-anchor="middle">u4</text>
+                  <circle cx="450" cy="310" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8" />
+                  <text x="450" y="316" fill="#334155" font-weight="600" font-size="15" text-anchor="middle">u4</text>
                 </svg>
 
                 <div class="w-full text-center p-3 rounded-xl bg-slate-100 text-sm font-medium text-slate-700 shrink-0">
@@ -1132,49 +1140,49 @@
                 <svg id="s5-relax-svg" viewBox="0 0 560 360" class="w-full flex-1 min-h-0 max-h-[500px]">
                   <defs>
                     <marker id="s5-arrow-blue" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#1D4ED8" />
                     </marker>
                     <marker id="s5-arrow-green" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#15803D" />
                     </marker>
                     <marker id="s5-arrow-red" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#B91C1C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#DC2626" />
                     </marker>
                     <marker id="s5-arrow-muted" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#A58077" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8" />
                     </marker>
                   </defs>
 
                   <!-- Edge s -> u -->
-                  <line x1="142" y1="95" x2="415" y2="95" stroke="#790B13" stroke-width="4" marker-end="url(#s5-arrow-blue)" />
-                  <rect x="230" y="54" width="100" height="28" rx="8" fill="#FFF9F0" stroke="#E8BBB3" stroke-width="1.5" />
-                  <text x="280" y="73" fill="#61090F" font-size="14" font-weight="600" text-anchor="middle">dist[u] = 3</text>
+                  <line x1="142" y1="95" x2="415" y2="95" stroke="#1D4ED8" stroke-width="4" marker-end="url(#s5-arrow-blue)" />
+                  <rect x="230" y="54" width="100" height="28" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+                  <text x="280" y="73" fill="#1E40AF" font-size="14" font-weight="600" text-anchor="middle">dist[u] = 3</text>
 
                   <!-- Old Path s -> v -->
-                  <line id="s5-old-edge" x1="134" y1="116" x2="253" y2="217" stroke="#B91C1C" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" marker-end="url(#s5-arrow-red)" />
-                  <rect id="s5-old-box" x="45" y="166" width="128" height="28" rx="8" fill="#FEF1F1" stroke="#F8BDBD" stroke-width="1.5" />
-                  <text id="s5-old-text" x="109" y="185" fill="#991B1B" font-size="14" font-weight="600" text-anchor="middle">Đường cũ = 9</text>
+                  <line id="s5-old-edge" x1="134" y1="116" x2="253" y2="217" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" marker-end="url(#s5-arrow-red)" />
+                  <rect id="s5-old-box" x="45" y="166" width="128" height="28" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5" />
+                  <text id="s5-old-text" x="109" y="185" fill="#B91C1C" font-size="14" font-weight="600" text-anchor="middle">Đường cũ = 9</text>
 
                   <!-- Relaxation Candidate u -> v -->
-                  <line id="s5-new-edge" x1="426" y1="116" x2="307" y2="217" stroke="#A58077" stroke-width="3" marker-end="url(#s5-arrow-muted)" />
-                  <rect id="s5-new-box" x="385" y="166" width="115" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
-                  <text id="s5-new-text" x="442" y="185" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">w(u, v) = 4</text>
+                  <line id="s5-new-edge" x1="426" y1="116" x2="307" y2="217" stroke="#94A3B8" stroke-width="3" marker-end="url(#s5-arrow-muted)" />
+                  <rect id="s5-new-box" x="385" y="166" width="115" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <text id="s5-new-text" x="442" y="185" fill="#475569" font-size="14" font-weight="600" text-anchor="middle">w(u, v) = 4</text>
 
                   <!-- Nodes -->
-                  <circle cx="110" cy="95" r="32" fill="#790B13" stroke="#4B070B" stroke-width="3.5" />
-                  <text x="110" y="102" fill="#FFF0DC" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
+                  <circle cx="110" cy="95" r="32" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="3.5" />
+                  <text x="110" y="102" fill="#FFFFFF" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">s</text>
 
-                  <circle id="s5-ripple-u" cx="450" cy="95" r="38" fill="none" stroke="#790B13" stroke-width="2" class="hidden" />
-                  <circle cx="450" cy="95" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.5" />
-                  <text x="450" y="102" fill="#4B070B" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">u</text>
+                  <circle id="s5-ripple-u" cx="450" cy="95" r="38" fill="none" stroke="#1D4ED8" stroke-width="2" class="hidden" />
+                  <circle cx="450" cy="95" r="32" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3.5" />
+                  <text x="450" y="102" fill="#1E3A8A" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">u</text>
 
-                  <circle id="s5-ripple-v" cx="280" cy="240" r="38" fill="none" stroke="#1B664E" stroke-width="2.5" class="hidden" />
-                  <circle id="s5-node-v" cx="280" cy="240" r="32" fill="#FEF1F1" stroke="#B91C1C" stroke-width="3.5" />
-                  <text id="s5-node-v-text" x="280" y="247" fill="#991B1B" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">v</text>
+                  <circle id="s5-ripple-v" cx="280" cy="240" r="38" fill="none" stroke="#15803D" stroke-width="2.5" class="hidden" />
+                  <circle id="s5-node-v" cx="280" cy="240" r="32" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.5" />
+                  <text id="s5-node-v-text" x="280" y="247" fill="#B91C1C" font-weight="700" font-size="19" text-anchor="middle" class="svg-heading">v</text>
 
                   <!-- Result Pill -->
-                  <rect id="s5-result-bg" x="110" y="298" width="340" height="40" rx="12" fill="#F5E1C8" stroke="#D8B698" stroke-width="1.5" />
-                  <text id="s5-result-txt" x="280" y="323" fill="#522C30" font-size="14" font-weight="600" text-anchor="middle">Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"</text>
+                  <rect id="s5-result-bg" x="55" y="298" width="450" height="40" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" />
+                  <text id="s5-result-txt" x="280" y="323" fill="#334155" font-size="14" font-weight="600" text-anchor="middle">Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"</text>
                 </svg>
 
                 <div id="s5-caption" class="w-full text-center p-2.5 rounded-xl bg-slate-100 text-sm font-medium text-slate-700 shrink-0">
@@ -1285,13 +1293,13 @@
                 <svg id="s7-graph-svg" viewBox="0 0 900 480" class="w-full h-full max-h-[490px]">
                   <defs>
                     <marker id="s7-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#64748B" />
                     </marker>
                     <marker id="s7-arrowhead-active" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#15803D" />
                     </marker>
                     <marker id="s7-arrowhead-amber" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#914E07" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#B45309" />
                     </marker>
                   </defs>
                   <g id="s7-edges-layer"></g>
@@ -1660,43 +1668,43 @@
                 <svg id="s10idea-svg" viewBox="0 0 560 340" class="w-full flex-1 min-h-0 max-h-[500px]">
                   <defs>
                     <marker id="s10idea-arrow-indigo" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#0F4C5C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#0F766E" />
                     </marker>
                     <marker id="s10idea-arrow-muted" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#A58077" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8" />
                     </marker>
                   </defs>
 
-                  <rect x="196" y="8" width="168" height="26" rx="13" fill="#F0F7F9" stroke="#BFE0E8" stroke-width="1.5" />
-                  <text x="280" y="25" fill="#0F4C5C" font-size="13" font-weight="600" text-anchor="middle">Đỉnh trung gian k</text>
+                  <rect x="196" y="8" width="168" height="26" rx="13" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5" />
+                  <text x="280" y="25" fill="#0F766E" font-size="13" font-weight="600" text-anchor="middle">Đỉnh trung gian k</text>
 
                   <!-- Direct Path i -> j -->
-                  <line id="s10idea-direct" x1="122" y1="205" x2="438" y2="205" stroke="#790B13" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" />
-                  <rect id="s10idea-direct-box" x="172" y="224" width="216" height="28" rx="8" fill="#FBF0EC" stroke="#E8BBB3" stroke-width="1.5" />
-                  <text id="s10idea-direct-text" x="280" y="243" fill="#4B070B" font-size="14" font-weight="600" text-anchor="middle">Đường cũ D<tspan dy="-4" font-size="10">(k-1)</tspan><tspan dy="4" font-size="14">[i][j] = 12</tspan></text>
+                  <line id="s10idea-direct" x1="122" y1="205" x2="438" y2="205" stroke="#1D4ED8" stroke-width="3.5" stroke-dasharray="7,5" class="animated-dash" />
+                  <rect id="s10idea-direct-box" x="156" y="224" width="248" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+                  <text id="s10idea-direct-text" x="280" y="243" fill="#1E3A8A" font-size="14" font-weight="600" text-anchor="middle">Đường cũ D<tspan dy="-4" font-size="10">(k-1)</tspan><tspan dy="4" font-size="14">[i][j] = 12</tspan></text>
 
                   <!-- Via k Paths -->
-                  <path id="s10idea-ik" d="M 114 182 Q 180 100 242 86" stroke="#A58077" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
-                  <rect id="s10idea-ik-box" x="34" y="92" width="132" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
-                  <text id="s10idea-ik-text" x="100" y="111" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">D[i][k] = 4</text>
+                  <path id="s10idea-ik" d="M 114 182 Q 180 100 242 86" stroke="#94A3B8" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
+                  <rect id="s10idea-ik-box" x="34" y="92" width="132" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <text id="s10idea-ik-text" x="100" y="111" fill="#475569" font-size="14" font-weight="600" text-anchor="middle">D[i][k] = 4</text>
 
-                  <path id="s10idea-kj" d="M 316 86 Q 380 100 443 180" stroke="#A58077" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
-                  <rect id="s10idea-kj-box" x="394" y="92" width="132" height="28" rx="8" fill="#FFF9F0" stroke="#D8B698" stroke-width="1.5" />
-                  <text id="s10idea-kj-text" x="460" y="111" fill="#643E42" font-size="14" font-weight="600" text-anchor="middle">D[k][j] = 5</text>
+                  <path id="s10idea-kj" d="M 316 86 Q 380 100 443 180" stroke="#94A3B8" stroke-width="3" fill="none" marker-end="url(#s10idea-arrow-muted)" />
+                  <rect id="s10idea-kj-box" x="394" y="92" width="132" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+                  <text id="s10idea-kj-text" x="460" y="111" fill="#475569" font-size="14" font-weight="600" text-anchor="middle">D[k][j] = 5</text>
 
-                  <circle cx="90" cy="205" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.2" />
-                  <text x="90" y="212" fill="#4B070B" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">i</text>
+                  <circle cx="90" cy="205" r="32" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3.2" />
+                  <text x="90" y="212" fill="#1E3A8A" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">i</text>
 
-                  <circle id="s10idea-ripple-k" cx="280" cy="80" r="42" fill="none" stroke="#0F4C5C" stroke-width="2.5" class="hidden" />
-                  <circle id="s10idea-node-k" cx="280" cy="80" r="35" fill="#0F4C5C" stroke="#082D36" stroke-width="3.5" />
-                  <text x="280" y="88" fill="#FFF0DC" font-weight="700" font-size="22" text-anchor="middle" class="svg-heading">k</text>
+                  <circle id="s10idea-ripple-k" cx="280" cy="80" r="42" fill="none" stroke="#0F766E" stroke-width="2.5" class="hidden" />
+                  <circle id="s10idea-node-k" cx="280" cy="80" r="35" fill="#0F766E" stroke="#134E4A" stroke-width="3.5" />
+                  <text x="280" y="88" fill="#FFFFFF" font-weight="700" font-size="22" text-anchor="middle" class="svg-heading">k</text>
 
-                  <circle cx="470" cy="205" r="32" fill="#FBF0EC" stroke="#790B13" stroke-width="3.2" />
-                  <text x="470" y="212" fill="#4B070B" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">j</text>
+                  <circle cx="470" cy="205" r="32" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3.2" />
+                  <text x="470" y="212" fill="#1E3A8A" font-weight="700" font-size="20" text-anchor="middle" class="svg-heading">j</text>
 
                   <!-- Result box -->
-                  <rect id="s10idea-res-bg" x="115" y="286" width="330" height="38" rx="11" fill="#F5E1C8" stroke="#D8B698" stroke-width="1.5" />
-                  <text id="s10idea-res-txt" x="280" y="310" fill="#522C30" font-size="14" font-weight="600" text-anchor="middle">Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"</text>
+                  <rect id="s10idea-res-bg" x="55" y="286" width="450" height="38" rx="11" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" />
+                  <text id="s10idea-res-txt" x="280" y="310" fill="#334155" font-size="14" font-weight="600" text-anchor="middle">Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"</text>
                 </svg>
 
                 <div id="s10idea-caption" class="w-full text-center p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-sm font-medium text-indigo-900 shrink-0">
@@ -1800,13 +1808,13 @@
                 <svg id="s12-graph-svg" viewBox="0 0 900 480" class="w-full h-full max-h-[480px]">
                   <defs>
                     <marker id="s12-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#64748B" />
                     </marker>
                     <marker id="s12-arrowhead-active" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#0F4C5C" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#0F766E" />
                     </marker>
                     <marker id="s12-arrowhead-hover" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
+                      <polygon points="0 0, 8 3, 0 6" fill="#1D4ED8" />
                     </marker>
                   </defs>
                   <g id="s12-edges-layer"></g>
@@ -7857,72 +7865,72 @@ window.PRESENTATION_DATA = {
 
         function setRelaxed(relaxed) {
           if (relaxed) {
-            oldEdge.setAttribute("stroke", "#D8B698");
+            oldEdge.setAttribute("stroke", "#CBD5E1");
             oldEdge.setAttribute("stroke-width", "2.2");
             oldEdge.setAttribute("marker-end", "url(#s5-arrow-muted)");
             oldEdge.style.opacity = "0.55";
-            oldBox.setAttribute("fill", "#FFF9F0");
-            oldBox.setAttribute("stroke", "#D8B698");
-            oldText.setAttribute("fill", "#A58077");
+            oldBox.setAttribute("fill", "#FFFFFF");
+            oldBox.setAttribute("stroke", "#CBD5E1");
+            oldText.setAttribute("fill", "#94A3B8");
             oldText.textContent = "Cũ = 9 (Bỏ)";
 
-            newEdge.setAttribute("stroke", "#1B664E");
+            newEdge.setAttribute("stroke", "#15803D");
             newEdge.setAttribute("stroke-width", "4.5");
             newEdge.setAttribute("marker-end", "url(#s5-arrow-green)");
             newEdge.style.setProperty("--path-len", "170");
             newEdge.classList.remove("path-draw-anim");
             void newEdge.offsetWidth;
             newEdge.classList.add("path-draw-anim");
-            newBox.setAttribute("fill", "#EDF7F2");
-            newBox.setAttribute("stroke", "#1B664E");
-            newText.setAttribute("fill", "#0F3E2F");
+            newBox.setAttribute("fill", "#F0FDF4");
+            newBox.setAttribute("stroke", "#15803D");
+            newText.setAttribute("fill", "#14532D");
 
-            nodeV.setAttribute("fill", "#D3ECE0");
-            nodeV.setAttribute("stroke", "#1B664E");
+            nodeV.setAttribute("fill", "#DCFCE7");
+            nodeV.setAttribute("stroke", "#15803D");
             nodeV.classList.remove("node-pop");
             void nodeV.offsetWidth;
             nodeV.classList.add("node-pop");
-            nodeVTxt.setAttribute("fill", "#0F3E2F");
+            nodeVTxt.setAttribute("fill", "#14532D");
 
             rippleU.classList.remove("hidden");
             rippleU.classList.add("node-ripple");
             rippleV.classList.remove("hidden");
             rippleV.classList.add("node-ripple");
 
-            resBg.setAttribute("fill", "#1B664E");
-            resBg.setAttribute("stroke", "#1B664E");
-            resTxt.setAttribute("fill", "#FFF0DC");
+            resBg.setAttribute("fill", "#15803D");
+            resBg.setAttribute("stroke", "#15803D");
+            resTxt.setAttribute("fill", "#FFFFFF");
             resTxt.textContent = "3 + 4 = 7 < 9  ➔  Cập nhật dist[v] = 7!";
             if (caption) caption.textContent = "Đã nới lỏng thành công: khoảng cách tới v giảm từ 9 xuống 7 qua đỉnh u.";
           } else {
-            oldEdge.setAttribute("stroke", "#B91C1C");
+            oldEdge.setAttribute("stroke", "#DC2626");
             oldEdge.setAttribute("stroke-width", "3.5");
             oldEdge.setAttribute("marker-end", "url(#s5-arrow-red)");
             oldEdge.style.opacity = "1";
-            oldBox.setAttribute("fill", "#FEF1F1");
-            oldBox.setAttribute("stroke", "#F8BDBD");
-            oldText.setAttribute("fill", "#991B1B");
+            oldBox.setAttribute("fill", "#FEF2F2");
+            oldBox.setAttribute("stroke", "#FECACA");
+            oldText.setAttribute("fill", "#B91C1C");
             oldText.textContent = "Đường cũ = 9";
 
-            newEdge.setAttribute("stroke", "#A58077");
+            newEdge.setAttribute("stroke", "#94A3B8");
             newEdge.setAttribute("stroke-width", "3");
             newEdge.setAttribute("marker-end", "url(#s5-arrow-muted)");
             newEdge.classList.remove("path-draw-anim");
-            newBox.setAttribute("fill", "#FFF9F0");
-            newBox.setAttribute("stroke", "#D8B698");
-            newText.setAttribute("fill", "#643E42");
+            newBox.setAttribute("fill", "#FFFFFF");
+            newBox.setAttribute("stroke", "#CBD5E1");
+            newText.setAttribute("fill", "#475569");
 
-            nodeV.setAttribute("fill", "#FEF1F1");
-            nodeV.setAttribute("stroke", "#B91C1C");
+            nodeV.setAttribute("fill", "#FEF2F2");
+            nodeV.setAttribute("stroke", "#DC2626");
             nodeV.classList.remove("node-pop");
-            nodeVTxt.setAttribute("fill", "#991B1B");
+            nodeVTxt.setAttribute("fill", "#B91C1C");
 
             rippleU.classList.add("hidden");
             rippleV.classList.add("hidden");
 
-            resBg.setAttribute("fill", "#F5E1C8");
-            resBg.setAttribute("stroke", "#D8B698");
-            resTxt.setAttribute("fill", "#522C30");
+            resBg.setAttribute("fill", "#F1F5F9");
+            resBg.setAttribute("stroke", "#CBD5E1");
+            resTxt.setAttribute("fill", "#334155");
             resTxt.textContent = 'Hiện tại: dist[v] = 9. Bấm "Chạy phép nới lỏng"';
             if (caption) caption.textContent = "Bấm nút phía trên để quan sát đường đi vòng qua u rút ngắn dist[v]";
           }
@@ -7954,15 +7962,15 @@ window.PRESENTATION_DATA = {
 
         function setViaK(active) {
           if (active) {
-            direct.setAttribute("stroke", "#D8B698");
+            direct.setAttribute("stroke", "#CBD5E1");
             direct.setAttribute("stroke-width", "2.2");
             direct.style.opacity = "0.55";
-            directBox.setAttribute("fill", "#FFF9F0");
-            directBox.setAttribute("stroke", "#D8B698");
-            directTxt.setAttribute("fill", "#A58077");
+            directBox.setAttribute("fill", "#F8FAFC");
+            directBox.setAttribute("stroke", "#CBD5E1");
+            directTxt.setAttribute("fill", "#94A3B8");
 
             [ik, kj].forEach(p => {
-              p.setAttribute("stroke", "#0F4C5C");
+              p.setAttribute("stroke", "#0F766E");
               p.setAttribute("stroke-width", "4.2");
               p.setAttribute("marker-end", "url(#s10idea-arrow-indigo)");
               p.style.setProperty("--path-len", "220");
@@ -7972,10 +7980,10 @@ window.PRESENTATION_DATA = {
             });
 
             [ikBox, kjBox].forEach(b => {
-              b.setAttribute("fill", "#F0F7F9");
-              b.setAttribute("stroke", "#0F4C5C");
+              b.setAttribute("fill", "#F0FDFA");
+              b.setAttribute("stroke", "#0F766E");
             });
-            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#082D36"));
+            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#134E4A"));
 
             rippleK.classList.remove("hidden");
             rippleK.classList.add("node-ripple");
@@ -7983,37 +7991,37 @@ window.PRESENTATION_DATA = {
             void nodeK.offsetWidth;
             nodeK.classList.add("node-pop");
 
-            resBg.setAttribute("fill", "#0F4C5C");
-            resBg.setAttribute("stroke", "#0F4C5C");
-            resTxt.setAttribute("fill", "#FFF0DC");
+            resBg.setAttribute("fill", "#0F766E");
+            resBg.setAttribute("stroke", "#0F766E");
+            resTxt.setAttribute("fill", "#FFFFFF");
             resTxt.textContent = "4 + 5 = 9 < 12  ➔  Cập nhật D^(k)[i][j] = 9!";
             if (caption) caption.textContent = "Đi qua trạm trung gian k giúp rút ngắn D[i][j] từ 12 xuống 9.";
           } else {
-            direct.setAttribute("stroke", "#790B13");
+            direct.setAttribute("stroke", "#1D4ED8");
             direct.setAttribute("stroke-width", "3.5");
             direct.style.opacity = "1";
-            directBox.setAttribute("fill", "#FBF0EC");
-            directBox.setAttribute("stroke", "#E8BBB3");
-            directTxt.setAttribute("fill", "#4B070B");
+            directBox.setAttribute("fill", "#EFF6FF");
+            directBox.setAttribute("stroke", "#BFDBFE");
+            directTxt.setAttribute("fill", "#1E3A8A");
 
             [ik, kj].forEach(p => {
-              p.setAttribute("stroke", "#A58077");
+              p.setAttribute("stroke", "#94A3B8");
               p.setAttribute("stroke-width", "3");
               p.setAttribute("marker-end", "url(#s10idea-arrow-muted)");
               p.classList.remove("path-draw-anim");
             });
             [ikBox, kjBox].forEach(b => {
-              b.setAttribute("fill", "#FFF9F0");
-              b.setAttribute("stroke", "#D8B698");
+              b.setAttribute("fill", "#FFFFFF");
+              b.setAttribute("stroke", "#CBD5E1");
             });
-            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#643E42"));
+            [ikTxt, kjTxt].forEach(t => t.setAttribute("fill", "#475569"));
 
             rippleK.classList.add("hidden");
             nodeK.classList.remove("node-pop");
 
-            resBg.setAttribute("fill", "#F5E1C8");
-            resBg.setAttribute("stroke", "#D8B698");
-            resTxt.setAttribute("fill", "#522C30");
+            resBg.setAttribute("fill", "#F1F5F9");
+            resBg.setAttribute("stroke", "#CBD5E1");
+            resTxt.setAttribute("fill", "#334155");
             resTxt.textContent = 'Đang dùng đường trực tiếp = 12. Bấm "Thử đi qua k"';
             if (caption) caption.textContent = "Hỏi: Đi vòng qua k (đoạn i → k cộng k → j) có ngắn hơn đường cũ không?";
           }
@@ -8112,7 +8120,7 @@ window.PRESENTATION_DATA = {
             const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
             path.setAttribute("id", `s7-edge-${edge.id}`);
             path.setAttribute("d", geom.dStr);
-            path.setAttribute("stroke", "#A58077");
+            path.setAttribute("stroke", "#94A3B8");
             path.setAttribute("stroke-width", "3");
             path.setAttribute("fill", "none");
             path.setAttribute("marker-end", "url(#s7-arrowhead)");
@@ -8125,15 +8133,15 @@ window.PRESENTATION_DATA = {
             rect.setAttribute("width", "36");
             rect.setAttribute("height", "24");
             rect.setAttribute("rx", "6");
-            rect.setAttribute("fill", "#FFF9F0");
-            rect.setAttribute("stroke", "#D8B698");
+            rect.setAttribute("fill", "#FFFFFF");
+            rect.setAttribute("stroke", "#CBD5E1");
             rect.setAttribute("stroke-width", "1.5");
             labelG.appendChild(rect);
 
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", geom.midX);
             text.setAttribute("y", geom.midY + 5);
-            text.setAttribute("fill", "#790B13");
+            text.setAttribute("fill", "#1D4ED8");
             text.setAttribute("font-size", "14");
             text.setAttribute("font-weight", "600");
             text.setAttribute("text-anchor", "middle");
@@ -8152,7 +8160,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", node.y);
             ripple.setAttribute("r", "40");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", "#1B664E");
+            ripple.setAttribute("stroke", "#15803D");
             ripple.setAttribute("stroke-width", "2.5");
             ripple.setAttribute("class", "hidden");
             g.appendChild(ripple);
@@ -8162,8 +8170,8 @@ window.PRESENTATION_DATA = {
             circle.setAttribute("cx", node.x);
             circle.setAttribute("cy", node.y);
             circle.setAttribute("r", "34");
-            circle.setAttribute("fill", "#FFF9F0");
-            circle.setAttribute("stroke", "#7A5458");
+            circle.setAttribute("fill", "#FFFFFF");
+            circle.setAttribute("stroke", "#64748B");
             circle.setAttribute("stroke-width", "3.2");
             circle.style.transition = "fill 0.25s ease, stroke 0.25s ease";
             g.appendChild(circle);
@@ -8171,7 +8179,7 @@ window.PRESENTATION_DATA = {
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", node.x);
             text.setAttribute("y", node.y + 6);
-            text.setAttribute("fill", "#2A1215");
+            text.setAttribute("fill", "#0F172A");
             text.setAttribute("font-weight", "700");
             text.setAttribute("font-size", "19");
             text.setAttribute("text-anchor", "middle");
@@ -8336,7 +8344,7 @@ window.PRESENTATION_DATA = {
 
           if (ripple) {
             if (frame.current_vertex === n.id || stalePushed.includes(n.id)) {
-              ripple.setAttribute("stroke", (frame.is_lazy_skip || stalePushed.includes(n.id)) ? "#914E07" : "#1B664E");
+              ripple.setAttribute("stroke", (frame.is_lazy_skip || stalePushed.includes(n.id)) ? "#B45309" : "#15803D");
               ripple.setAttribute("class", "node-ripple");
             } else {
               ripple.setAttribute("class", "hidden");
@@ -8344,24 +8352,24 @@ window.PRESENTATION_DATA = {
           }
 
           if (frame.is_lazy_skip && frame.current_vertex === n.id) {
-            circle.setAttribute("fill", "#D3ECE0");
-            circle.setAttribute("stroke", "#914E07");
+            circle.setAttribute("fill", "#DCFCE7");
+            circle.setAttribute("stroke", "#B45309");
             circle.setAttribute("stroke-width", "4.2");
           } else if (settled.includes(n.id)) {
-            circle.setAttribute("fill", "#D3ECE0");
-            circle.setAttribute("stroke", "#1B664E");
+            circle.setAttribute("fill", "#DCFCE7");
+            circle.setAttribute("stroke", "#15803D");
             circle.setAttribute("stroke-width", "3.8");
           } else if (stalePushed.includes(n.id)) {
-            circle.setAttribute("fill", "#FAEBCE");
-            circle.setAttribute("stroke", "#914E07");
+            circle.setAttribute("fill", "#FEF3C7");
+            circle.setAttribute("stroke", "#B45309");
             circle.setAttribute("stroke-width", "4");
           } else if (inPQ.includes(n.id)) {
-            circle.setAttribute("fill", "#FBF0EC");
-            circle.setAttribute("stroke", "#790B13");
+            circle.setAttribute("fill", "#EFF6FF");
+            circle.setAttribute("stroke", "#1D4ED8");
             circle.setAttribute("stroke-width", "3.2");
           } else {
-            circle.setAttribute("fill", "#FFF9F0");
-            circle.setAttribute("stroke", "#7A5458");
+            circle.setAttribute("fill", "#FFFFFF");
+            circle.setAttribute("stroke", "#64748B");
             circle.setAttribute("stroke-width", "3.2");
           }
         });
@@ -8376,17 +8384,17 @@ window.PRESENTATION_DATA = {
 
           path.classList.remove("edge-flow-active");
           if (pushedBetterEdges.includes(edge.id)) {
-            path.setAttribute("stroke", "#914E07");
+            path.setAttribute("stroke", "#B45309");
             path.setAttribute("stroke-width", "4.2");
             path.setAttribute("marker-end", "url(#s7-arrowhead-amber)");
             path.classList.add("edge-flow-active");
           } else if (sptEdges.includes(edge.id)) {
-            path.setAttribute("stroke", "#1B664E");
+            path.setAttribute("stroke", "#15803D");
             path.setAttribute("stroke-width", "3.8");
             path.setAttribute("marker-end", "url(#s7-arrowhead-active)");
             path.classList.add("edge-flow-active");
           } else {
-            path.setAttribute("stroke", "#D8B698");
+            path.setAttribute("stroke", "#CBD5E1");
             path.setAttribute("stroke-width", "2.4");
             path.setAttribute("marker-end", "url(#s7-arrowhead)");
           }
@@ -8496,7 +8504,7 @@ window.PRESENTATION_DATA = {
             const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
             path.setAttribute("id", `s12-edge-${edge.id}`);
             path.setAttribute("d", geom.dStr);
-            path.setAttribute("stroke", "#A58077");
+            path.setAttribute("stroke", "#94A3B8");
             path.setAttribute("stroke-width", "3");
             path.setAttribute("fill", "none");
             path.setAttribute("marker-end", "url(#s12-arrowhead)");
@@ -8509,15 +8517,15 @@ window.PRESENTATION_DATA = {
             rect.setAttribute("width", "36");
             rect.setAttribute("height", "24");
             rect.setAttribute("rx", "6");
-            rect.setAttribute("fill", "#FFF9F0");
-            rect.setAttribute("stroke", "#D8B698");
+            rect.setAttribute("fill", "#FFFFFF");
+            rect.setAttribute("stroke", "#CBD5E1");
             rect.setAttribute("stroke-width", "1.5");
             labelG.appendChild(rect);
 
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", geom.midX);
             text.setAttribute("y", geom.midY + 5);
-            text.setAttribute("fill", "#0F4C5C");
+            text.setAttribute("fill", "#0F766E");
             text.setAttribute("font-size", "14");
             text.setAttribute("font-weight", "600");
             text.setAttribute("text-anchor", "middle");
@@ -8536,7 +8544,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", node.y);
             ripple.setAttribute("r", "40");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", "#0F4C5C");
+            ripple.setAttribute("stroke", "#0F766E");
             ripple.setAttribute("stroke-width", "2.5");
             ripple.setAttribute("class", "hidden");
             g.appendChild(ripple);
@@ -8546,8 +8554,8 @@ window.PRESENTATION_DATA = {
             circle.setAttribute("cx", node.x);
             circle.setAttribute("cy", node.y);
             circle.setAttribute("r", "34");
-            circle.setAttribute("fill", "#FFF9F0");
-            circle.setAttribute("stroke", "#7A5458");
+            circle.setAttribute("fill", "#FFFFFF");
+            circle.setAttribute("stroke", "#64748B");
             circle.setAttribute("stroke-width", "3.2");
             circle.style.transition = "fill 0.25s ease, stroke 0.25s ease";
             g.appendChild(circle);
@@ -8555,7 +8563,7 @@ window.PRESENTATION_DATA = {
             const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text.setAttribute("x", node.x);
             text.setAttribute("y", node.y + 6);
-            text.setAttribute("fill", "#2A1215");
+            text.setAttribute("fill", "#0F172A");
             text.setAttribute("font-weight", "700");
             text.setAttribute("font-size", "19");
             text.setAttribute("text-anchor", "middle");
@@ -8704,7 +8712,7 @@ window.PRESENTATION_DATA = {
 
           if (ripple) {
             if (isFrom || isTo || isK) {
-              ripple.setAttribute("stroke", isFrom ? "#790B13" : (isTo ? "#1B664E" : "#0F4C5C"));
+              ripple.setAttribute("stroke", isFrom ? "#1D4ED8" : (isTo ? "#15803D" : "#0F766E"));
               ripple.setAttribute("class", "node-ripple");
             } else {
               ripple.setAttribute("class", "hidden");
@@ -8712,20 +8720,20 @@ window.PRESENTATION_DATA = {
           }
 
           if (isFrom) {
-            circle.setAttribute("fill", "#FBF0EC");
-            circle.setAttribute("stroke", "#790B13");
+            circle.setAttribute("fill", "#EFF6FF");
+            circle.setAttribute("stroke", "#1D4ED8");
             circle.setAttribute("stroke-width", "4.2");
           } else if (isTo) {
-            circle.setAttribute("fill", "#D3ECE0");
-            circle.setAttribute("stroke", "#1B664E");
+            circle.setAttribute("fill", "#DCFCE7");
+            circle.setAttribute("stroke", "#15803D");
             circle.setAttribute("stroke-width", "4.2");
           } else if (isK) {
-            circle.setAttribute("fill", "#DCEEF2");
-            circle.setAttribute("stroke", "#0F4C5C");
+            circle.setAttribute("fill", "#CCFBF1");
+            circle.setAttribute("stroke", "#0F766E");
             circle.setAttribute("stroke-width", "4");
           } else {
-            circle.setAttribute("fill", "#FFF9F0");
-            circle.setAttribute("stroke", "#7A5458");
+            circle.setAttribute("fill", "#FFFFFF");
+            circle.setAttribute("stroke", "#64748B");
             circle.setAttribute("stroke-width", "3.2");
           }
         });
@@ -8743,24 +8751,24 @@ window.PRESENTATION_DATA = {
                 (edge.source === frame.k_vertex && edge.target === pair.to)
               ));
             if (touchesPair) {
-              path.setAttribute("stroke", "#790B13");
+              path.setAttribute("stroke", "#1D4ED8");
               path.setAttribute("stroke-width", "4");
               path.setAttribute("marker-end", "url(#s12-arrowhead-hover)");
               path.classList.add("edge-flow-active");
             } else {
-              path.setAttribute("stroke", "#E8CEB0");
+              path.setAttribute("stroke", "#E2E8F0");
               path.setAttribute("stroke-width", "2.2");
               path.setAttribute("marker-end", "url(#s12-arrowhead)");
             }
           } else {
             const isConnToK = frame.k_vertex && (edge.source === frame.k_vertex || edge.target === frame.k_vertex);
             if (isConnToK) {
-              path.setAttribute("stroke", "#0F4C5C");
+              path.setAttribute("stroke", "#0F766E");
               path.setAttribute("stroke-width", "3.5");
               path.setAttribute("marker-end", "url(#s12-arrowhead-active)");
               path.classList.add("edge-flow-active");
             } else {
-              path.setAttribute("stroke", "#D8B698");
+              path.setAttribute("stroke", "#CBD5E1");
               path.setAttribute("stroke-width", "2.5");
               path.setAttribute("marker-end", "url(#s12-arrowhead)");
             }
@@ -8951,13 +8959,13 @@ window.PRESENTATION_DATA = {
         mapSvg.innerHTML = `
           <defs>
             <marker id="em-arrowhead" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#7A5458" />
+              <polygon points="0 0, 8 3, 0 6" fill="#64748B" />
             </marker>
             <marker id="em-arrowhead-green" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#1B664E" />
+              <polygon points="0 0, 8 3, 0 6" fill="#15803D" />
             </marker>
             <marker id="em-arrowhead-blue" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#790B13" />
+              <polygon points="0 0, 8 3, 0 6" fill="#1D4ED8" />
             </marker>
           </defs>
         `;
@@ -8970,17 +8978,17 @@ window.PRESENTATION_DATA = {
           path.setAttribute("fill", "none");
 
           if (isH2Edge) {
-            path.setAttribute("stroke", "#1B664E");
+            path.setAttribute("stroke", "#15803D");
             path.setAttribute("stroke-width", "4.5");
             path.classList.add("edge-flow-active");
             path.setAttribute("marker-end", "url(#em-arrowhead-green)");
           } else if (isH1Edge) {
-            path.setAttribute("stroke", "#790B13");
+            path.setAttribute("stroke", "#1D4ED8");
             path.setAttribute("stroke-width", "4.2");
             path.classList.add("edge-flow-active");
             path.setAttribute("marker-end", "url(#em-arrowhead-blue)");
           } else {
-            path.setAttribute("stroke", "#D8B698");
+            path.setAttribute("stroke", "#CBD5E1");
             path.setAttribute("stroke-width", "2.4");
             path.setAttribute("marker-end", "url(#em-arrowhead)");
           }
@@ -8991,7 +8999,7 @@ window.PRESENTATION_DATA = {
           const isH1Edge = activeMode === "H1" && h1Route.has(e.id);
           const isH2Edge = activeMode === "H2" && h2Route.has(e.id);
           const labelG = document.createElementNS("http://www.w3.org/2000/svg", "g");
-          const boxW = e.id === "em_H2_R4" ? 116 : 44;
+          const boxW = e.id === "em_H2_R4" ? 118 : 44;
 
           const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
           rect.setAttribute("x", e.lx - boxW / 2);
@@ -8999,15 +9007,15 @@ window.PRESENTATION_DATA = {
           rect.setAttribute("width", boxW);
           rect.setAttribute("height", "25");
           rect.setAttribute("rx", "7");
-          rect.setAttribute("fill", isH2Edge ? "#EDF7F2" : (isH1Edge ? "#FBF0EC" : "#FFF9F0"));
-          rect.setAttribute("stroke", isH2Edge ? "#1B664E" : (isH1Edge ? "#790B13" : "#D8B698"));
+          rect.setAttribute("fill", isH2Edge ? "#F0FDF4" : (isH1Edge ? "#EFF6FF" : "#FFFFFF"));
+          rect.setAttribute("stroke", isH2Edge ? "#15803D" : (isH1Edge ? "#1D4ED8" : "#CBD5E1"));
           rect.setAttribute("stroke-width", (isH1Edge || isH2Edge) ? "1.8" : "1.3");
           labelG.appendChild(rect);
 
           const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
           text.setAttribute("x", e.lx);
           text.setAttribute("y", e.ly + 4);
-          text.setAttribute("fill", isH2Edge ? "#0F3E2F" : (isH1Edge ? "#4B070B" : "#643E42"));
+          text.setAttribute("fill", isH2Edge ? "#14532D" : (isH1Edge ? "#1E3A8A" : "#475569"));
           text.setAttribute("font-size", "13");
           text.setAttribute("font-weight", "600");
           text.setAttribute("text-anchor", "middle");
@@ -9029,7 +9037,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", n.y);
             ripple.setAttribute("r", isHospital ? "35" : "32");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", activeMode === "H2" ? "#1B664E" : "#790B13");
+            ripple.setAttribute("stroke", activeMode === "H2" ? "#15803D" : "#1D4ED8");
             ripple.setAttribute("stroke-width", "2.4");
             ripple.setAttribute("class", "node-ripple");
             g.appendChild(ripple);
@@ -9039,15 +9047,15 @@ window.PRESENTATION_DATA = {
           circle.setAttribute("cx", n.x);
           circle.setAttribute("cy", n.y);
           circle.setAttribute("r", isHospital ? "30" : "26");
-          circle.setAttribute("fill", isHospital ? "#F5DDD6" : "#F0F7F9");
-          circle.setAttribute("stroke", isHospital ? "#790B13" : "#0F4C5C");
+          circle.setAttribute("fill", isHospital ? "#FEE2E2" : "#F0FDFA");
+          circle.setAttribute("stroke", isHospital ? "#DC2626" : "#0F766E");
           circle.setAttribute("stroke-width", isSource ? "4.2" : "3.2");
           g.appendChild(circle);
 
           const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
           text.setAttribute("x", n.x);
           text.setAttribute("y", n.y + 5);
-          text.setAttribute("fill", isHospital ? "#4B070B" : "#082D36");
+          text.setAttribute("fill", isHospital ? "#991B1B" : "#134E4A");
           text.setAttribute("font-size", "14");
           text.setAttribute("font-weight", "700");
           text.setAttribute("text-anchor", "middle");
@@ -9058,7 +9066,7 @@ window.PRESENTATION_DATA = {
           const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
           label.setAttribute("x", n.labelX);
           label.setAttribute("y", n.labelY);
-          label.setAttribute("fill", "#2A1215");
+          label.setAttribute("fill", "#0F172A");
           label.setAttribute("font-size", "13");
           label.setAttribute("font-weight", "600");
           label.setAttribute("text-anchor", "middle");
@@ -9139,7 +9147,7 @@ window.PRESENTATION_DATA = {
           line.setAttribute("y1", nu.y);
           line.setAttribute("x2", nv.x);
           line.setAttribute("y2", nv.y);
-          line.setAttribute("stroke", isActive ? "#1B664E" : "#C4A595");
+          line.setAttribute("stroke", isActive ? "#15803D" : "#CBD5E1");
           line.setAttribute("stroke-width", isActive ? "4.5" : "2.4");
           if (e.dashed) {
             line.setAttribute("stroke-dasharray", "7,5");
@@ -9159,15 +9167,15 @@ window.PRESENTATION_DATA = {
           rect.setAttribute("width", "36");
           rect.setAttribute("height", "26");
           rect.setAttribute("rx", "7");
-          rect.setAttribute("fill", isActive ? "#EDF7F2" : "#FFF9F0");
-          rect.setAttribute("stroke", isActive ? "#1B664E" : "#D8B698");
+          rect.setAttribute("fill", isActive ? "#F0FDF4" : "#FFFFFF");
+          rect.setAttribute("stroke", isActive ? "#15803D" : "#CBD5E1");
           rect.setAttribute("stroke-width", "1.6");
           g.appendChild(rect);
 
           const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
           txt.setAttribute("x", e.lx);
           txt.setAttribute("y", e.ly + 5);
-          txt.setAttribute("fill", isActive ? "#0F3E2F" : "#522C30");
+          txt.setAttribute("fill", isActive ? "#14532D" : "#334155");
           txt.setAttribute("font-size", "14");
           txt.setAttribute("font-weight", "600");
           txt.setAttribute("text-anchor", "middle");
@@ -9193,7 +9201,7 @@ window.PRESENTATION_DATA = {
             ripple.setAttribute("cy", n.y);
             ripple.setAttribute("r", "36");
             ripple.setAttribute("fill", "none");
-            ripple.setAttribute("stroke", isFocused ? "#0F4C5C" : "#1B664E");
+            ripple.setAttribute("stroke", isFocused ? "#0F766E" : "#15803D");
             ripple.setAttribute("stroke-width", "2.4");
             ripple.setAttribute("class", "node-ripple");
             g.appendChild(ripple);
@@ -9203,8 +9211,8 @@ window.PRESENTATION_DATA = {
           circle.setAttribute("cx", n.x);
           circle.setAttribute("cy", n.y);
           circle.setAttribute("r", isFocused || isAnswer ? "31" : "28");
-          circle.setAttribute("fill", isFocused ? "#0F4C5C" : (isAnswer ? "#1B664E" : (isReachable ? (isTie ? "#FDF6EA" : "#F0F7F9") : "#FFF9F0")));
-          circle.setAttribute("stroke", isFocused ? "#082D36" : (isAnswer ? "#0A2E22" : (isReachable ? (isTie ? "#914E07" : "#0F4C5C") : "#D8B698")));
+          circle.setAttribute("fill", isFocused ? "#0F766E" : (isAnswer ? "#15803D" : (isReachable ? (isTie ? "#FFFBEB" : "#F0FDFA") : "#F8FAFC")));
+          circle.setAttribute("stroke", isFocused ? "#134E4A" : (isAnswer ? "#052E16" : (isReachable ? (isTie ? "#B45309" : "#0F766E") : "#CBD5E1")));
           circle.setAttribute("stroke-width", isFocused || isAnswer ? "3.8" : "2.8");
           if (!isReachable) circle.setAttribute("opacity", "0.45");
           g.appendChild(circle);
@@ -9212,7 +9220,7 @@ window.PRESENTATION_DATA = {
           const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
           label.setAttribute("x", n.x);
           label.setAttribute("y", n.y + 7);
-          label.setAttribute("fill", (isFocused || isAnswer) ? "#FFF0DC" : "#2A1215");
+          label.setAttribute("fill", (isFocused || isAnswer) ? "#FFFFFF" : "#0F172A");
           label.setAttribute("font-size", "20");
           label.setAttribute("font-weight", "700");
           label.setAttribute("text-anchor", "middle");
@@ -9224,7 +9232,7 @@ window.PRESENTATION_DATA = {
           const cap = document.createElementNS("http://www.w3.org/2000/svg", "text");
           cap.setAttribute("x", n.x);
           cap.setAttribute("y", capY);
-          cap.setAttribute("fill", (isFocused || isAnswer) ? "#0F3E2F" : "#643E42");
+          cap.setAttribute("fill", (isFocused || isAnswer) ? "#14532D" : "#475569");
           cap.setAttribute("font-size", "12");
           cap.setAttribute("font-weight", (isFocused || isAnswer) ? "700" : "500");
           cap.setAttribute("text-anchor", "middle");
