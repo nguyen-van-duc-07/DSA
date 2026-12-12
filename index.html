@@ -782,6 +782,135 @@
     ::-webkit-scrollbar-thumb { background: rgba(110, 119, 133, 0.35); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(110, 119, 133, 0.55); }
 
+    /* ==========================================================================
+       Reference Slide Overlay (DirectedEdge & EdgeWeightedDigraph Drill-Down)
+       ========================================================================== */
+    .graph-ref-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      padding: 1.85rem 4.5rem 2.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: rgba(255, 255, 255, 0.99);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.988);
+      transition: opacity 0.28s var(--ease-spring), transform 0.32s var(--ease-spring), visibility 0.28s ease;
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .graph-ref-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .terminal-window.terminal-compact {
+      height: auto;
+      flex: 0 0 auto;
+    }
+
+    .terminal-window.terminal-compact pre {
+      flex: 0 0 auto;
+      max-height: 525px;
+    }
+
+    .graph-ref-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.26rem;
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-weight: 600;
+      color: #1E40AF;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-bottom: 2px solid #1D4ED8;
+      border-radius: 0.42rem;
+      padding: 0.05rem 0.48rem;
+      cursor: pointer;
+      vertical-align: baseline;
+      box-shadow: 0 1px 2px rgba(29, 78, 216, 0.08);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
+    }
+
+    .graph-ref-trigger:hover {
+      background-color: #DBEAFE;
+      border-color: #93C5FD;
+      color: #1E3A8A;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -3px rgba(29, 78, 216, 0.25);
+    }
+
+    .graph-ref-trigger:focus-visible {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
+    }
+
+    .graph-ref-trigger.graph-ref-trigger-teal {
+      color: #115E59;
+      background-color: #F0FDFA;
+      border-color: #99F6E4;
+      border-bottom-color: #0F766E;
+      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.08);
+    }
+
+    .graph-ref-trigger.graph-ref-trigger-teal:hover {
+      background-color: #CCFBF1;
+      border-color: #5EEAD4;
+      color: #134E4A;
+      box-shadow: 0 4px 10px -3px rgba(15, 118, 110, 0.25);
+    }
+
+    .graph-ref-trigger.graph-ref-trigger-teal:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+
+    .ref-tab-btn {
+      padding: 0.3rem 0.72rem;
+      border-radius: 0.5rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #475569;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .ref-tab-btn:hover {
+      color: #0F172A;
+    }
+
+    .ref-tab-btn.active {
+      background: #FFFFFF;
+      color: #1D4ED8;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+    }
+
+    .ref-tab-btn.active.tab-teal {
+      color: #0F766E;
+    }
+
+    .ref-adj-row {
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-spring);
+      cursor: pointer;
+    }
+
+    .ref-adj-row:hover,
+    .ref-adj-row.ref-row-active {
+      background-color: #EFF6FF;
+      border-color: #93C5FD;
+      transform: translateX(3px);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
@@ -797,7 +926,7 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1600x900 VIEWPORT-FIT SCALED SLIDE DECK CONTAINER (21 SLIDES)
+       1600x900 VIEWPORT-FIT SCALED SLIDE DECK CONTAINER (20 SLIDES)
        ========================================================================= -->
   <div class="deck-viewport" id="deck-viewport">
     <main class="slide-deck" id="slide-deck">
@@ -829,95 +958,87 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 2 (#2) - LỘ TRÌNH BÀI THUYẾT TRÌNH (7 CHẶNG MẠCH LẠC)
+           SLIDE 2 (#2) - LỘ TRÌNH BÀI THUYẾT TRÌNH (6 CHẶNG MẠCH LẠC)
            =================================================================== -->
       <section class="slide" id="slide-2" data-slide="2">
         <div class="slide-container">
-          <header class="slide-header">
-            <h2 class="slide-title">Bài Thuyết trình: <em>7 Chặng Khám phá</em></h2>
+          <header class="slide-header flex items-center justify-between gap-4">
+            <h2 class="slide-title">Bài Thuyết trình: <em>6 Chặng Khám phá</em></h2>
+            <button type="button" class="pill-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold shrink-0" data-graph-ref="dijkstra" title="Mở nhanh bảng tham khảo DirectedEdge & EdgeWeightedDigraph">
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              <span>Tham khảo Đồ thị: <span class="code-font-only">EdgeWeightedDigraph</span> ↗</span>
+            </button>
           </header>
 
           <div class="grid grid-cols-12 gap-5 flex-1 min-h-0">
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-blue-400 group" onclick="goToSlide(3)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-blue-400 group" onclick="goToSlide(3)">
               <div>
-                <span class="text-xs font-semibold text-blue-600 block mb-2">PHẦN 01 • MỞ ĐẦU</span>
-                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">Biểu diễn Đồ thị</h3>
-                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Cấu trúc <code>DirectedEdge</code> &amp; <code>EdgeWeightedDigraph</code> bằng danh sách kề $O(V + E)$.</p>
-              </div>
-              <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 3</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform"></i>
-              </div>
-            </div>
-
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-blue-400 group" onclick="goToSlide(4)">
-              <div>
-                <span class="text-xs font-semibold text-blue-600 block mb-2">PHẦN 02 • DIJKSTRA</span>
+                <span class="text-xs font-semibold text-blue-600 block mb-2">PHẦN 01 • DIJKSTRA</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">Thuật toán Dijkstra (SSSP)</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán 1 nguồn, nới lỏng cạnh, <code>Min-Heap</code>, mô phỏng 5 đỉnh, lớp <code>DijkstraSP</code> &amp; độ phức tạp (mở rộng <code>IndexMinPQ</code>).</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 4 – 9</span>
+                <span class="font-medium text-slate-700">Slide 3 – 8</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(10)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(9)">
               <div>
-                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 03 • FLOYD-WARSHALL</span>
+                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 02 • FLOYD-WARSHALL</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Floyd-Warshall (APSP)</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Bài toán mọi cặp đỉnh, quy hoạch động trung gian $k$, tối ưu In-place, mô phỏng, lớp <code>FloydWarshall</code> &amp; độ phức tạp $\Theta(V^3)$.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 10 – 15</span>
+                <span class="font-medium text-slate-700">Slide 9 – 14</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-3 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(16)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(15)">
               <div>
-                <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 04 • ĐỐI CHIẾU</span>
+                <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 03 • ĐỐI CHIẾU</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors">Đối chiếu &amp; Chạy thực tế</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">So sánh đặc trưng và Console Output đồng nhất tuyệt đối giữa <code>DijkstraSP</code> &amp; <code>FloydWarshall</code>.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 16</span>
+                <span class="font-medium text-slate-700">Slide 15</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-amber-300 group" onclick="goToSlide(17)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-amber-300 group" onclick="goToSlide(16)">
               <div>
-                <span class="text-xs font-semibold text-amber-600 block mb-2">PHẦN 05 • BỘ NHỚ &amp; PHẦN CỨNG</span>
+                <span class="text-xs font-semibold text-amber-600 block mb-2">PHẦN 04 • BỘ NHỚ &amp; PHẦN CỨNG</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-amber-600 transition-colors">Không gian &amp; CPU Cache</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">So sánh độ phức tạp bộ nhớ $O(V + E)$ vs. $O(V^2)$ và hiệu ứng CPU Cache Locality trên ma trận vs. Heap.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 17</span>
+                <span class="font-medium text-slate-700">Slide 16</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-amber-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(18)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-emerald-300 group" onclick="goToSlide(17)">
               <div>
-                <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 06 • ỨNG DỤNG</span>
+                <span class="text-xs font-semibold text-emerald-600 block mb-2">PHẦN 05 • ỨNG DỤNG</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors">Bài toán Thực tế &amp; LeetCode</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Điều phối xe cấp cứu thời gian thực (LC 743) &amp; bài toán chuẩn LeetCode 1334 (Find the City).</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 18 – 19</span>
+                <span class="font-medium text-slate-700">Slide 17 – 18</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
 
-            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(20)">
+            <div class="col-span-4 bento-box bento-interactive p-6 flex flex-col justify-between cursor-pointer hover:border-indigo-400 group" onclick="goToSlide(19)">
               <div>
-                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 07 • TỔNG KẾT</span>
+                <span class="text-xs font-semibold text-indigo-600 block mb-2">PHẦN 06 • TỔNG KẾT</span>
                 <h3 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">Mở rộng &amp; Kết luận</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">Định tuyến bản đồ lớn (A*, CH, MLD), so sánh 5 thuật toán kinh điển và cẩm nang chọn thuật toán.</p>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
-                <span class="font-medium text-slate-700">Slide 20 – 21</span>
+                <span class="font-medium text-slate-700">Slide 19 – 20</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600 group-hover:translate-x-1 transition-transform"></i>
               </div>
             </div>
@@ -926,79 +1047,14 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 3 (#3) - BIỂU DIỄN ĐỒ THỊ: DirectedEdge & EdgeWeightedDigraph
+           SLIDE 3 ĐƯỢC CHUYỂN THÀNH REFERENCE OVERLAY (#graph-ref-overlay)
+           MỞ TRỰC TIẾP KHI BẤM VÀO EdgeWeightedDigraph Ở DIJKSTRA / FLOYD
            =================================================================== -->
-      <section class="slide" id="slide-3" data-slide="3">
-        <div class="slide-container">
-          <header class="slide-header">
-            <h2 class="slide-title">Biểu diễn Đồ thị Trọng số: <em>DirectedEdge &amp; EdgeWeightedDigraph</em></h2>
-          </header>
-
-          <div class="slide-body-grid">
-            <div class="slide-col">
-              <div class="terminal-window h-full">
-                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700 text-sm text-slate-300 shrink-0">
-                  <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                    <span class="ml-2 font-medium text-white code-font-only">DirectedEdge &amp; EdgeWeightedDigraph</span>
-                  </div>
-                  <span class="text-xs text-blue-300 font-medium">Danh sách kề O(V + E)</span>
-                </div>
-                <pre class="flex-1 overflow-auto"><div id="s3-code-view" class="cw-pre"></div></pre>
-              </div>
-            </div>
-
-            <div class="slide-col gap-3.5 justify-between">
-              <div class="spec-card border-blue-200 bg-blue-50/40">
-                <span class="spec-badge bg-blue-600 text-white font-semibold">1. LỚP CẠNH DirectedEdge(v, w, weight)</span>
-                <p class="spec-text mt-1">
-                  Đóng gói một cạnh có hướng từ <code>v → w</code> kèm trọng số thực <code>weight</code>, truy xuất gọn qua <code>from_vertex()</code>, <code>to_vertex()</code> và <code>weight()</code>.
-                </p>
-              </div>
-
-              <div class="spec-card">
-                <span class="spec-badge bg-indigo-100 text-indigo-800 font-semibold">2. DANH SÁCH KỀ _adj[V] TIẾT KIỆM BỘ NHỚ</span>
-                <p class="spec-text">
-                  Mảng gồm <code>V</code> danh sách; <code>_adj[v]</code> chỉ lưu các cạnh đi ra từ <code>v</code>. Tổng bộ nhớ <strong>O(V + E)</strong>, duyệt cạnh kề qua <code>adj(v)</code> trong <strong>O(deg<sup>+</sup>(v))</strong>.
-                </p>
-              </div>
-
-              <div class="bento-box p-4 flex-1 flex flex-col justify-between">
-                <span class="text-xs text-slate-500 font-semibold uppercase block mb-2">MINH HỌA CẤU TRÚC _adj TRÊN ĐỒ THỊ MẪU 5 ĐỈNH</span>
-                <div class="space-y-2 text-sm code-font-only my-auto">
-                  <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="px-2.5 py-0.5 rounded bg-blue-600 text-white font-semibold shrink-0">_adj[0] (A)</span>
-                    <span class="text-slate-700 font-medium">[0→1 (5.0), 0→2 (2.0)]</span>
-                  </div>
-                  <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white font-semibold shrink-0">_adj[1] (B)</span>
-                    <span class="text-slate-700 font-medium">[1→3 (4.0), 1→4 (8.0)]</span>
-                  </div>
-                  <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white font-semibold shrink-0">_adj[2] (C)</span>
-                    <span class="text-slate-700 font-medium">[2→1 (1.0), 2→3 (7.0), 2→4 (9.0)]</span>
-                  </div>
-                  <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white font-semibold shrink-0">_adj[3] (D)</span>
-                    <span class="text-slate-700 font-medium">[3→4 (3.0)]</span>
-                  </div>
-                  <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="px-2.5 py-0.5 rounded bg-slate-600 text-white font-semibold shrink-0">_adj[4] (E)</span>
-                    <span class="text-slate-500 font-medium">[] (Không có cạnh đi ra)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- ===================================================================
-           SLIDE 4 (#4) - BÀI TOÁN CỦA DIJKSTRA (SSSP)
+           SLIDE 3 (#3) - BÀI TOÁN CỦA DIJKSTRA (SSSP)
            =================================================================== -->
-      <section class="slide" id="slide-4" data-slide="4">
+      <section class="slide" id="slide-3" data-slide="3">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Bài toán của Dijkstra: <em>Tìm Đường từ Một Nguồn (SSSP)</em></h2>
@@ -1016,7 +1072,12 @@
               <div class="spec-card flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-slate-100 text-slate-700 self-start">ĐẦU VÀO (INPUT)</span>
                 <p class="spec-text">
-                  Đồ thị có hướng trọng số dạng danh sách kề <code>EdgeWeightedDigraph</code> (bộ nhớ <strong>O(V + E)</strong>) và đỉnh nguồn <strong class="text-blue-700">s</strong>.
+                  Đồ thị có hướng trọng số dạng danh sách kề
+                  <button type="button" class="graph-ref-trigger" data-graph-ref="dijkstra" title="Bấm để xem cấu trúc DirectedEdge &amp; EdgeWeightedDigraph">
+                    <span>EdgeWeightedDigraph</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0"></i>
+                  </button>
+                  (bộ nhớ <strong>O(V + E)</strong>) và đỉnh nguồn <strong class="text-blue-700">s</strong>.
                 </p>
               </div>
 
@@ -1089,9 +1150,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 5 (#5) - Ý TƯỞNG CỐT LÕI DIJKSTRA: THAM LAM & NỚI LỎNG (INTERACTIVE)
+           SLIDE 4 (#4) - Ý TƯỞNG CỐT LÕI DIJKSTRA: THAM LAM & NỚI LỎNG (INTERACTIVE)
            =================================================================== -->
-      <section class="slide" id="slide-5" data-slide="5">
+      <section class="slide" id="slide-4" data-slide="4">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Ý tưởng Cốt lõi Dijkstra: <em>Tham lam &amp; Phép Nới lỏng cạnh</em></h2>
@@ -1195,9 +1256,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 6 (#6) - HÀNG ĐỢI ƯU TIÊN MIN-HEAP & LAZY DELETION
+           SLIDE 5 (#5) - HÀNG ĐỢI ƯU TIÊN MIN-HEAP & LAZY DELETION
            =================================================================== -->
-      <section class="slide" id="slide-6" data-slide="6">
+      <section class="slide" id="slide-5" data-slide="5">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Hàng đợi Ưu tiên: <em>Min-Heap &amp; Lazy Deletion</em></h2>
@@ -1266,9 +1327,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 7 (#7) - MÔ PHỎNG TƯƠNG TÁC: DIJKSTRASP & MIN-HEAP (9 BƯỚC)
+           SLIDE 6 (#6) - MÔ PHỎNG TƯƠNG TÁC: DIJKSTRASP & MIN-HEAP (9 BƯỚC)
            =================================================================== -->
-      <section class="slide" id="slide-7" data-slide="7">
+      <section class="slide" id="slide-6" data-slide="6">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -1396,14 +1457,18 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 8 (#8) - CÀI ĐẶT PYTHON: LỚP DijkstraSP (MIN-HEAP + LAZY DELETION)
+           SLIDE 7 (#7) - CÀI ĐẶT PYTHON: LỚP DijkstraSP (MIN-HEAP + LAZY DELETION)
            =================================================================== -->
-      <section class="slide" id="slide-8" data-slide="8">
+      <section class="slide" id="slide-7" data-slide="7">
         <div class="slide-container">
-          <header class="slide-header flex items-center justify-between">
+          <header class="slide-header flex items-center justify-between gap-4">
             <div>
               <h2 class="slide-title">Cài đặt bằng Python: <em>Lớp DijkstraSP (Min-Heap)</em></h2>
             </div>
+            <button type="button" class="pill-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold shrink-0" data-graph-ref="dijkstra" title="Xem lại lớp DirectedEdge &amp; EdgeWeightedDigraph">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              <span>Xem G: <span class="code-font-only">EdgeWeightedDigraph</span> ↗</span>
+            </button>
           </header>
 
           <div class="slide-body-grid">
@@ -1449,9 +1514,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 9 (#9) - PHÂN TÍCH ĐỘ PHỨC TẠP DIJKSTRA & MỞ RỘNG INDEXMINPQ
+           SLIDE 8 (#8) - PHÂN TÍCH ĐỘ PHỨC TẠP DIJKSTRA & MỞ RỘNG INDEXMINPQ
            =================================================================== -->
-      <section class="slide" id="slide-9" data-slide="9">
+      <section class="slide" id="slide-8" data-slide="8">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Phân tích Độ phức tạp: <em>Dijkstra (Min-Heap) &amp; Mở rộng IndexMinPQ</em></h2>
@@ -1532,9 +1597,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 10 (#10) - BÀI TOÁN CỦA FLOYD-WARSHALL (APSP)
+           SLIDE 9 (#9) - BÀI TOÁN CỦA FLOYD-WARSHALL (APSP)
            =================================================================== -->
-      <section class="slide" id="slide-10" data-slide="10">
+      <section class="slide" id="slide-9" data-slide="9">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Bài toán của Floyd-Warshall: <em>Tìm Đường giữa Mọi Cặp Đỉnh (APSP)</em></h2>
@@ -1552,7 +1617,11 @@
               <div class="spec-card flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-slate-100 text-slate-700 self-start">ĐẦU VÀO &amp; ĐẦU RA</span>
                 <p class="spec-text">
-                  Đầu vào là ma trận kề <strong>V × V</strong> (hoặc chuyển từ <code>EdgeWeightedDigraph</code>); đầu ra là ma trận khoảng cách <code>_dist[V][V]</code> và ma trận tiền nhiệm <code>_parent[V][V]</code>.
+                  Đầu vào là ma trận kề <strong>V × V</strong> (hoặc chuyển từ
+                  <button type="button" class="graph-ref-trigger graph-ref-trigger-teal" data-graph-ref="floyd" title="Bấm để xem cấu trúc EdgeWeightedDigraph &amp; cách chuyển sang ma trận V × V">
+                    <span>EdgeWeightedDigraph</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 shrink-0"></i>
+                  </button>); đầu ra là ma trận khoảng cách <code>_dist[V][V]</code> và ma trận tiền nhiệm <code>_parent[V][V]</code>.
                 </p>
               </div>
 
@@ -1620,9 +1689,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 11 (#11) - Ý TƯỞNG FLOYD-WARSHALL (P1): ĐỈNH TRUNG GIAN k (INTERACTIVE)
+           SLIDE 10 (#10) - Ý TƯỞNG FLOYD-WARSHALL (P1): ĐỈNH TRUNG GIAN k (INTERACTIVE)
            =================================================================== -->
-      <section class="slide" id="slide-11" data-slide="11">
+      <section class="slide" id="slide-10" data-slide="10">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Ý tưởng Cốt lõi Floyd-Warshall: <em>Quy hoạch động qua Đỉnh trung gian k</em></h2>
@@ -1717,9 +1786,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 12 (#12) - Ý TƯỞNG FLOYD-WARSHALL (P2): TRUY HỒI & IN-PLACE
+           SLIDE 11 (#11) - Ý TƯỞNG FLOYD-WARSHALL (P2): TRUY HỒI & IN-PLACE
            =================================================================== -->
-      <section class="slide" id="slide-12" data-slide="12">
+      <section class="slide" id="slide-11" data-slide="11">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Ý tưởng Cốt lõi Floyd-Warshall: <em>Công thức Truy hồi &amp; Bộ nhớ In-place</em></h2>
@@ -1781,9 +1850,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 13 (#13) - MÔ PHỎNG TƯƠNG TÁC: FLOYD-WARSHALL (_dist & _parent)
+           SLIDE 12 (#12) - MÔ PHỎNG TƯƠNG TÁC: FLOYD-WARSHALL (_dist & _parent)
            =================================================================== -->
-      <section class="slide" id="slide-13" data-slide="13">
+      <section class="slide" id="slide-12" data-slide="12">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -1876,14 +1945,18 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 14 (#14) - CÀI ĐẶT PYTHON: LỚP FloydWarshall (ĐỘC LẬP, INTERACTIVE HIGHLIGHT)
+           SLIDE 13 (#13) - CÀI ĐẶT PYTHON: LỚP FloydWarshall (ĐỘC LẬP, INTERACTIVE HIGHLIGHT)
            =================================================================== -->
-      <section class="slide" id="slide-14" data-slide="14">
+      <section class="slide" id="slide-13" data-slide="13">
         <div class="slide-container">
-          <header class="slide-header flex items-center justify-between">
+          <header class="slide-header flex items-center justify-between gap-4">
             <div>
               <h2 class="slide-title">Cài đặt bằng Python: <em>Lớp FloydWarshall</em></h2>
             </div>
+            <button type="button" class="pill-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold shrink-0" data-graph-ref="floyd" title="Xem lại lớp EdgeWeightedDigraph &amp; cách chuyển sang ma trận _dist[V][V]">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              <span>Xem G: <span class="code-font-only">EdgeWeightedDigraph</span> ↗</span>
+            </button>
           </header>
 
           <div class="slide-body-grid">
@@ -1929,9 +2002,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 15 (#15) - PHÂN TÍCH ĐỘ PHỨC TẠP: THUẬT TOÁN FLOYD-WARSHALL
+           SLIDE 14 (#14) - PHÂN TÍCH ĐỘ PHỨC TẠP: THUẬT TOÁN FLOYD-WARSHALL
            =================================================================== -->
-      <section class="slide" id="slide-15" data-slide="15">
+      <section class="slide" id="slide-14" data-slide="14">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Phân tích Độ phức tạp: <em>Thuật toán Floyd-Warshall</em></h2>
@@ -2011,9 +2084,9 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 16 (#16) - ĐỐI CHIẾU ĐẶC TRƯNG & KẾT QUẢ CHẠY THỰC TẾ
+           SLIDE 15 (#15) - ĐỐI CHIẾU ĐẶC TRƯNG & KẾT QUẢ CHẠY THỰC TẾ
            =================================================================== -->
-      <section class="slide" id="slide-16" data-slide="16">
+      <section class="slide" id="slide-15" data-slide="15">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Đối chiếu Đặc trưng &amp; <em>Kết quả Chạy thử nghiệm</em></h2>
@@ -2114,9 +2187,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 17 (#17) - ĐỘ PHỨC TẠP KHÔNG GIAN & HIỆU NĂNG CPU CACHE
+           SLIDE 16 (#16) - ĐỘ PHỨC TẠP KHÔNG GIAN & HIỆU NĂNG CPU CACHE
            =================================================================== -->
-      <section class="slide" id="slide-17" data-slide="17">
+      <section class="slide" id="slide-16" data-slide="16">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Độ phức tạp Không gian &amp; <em>Hiệu năng CPU Cache Locality</em></h2>
@@ -2165,9 +2238,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 18 (#18) - ỨNG DỤNG DIJKSTRA: ĐIỀU PHỐI XE CẤP CỨU (LC 743)
+           SLIDE 17 (#17) - ỨNG DỤNG DIJKSTRA: ĐIỀU PHỐI XE CẤP CỨU (LC 743)
            =================================================================== -->
-      <section class="slide" id="slide-18" data-slide="18">
+      <section class="slide" id="slide-17" data-slide="17">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -2234,9 +2307,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 19 (#19) - ỨNG DỤNG FLOYD-WARSHALL: BÀI TOÁN CHUẨN LEETCODE 1334
+           SLIDE 18 (#18) - ỨNG DỤNG FLOYD-WARSHALL: BÀI TOÁN CHUẨN LEETCODE 1334
            =================================================================== -->
-      <section class="slide" id="slide-19" data-slide="19">
+      <section class="slide" id="slide-18" data-slide="18">
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between">
             <div>
@@ -2296,9 +2369,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 20 (#20) - MỞ RỘNG THỰC TẾ & SO SÁNH 5 THUẬT TOÁN KINH ĐIỂN
+           SLIDE 19 (#19) - MỞ RỘNG THỰC TẾ & SO SÁNH 5 THUẬT TOÁN KINH ĐIỂN
            =================================================================== -->
-      <section class="slide" id="slide-20" data-slide="20">
+      <section class="slide" id="slide-19" data-slide="19">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Mở rộng Thực tế: <em>Bản đồ Quy mô Lớn &amp; 5 Thuật toán Kinh điển</em></h2>
@@ -2354,9 +2427,9 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
       </section>
 
       <!-- ===================================================================
-           SLIDE 21 (#21) - TỔNG KẾT & LỜI CẢM ƠN
+           SLIDE 20 (#20) - TỔNG KẾT & LỜI CẢM ƠN
            =================================================================== -->
-      <section class="slide" id="slide-21" data-slide="21">
+      <section class="slide" id="slide-20" data-slide="20">
         <div class="slide-container">
           <header class="slide-header">
             <h2 class="slide-title">Tổng kết: <em>Khi nào nên chọn Thuật toán nào?</em></h2>
@@ -2388,11 +2461,11 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
                   <button class="pill-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm" onclick="goToSlide(2)">
                     Quay lại Mục lục [Slide 2]
                   </button>
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm" onclick="goToSlide(7)">
-                    Mô phỏng Dijkstra [Slide 7]
+                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-sm" onclick="goToSlide(6)">
+                    Mô phỏng Dijkstra [Slide 6]
                   </button>
-                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-sm" onclick="goToSlide(13)">
-                    Mô phỏng Floyd [Slide 13]
+                  <button class="pill-btn px-5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-sm" onclick="goToSlide(12)">
+                    Mô phỏng Floyd [Slide 12]
                   </button>
                 </div>
               </div>
@@ -2400,6 +2473,187 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
           </div>
         </div>
       </section>
+
+      <!-- ===================================================================
+           REFERENCE OVERLAY: ĐỒ THỊ TRỌNG SỐ (DirectedEdge & EdgeWeightedDigraph)
+           Mở theo ngữ cảnh khi bấm EdgeWeightedDigraph ở Dijkstra hoặc Floyd
+           =================================================================== -->
+      <div class="graph-ref-overlay" id="graph-ref-overlay" role="dialog" aria-modal="true" aria-labelledby="graph-ref-title" aria-hidden="true">
+        <div class="slide-container">
+          <header class="slide-header flex items-start justify-between gap-6">
+            <div>
+              <span id="ref-context-badge" class="slide-tag bg-blue-100 text-blue-800">NGỮ CẢNH: ĐẦU VÀO DIJKSTRA (SSSP)</span>
+              <h2 id="graph-ref-title" class="slide-title">Biểu diễn Đồ thị Trọng số: <em>DirectedEdge &amp; EdgeWeightedDigraph</em></h2>
+            </div>
+            <button type="button" id="btn-close-graph-ref" class="pill-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm shrink-0 mt-1">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span id="ref-back-label">Quay lại Slide 3</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-xs code-font-only">Esc</span>
+            </button>
+          </header>
+
+          <div class="slide-body-grid">
+            <div class="slide-col gap-3">
+              <div class="terminal-window terminal-compact">
+                <div class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700 text-sm text-slate-300 shrink-0">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 font-medium text-white code-font-only">DirectedEdge &amp; EdgeWeightedDigraph</span>
+                  </div>
+                  <span id="ref-code-badge" class="text-xs text-blue-300 font-medium">27 dòng • Danh sách kề O(V + E)</span>
+                </div>
+                <pre id="ref-code-pre"><div id="ref-code-view" class="cw-pre"></div></pre>
+              </div>
+
+              <div class="bento-box px-4 py-2.5 flex-1 min-h-0 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 shrink-0">
+                  <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">ĐỒ THỊ MẪU 5 ĐỈNH (0/A → 4/E, 8 CẠNH CÓ HƯỚNG)</span>
+                  <span id="ref-svg-hint" class="text-[11px] font-medium text-blue-700">Rê chuột vào đỉnh/hàng bên phải để soi cạnh đi ra</span>
+                </div>
+                <svg id="ref-graph-svg" viewBox="45 75 810 350" class="w-full flex-1 min-h-0">
+                  <defs>
+                    <marker id="ref-arrow-muted" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8" />
+                    </marker>
+                    <marker id="ref-arrow-blue" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="#1D4ED8" />
+                    </marker>
+                    <marker id="ref-arrow-teal" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="#0F766E" />
+                    </marker>
+                    <marker id="ref-arrow-green" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="#15803D" />
+                    </marker>
+                    <marker id="ref-arrow-amber" markerWidth="8" markerHeight="6" refX="7.5" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="#B45309" />
+                    </marker>
+                  </defs>
+                  <g id="ref-edges-layer"></g>
+                  <g id="ref-nodes-layer"></g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="slide-col gap-3 justify-between">
+              <div class="spec-card border-blue-200 bg-blue-50/40 cursor-pointer shrink-0" data-code-target="ref" data-lines="1-12" data-label="Dòng 1–12: Lớp DirectedEdge">
+                <span class="spec-badge bg-blue-600 text-white font-semibold">1. LỚP CẠNH DirectedEdge(v, w, weight) (Dòng 1–12)</span>
+                <p class="spec-text mt-1">
+                  Đóng gói một cạnh có hướng từ <code>v → w</code> kèm trọng số thực <code>weight</code>, truy xuất gọn qua <code>from_vertex()</code>, <code>to_vertex()</code> và <code>weight()</code>.
+                </p>
+              </div>
+
+              <div class="spec-card cursor-pointer shrink-0" data-code-target="ref" data-lines="15-27" data-label="Dòng 15–27: Lớp EdgeWeightedDigraph">
+                <span class="spec-badge bg-indigo-100 text-indigo-800 font-semibold">2. DANH SÁCH KỀ _adj[V] TIẾT KIỆM BỘ NHỚ (Dòng 15–27)</span>
+                <p class="spec-text">
+                  Mảng gồm <code>V</code> danh sách; <code>_adj[v]</code> chỉ lưu các cạnh đi ra từ <code>v</code>. Tổng bộ nhớ <strong>O(V + E)</strong>, duyệt cạnh kề qua <code>adj(v)</code> trong <strong>O(deg<sup>+</sup>(v))</strong>.
+                </p>
+              </div>
+
+              <div class="bento-box p-4 flex-1 min-h-0 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 shrink-0">
+                  <span class="text-xs text-slate-600 font-semibold uppercase">SO SÁNH TRỰC QUAN CÁCH NẠP DỮ LIỆU</span>
+                  <div class="inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 border border-slate-200" role="tablist" aria-label="Chuyển dạng biểu diễn đồ thị">
+                    <button type="button" id="ref-tab-adj" class="ref-tab-btn active" role="tab" aria-selected="true">Danh sách kề _adj[] (Dijkstra)</button>
+                    <button type="button" id="ref-tab-matrix" class="ref-tab-btn" role="tab" aria-selected="false">Ma trận _dist[V][V] (Floyd)</button>
+                  </div>
+                </div>
+
+                <div id="ref-panel-adj" class="flex-1 flex flex-col justify-between pt-2.5 min-h-0">
+                  <div class="space-y-1.5 text-sm code-font-only">
+                    <div class="ref-adj-row flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200" data-ref-vertex="0">
+                      <span class="px-2.5 py-0.5 rounded bg-blue-600 text-white font-semibold shrink-0">_adj[0] (A)</span>
+                      <span class="text-slate-700 font-medium">[0→1 (5.0), 0→2 (2.0)]</span>
+                    </div>
+                    <div class="ref-adj-row flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200" data-ref-vertex="1">
+                      <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white font-semibold shrink-0">_adj[1] (B)</span>
+                      <span class="text-slate-700 font-medium">[1→3 (4.0), 1→4 (8.0)]</span>
+                    </div>
+                    <div class="ref-adj-row flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200" data-ref-vertex="2">
+                      <span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white font-semibold shrink-0">_adj[2] (C)</span>
+                      <span class="text-slate-700 font-medium">[2→1 (1.0), 2→3 (7.0), 2→4 (9.0)]</span>
+                    </div>
+                    <div class="ref-adj-row flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200" data-ref-vertex="3">
+                      <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white font-semibold shrink-0">_adj[3] (D)</span>
+                      <span class="text-slate-700 font-medium">[3→4 (3.0)]</span>
+                    </div>
+                    <div class="ref-adj-row flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200" data-ref-vertex="4">
+                      <span class="px-2.5 py-0.5 rounded bg-slate-600 text-white font-semibold shrink-0">_adj[4] (E)</span>
+                      <span class="text-slate-500 font-medium">[] (Không có cạnh đi ra)</span>
+                    </div>
+                  </div>
+                  <div class="mt-2 px-3 py-1.5 rounded-lg bg-blue-50/70 border border-blue-200 text-xs text-blue-900 font-medium shrink-0">
+                    <strong>DijkstraSP</strong> gọi trực tiếp <code>G.adj(v)</code> để duyệt đúng các cạnh đi ra từ <code>v</code> — không tốn bộ nhớ <code>O(V²)</code>.
+                  </div>
+                </div>
+
+                <div id="ref-panel-matrix" class="hidden flex-1 flex flex-col justify-between pt-2.5 min-h-0">
+                  <div class="overflow-hidden rounded-xl border border-slate-200">
+                    <table class="w-full text-center text-xs code-font-only">
+                      <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                          <th class="py-1.5 px-2 text-left border-b border-slate-200">u \ v</th>
+                          <th class="py-1.5 px-2 border-b border-slate-200 text-blue-700">0 (A)</th>
+                          <th class="py-1.5 px-2 border-b border-slate-200 text-indigo-700">1 (B)</th>
+                          <th class="py-1.5 px-2 border-b border-slate-200 text-emerald-700">2 (C)</th>
+                          <th class="py-1.5 px-2 border-b border-slate-200 text-amber-700">3 (D)</th>
+                          <th class="py-1.5 px-2 border-b border-slate-200 text-slate-700">4 (E)</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr class="hover:bg-indigo-50/50 cursor-pointer transition-colors" data-ref-vertex="0">
+                          <td class="py-1.5 px-2 text-left font-semibold text-blue-700 bg-slate-50">0 (A)</td>
+                          <td class="py-1.5 px-2 text-slate-500">0.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">5.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">2.0</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50/50 cursor-pointer transition-colors" data-ref-vertex="1">
+                          <td class="py-1.5 px-2 text-left font-semibold text-indigo-700 bg-slate-50">1 (B)</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-500">0.0</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">4.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">8.0</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50/50 cursor-pointer transition-colors" data-ref-vertex="2">
+                          <td class="py-1.5 px-2 text-left font-semibold text-emerald-700 bg-slate-50">2 (C)</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">1.0</td>
+                          <td class="py-1.5 px-2 text-slate-500">0.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">7.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">9.0</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50/50 cursor-pointer transition-colors" data-ref-vertex="3">
+                          <td class="py-1.5 px-2 text-left font-semibold text-amber-700 bg-slate-50">3 (D)</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-500">0.0</td>
+                          <td class="py-1.5 px-2 font-semibold text-indigo-700 bg-indigo-50/60">3.0</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50/50 cursor-pointer transition-colors" data-ref-vertex="4">
+                          <td class="py-1.5 px-2 text-left font-semibold text-slate-700 bg-slate-50">4 (E)</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-400">∞</td>
+                          <td class="py-1.5 px-2 text-slate-500">0.0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="mt-2 px-3 py-1.5 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 font-medium shrink-0">
+                    <strong>FloydWarshall</strong> duyệt <code>for u in range(G.V): for e in G.adj(u):</code> để nạp cạnh trực tiếp vào ma trận <code>_dist[V][V]</code> (bước <code>k = 0</code>, không gian <strong>O(V²)</strong>).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </main>
   </div>
@@ -2419,13 +2673,22 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
     <div class="p-5 border-b border-slate-200 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
-        <h3 class="font-semibold text-base text-slate-900">DANH SÁCH 21 SLIDE</h3>
+        <h3 class="font-semibold text-base text-slate-900">DANH SÁCH 20 SLIDE</h3>
       </div>
       <button class="bar-btn p-1.5 text-slate-400 hover:text-slate-800" id="btn-close-timeline">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
     <div class="flex-1 overflow-y-auto p-4 space-y-1.5" id="timeline-slide-list"></div>
+    <div class="p-3.5 border-t border-slate-200 bg-slate-50/80 shrink-0">
+      <button type="button" class="pill-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-left transition-colors" data-graph-ref="dijkstra">
+        <div class="min-w-0">
+          <span class="text-[11px] font-semibold uppercase text-blue-600 block">Phụ lục tương tác</span>
+          <span class="text-xs font-semibold text-slate-800 truncate block code-font-only">DirectedEdge &amp; EdgeWeightedDigraph</span>
+        </div>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-blue-600 shrink-0"></i>
+      </button>
+    </div>
   </aside>
 
   <!-- =========================================================================
@@ -2457,16 +2720,20 @@ Khoảng cách 0 (A) -&gt; 4 (E): 10.0 | Lộ trình: 0 -&gt; 2 -&gt; 1 -&gt; 3 
           <span class="kbd-badge">F</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="font-medium">Tự động Chạy Mô phỏng (Slide 7, 13):</span>
+          <span class="font-medium">Tự động Chạy Mô phỏng (Slide 6, 12):</span>
           <span class="kbd-badge">P</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-          <span class="font-medium">Bước tiếp Mô phỏng (Slide 7, 13):</span>
+          <span class="font-medium">Bước tiếp Mô phỏng (Slide 6, 12):</span>
           <span class="kbd-badge">N</span>
         </div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
           <span class="font-medium">Reset Mô phỏng về đầu:</span>
           <span class="kbd-badge">R</span>
+        </div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+          <span class="font-medium">Đóng Overlay Đồ thị / Hộp thoại:</span>
+          <span class="kbd-badge">Esc</span>
         </div>
         <div class="flex items-center justify-between py-1.5">
           <span class="font-medium">Mục lục Slide:</span>
@@ -7336,31 +7603,30 @@ window.PRESENTATION_DATA = {
       window.__DSA_DECK_INITIALIZED__ = true;
 
       let currentSlide = 1;
-      const TOTAL_SLIDES = 21;
+      const TOTAL_SLIDES = 20;
       const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const SLIDE_METADATA = [
         { num: 1, title: "Trang bìa (Hero Cover)", tag: "Mở đầu" },
-        { num: 2, title: "Lộ trình bài thuyết trình (7 Chặng)", tag: "Mục lục" },
-        { num: 3, title: "Biểu diễn đồ thị: EdgeWeightedDigraph & DirectedEdge", tag: "Đồ thị" },
-        { num: 4, title: "Bài toán của Dijkstra (SSSP)", tag: "Dijkstra" },
-        { num: 5, title: "Ý tưởng Dijkstra: Tham lam & Nới lỏng cạnh", tag: "Dijkstra" },
-        { num: 6, title: "Hàng đợi Ưu tiên: Min-Heap & Lazy Deletion", tag: "Dijkstra" },
-        { num: 7, title: "Mô phỏng DijkstraSP & Min-Heap (5 Đỉnh)", tag: "Dijkstra" },
-        { num: 8, title: "Cài đặt Python: Lớp DijkstraSP (Min-Heap)", tag: "Dijkstra" },
-        { num: 9, title: "Độ phức tạp Dijkstra & Mở rộng IndexMinPQ", tag: "Dijkstra" },
-        { num: 10, title: "Bài toán của Floyd-Warshall (APSP)", tag: "Floyd-Warshall" },
-        { num: 11, title: "Ý tưởng Floyd: Đỉnh trung gian k", tag: "Floyd-Warshall" },
-        { num: 12, title: "Ý tưởng Floyd: Truy hồi Bellman & In-place", tag: "Floyd-Warshall" },
-        { num: 13, title: "Mô phỏng Floyd-Warshall (_dist & _parent)", tag: "Floyd-Warshall" },
-        { num: 14, title: "Cài đặt Python: Lớp FloydWarshall", tag: "Floyd-Warshall" },
-        { num: 15, title: "Độ phức tạp Floyd-Warshall & So sánh APSP", tag: "Floyd-Warshall" },
-        { num: 16, title: "Đối chiếu Đặc trưng & Kết quả Chạy thực tế", tag: "Đối chiếu" },
-        { num: 17, title: "Độ phức tạp Bộ nhớ & CPU Cache Locality", tag: "Phần cứng" },
-        { num: 18, title: "Ứng dụng Dijkstra: Điều phối Cấp cứu (LC 743)", tag: "Ứng dụng" },
-        { num: 19, title: "Ứng dụng Floyd: LeetCode 1334 (Find the City)", tag: "Ứng dụng" },
-        { num: 20, title: "Mở rộng: Bản đồ lớn & 5 Thuật toán Kinh điển", tag: "Mở rộng" },
-        { num: 21, title: "Tổng kết & Lời cảm ơn", tag: "Kết luận" }
+        { num: 2, title: "Lộ trình bài thuyết trình (6 Chặng)", tag: "Mục lục" },
+        { num: 3, title: "Bài toán của Dijkstra (SSSP)", tag: "Dijkstra" },
+        { num: 4, title: "Ý tưởng Dijkstra: Tham lam & Nới lỏng cạnh", tag: "Dijkstra" },
+        { num: 5, title: "Hàng đợi Ưu tiên: Min-Heap & Lazy Deletion", tag: "Dijkstra" },
+        { num: 6, title: "Mô phỏng DijkstraSP & Min-Heap (5 Đỉnh)", tag: "Dijkstra" },
+        { num: 7, title: "Cài đặt Python: Lớp DijkstraSP (Min-Heap)", tag: "Dijkstra" },
+        { num: 8, title: "Độ phức tạp Dijkstra & Mở rộng IndexMinPQ", tag: "Dijkstra" },
+        { num: 9, title: "Bài toán của Floyd-Warshall (APSP)", tag: "Floyd-Warshall" },
+        { num: 10, title: "Ý tưởng Floyd: Đỉnh trung gian k", tag: "Floyd-Warshall" },
+        { num: 11, title: "Ý tưởng Floyd: Truy hồi Bellman & In-place", tag: "Floyd-Warshall" },
+        { num: 12, title: "Mô phỏng Floyd-Warshall (_dist & _parent)", tag: "Floyd-Warshall" },
+        { num: 13, title: "Cài đặt Python: Lớp FloydWarshall", tag: "Floyd-Warshall" },
+        { num: 14, title: "Độ phức tạp Floyd-Warshall & So sánh APSP", tag: "Floyd-Warshall" },
+        { num: 15, title: "Đối chiếu Đặc trưng & Kết quả Chạy thực tế", tag: "Đối chiếu" },
+        { num: 16, title: "Độ phức tạp Bộ nhớ & CPU Cache Locality", tag: "Phần cứng" },
+        { num: 17, title: "Ứng dụng Dijkstra: Điều phối Cấp cứu (LC 743)", tag: "Ứng dụng" },
+        { num: 18, title: "Ứng dụng Floyd: LeetCode 1334 (Find the City)", tag: "Ứng dụng" },
+        { num: 19, title: "Mở rộng: Bản đồ lớn & 5 Thuật toán Kinh điển", tag: "Mở rộng" },
+        { num: 20, title: "Tổng kết & Lời cảm ơn", tag: "Kết luận" }
       ];
 
       /* ======================================================================
@@ -7384,6 +7650,7 @@ window.PRESENTATION_DATA = {
         initFullscreenButton();
         initTimelineDrawer();
         initHelpModal();
+        initGraphRefOverlay();
         initSlide5Interactive();
         initSlide10Interactive();
         initDijkstraSim();
@@ -7483,8 +7750,10 @@ window.PRESENTATION_DATA = {
         };
       })();
 
+      let resetRefCodeHighlight = () => {};
+
       function initCodeViews() {
-        CodeView.mount(document.getElementById("s3-code-view"), document.getElementById("src-edge")?.textContent || "");
+        CodeView.mount(document.getElementById("ref-code-view"), document.getElementById("src-edge")?.textContent || "");
         CodeView.mount(document.getElementById("s8-code-view"), document.getElementById("src-dijkstra")?.textContent || "");
         CodeView.mount(document.getElementById("s13-code-view"), document.getElementById("src-floyd")?.textContent || "");
 
@@ -7493,6 +7762,7 @@ window.PRESENTATION_DATA = {
           setTimeout(() => CodeView.upgradeAll(), 60);
         });
 
+        resetRefCodeHighlight = setupInteractiveCodeCards("ref", "ref-code-view", "ref-code-pre", "ref-code-badge", "27 dòng • Danh sách kề O(V + E)");
         setupInteractiveCodeCards("s8", "s8-code-view", "s8-code-pre", "s8-code-badge", "EdgeWeightedDigraph + heapq Min-Heap");
         setupInteractiveCodeCards("s13", "s13-code-view", "s13-code-pre", "s13-code-badge", "_dist & _parent Matrix");
       }
@@ -7502,7 +7772,7 @@ window.PRESENTATION_DATA = {
         const view = document.getElementById(viewId);
         const pre = document.getElementById(preId);
         const badge = document.getElementById(badgeId);
-        if (!cards.length || !view || !pre) return;
+        if (!cards.length || !view || !pre) return () => {};
 
         let lockedCard = null;
 
@@ -7570,6 +7840,11 @@ window.PRESENTATION_DATA = {
             }
           });
         });
+
+        return () => {
+          lockedCard = null;
+          applyRange(null);
+        };
       }
 
       /* ======================================================================
@@ -7638,32 +7913,55 @@ window.PRESENTATION_DATA = {
         window.addEventListener("keydown", (e) => {
           if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
 
+          const overlayOpen = Boolean(document.getElementById("graph-ref-overlay")?.classList.contains("open"));
+
+          if (e.key === "Escape") {
+            if (overlayOpen) {
+              e.preventDefault();
+              closeGraphRefOverlay();
+              return;
+            }
+            closeAllModals();
+            return;
+          }
+
+          if (e.key === "f" || e.key === "F") {
+            e.preventDefault();
+            toggleFullscreen();
+            return;
+          }
+
+          if (e.key === "t" || e.key === "T") {
+            e.preventDefault();
+            if (overlayOpen) closeGraphRefOverlay();
+            toggleTimelineDrawer();
+            return;
+          }
+
+          if (e.key === "?") {
+            e.preventDefault();
+            if (overlayOpen) closeGraphRefOverlay();
+            toggleHelpModal();
+            return;
+          }
+
+          if (overlayOpen) return;
+
           if (e.key === "ArrowRight" || e.key === "ArrowDown") {
             e.preventDefault();
             nextSlide();
           } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
             e.preventDefault();
             prevSlide();
-          } else if (e.key === "f" || e.key === "F") {
-            e.preventDefault();
-            toggleFullscreen();
           } else if (e.key === "p" || e.key === "P") {
-            if (currentSlide === 7) s7_togglePlay();
-            if (currentSlide === 13) s12_togglePlay();
+            if (currentSlide === 6) s7_togglePlay();
+            if (currentSlide === 12) s12_togglePlay();
           } else if (e.key === "n" || e.key === "N") {
-            if (currentSlide === 7) s7_changeStep(1);
-            if (currentSlide === 13) s12_changeStep(1);
+            if (currentSlide === 6) s7_changeStep(1);
+            if (currentSlide === 12) s12_changeStep(1);
           } else if (e.key === "r" || e.key === "R") {
-            if (currentSlide === 7) { s7_stopPlay(); window.s7_step = 0; window.s7_renderStep(0); }
-            if (currentSlide === 13) { s12_stopPlay(); window.s12_step = 0; window.s12_renderStep(0); }
-          } else if (e.key === "t" || e.key === "T") {
-            e.preventDefault();
-            toggleTimelineDrawer();
-          } else if (e.key === "?") {
-            e.preventDefault();
-            toggleHelpModal();
-          } else if (e.key === "Escape") {
-            closeAllModals();
+            if (currentSlide === 6) { s7_stopPlay(); window.s7_step = 0; window.s7_renderStep(0); }
+            if (currentSlide === 12) { s12_stopPlay(); window.s12_step = 0; window.s12_renderStep(0); }
           }
         });
 
@@ -7697,13 +7995,13 @@ window.PRESENTATION_DATA = {
         } catch {}
         updateTimelineActiveItem();
 
-        if (currentSlide === 7 && typeof window.s7_renderStep === "function") {
+        if (currentSlide === 6 && typeof window.s7_renderStep === "function") {
           window.s7_renderStep(window.s7_step || 0);
-        } else if (currentSlide === 13 && typeof window.s12_renderStep === "function") {
+        } else if (currentSlide === 12 && typeof window.s12_renderStep === "function") {
           window.s12_renderStep(window.s12_step || 0);
-        } else if (currentSlide === 18) {
+        } else if (currentSlide === 17) {
           renderEmergencyMap(window.s17_activeDispatch || "H2");
-        } else if (currentSlide === 19) {
+        } else if (currentSlide === 18) {
           initLeetCode1334Slide();
         }
 
@@ -7839,6 +8137,255 @@ window.PRESENTATION_DATA = {
       function closeAllModals() {
         closeTimelineDrawer();
         document.getElementById("help-modal")?.classList.remove("open");
+        closeGraphRefOverlay();
+      }
+
+      /* ======================================================================
+         5b. Graph Reference Overlay (DirectedEdge & EdgeWeightedDigraph)
+         ====================================================================== */
+      let refLastTrigger = null;
+
+      const REF_VERTEX_META = [
+        { idx: 0, id: "A", stroke: "#1D4ED8", fill: "#EFF6FF", text: "#1E40AF", arrow: "url(#ref-arrow-blue)" },
+        { idx: 1, id: "B", stroke: "#0F766E", fill: "#F0FDFA", text: "#115E59", arrow: "url(#ref-arrow-teal)" },
+        { idx: 2, id: "C", stroke: "#15803D", fill: "#F0FDF4", text: "#166534", arrow: "url(#ref-arrow-green)" },
+        { idx: 3, id: "D", stroke: "#B45309", fill: "#FFFBEB", text: "#92400E", arrow: "url(#ref-arrow-amber)" },
+        { idx: 4, id: "E", stroke: "#475569", fill: "#F8FAFC", text: "#334155", arrow: "url(#ref-arrow-muted)" }
+      ];
+
+      function highlightRefVertex(vertexIdx) {
+        const rows = document.querySelectorAll("[data-ref-vertex]");
+        const edgeEls = document.querySelectorAll("[data-ref-edge-source]");
+        const nodeCircles = document.querySelectorAll("[data-ref-node-idx]");
+
+        rows.forEach((r) => {
+          const isMatch = Number(r.dataset.refVertex) === vertexIdx;
+          r.classList.toggle("ref-row-active", vertexIdx !== null && isMatch);
+        });
+
+        const meta = vertexIdx !== null ? REF_VERTEX_META[vertexIdx] : null;
+        edgeEls.forEach((el) => {
+          const srcIdx = Number(el.dataset.refEdgeSource);
+          const lbl = document.getElementById(`ref-elbl-${el.dataset.refEdgeId}`);
+          if (vertexIdx === null) {
+            el.setAttribute("stroke", "#94A3B8");
+            el.setAttribute("stroke-width", "2.6");
+            el.setAttribute("marker-end", "url(#ref-arrow-muted)");
+            el.style.opacity = "0.9";
+            if (lbl) {
+              lbl.setAttribute("stroke", "#CBD5E1");
+              lbl.setAttribute("fill", "#FFFFFF");
+            }
+          } else if (srcIdx === vertexIdx && meta) {
+            el.setAttribute("stroke", meta.stroke);
+            el.setAttribute("stroke-width", "3.8");
+            el.setAttribute("marker-end", meta.arrow);
+            el.style.opacity = "1";
+            if (lbl) {
+              lbl.setAttribute("stroke", meta.stroke);
+              lbl.setAttribute("fill", meta.fill);
+            }
+          } else {
+            el.setAttribute("stroke", "#CBD5E1");
+            el.setAttribute("stroke-width", "2");
+            el.setAttribute("marker-end", "url(#ref-arrow-muted)");
+            el.style.opacity = "0.28";
+            if (lbl) {
+              lbl.setAttribute("stroke", "#E2E8F0");
+              lbl.setAttribute("fill", "#FFFFFF");
+            }
+          }
+        });
+
+        nodeCircles.forEach((c) => {
+          const idx = Number(c.dataset.refNodeIdx);
+          const nMeta = REF_VERTEX_META[idx];
+          if (!nMeta) return;
+          if (vertexIdx === null || idx === vertexIdx) {
+            c.setAttribute("stroke-width", idx === vertexIdx ? "4" : "2.8");
+            c.style.opacity = "1";
+          } else {
+            c.setAttribute("stroke-width", "2");
+            c.style.opacity = "0.45";
+          }
+        });
+      }
+
+      function renderGraphRefSvg() {
+        const data = window.PRESENTATION_DATA;
+        const edgesLayer = document.getElementById("ref-edges-layer");
+        const nodesLayer = document.getElementById("ref-nodes-layer");
+        if (!data || !data.sample_graph_5 || !edgesLayer || !nodesLayer) return;
+
+        const nodes = data.sample_graph_5.nodes_layout;
+        const edges = data.sample_graph_5.edges;
+        edgesLayer.innerHTML = "";
+        nodesLayer.innerHTML = "";
+
+        edges.forEach((edge) => {
+          const sNode = nodes.find((n) => n.id === edge.source);
+          const tNode = nodes.find((n) => n.id === edge.target);
+          if (!sNode || !tNode) return;
+          const srcMeta = REF_VERTEX_META.find((m) => m.id === edge.source);
+
+          const curveVal = edge.id === "e_B_E" ? -0.32 : (edge.curve || 0);
+          const offsetSign = curveVal < 0 ? -15 : (edge.id === "e_C_B" ? -20 : 16);
+          const geom = computeEdgeGeometry(sNode, tNode, curveVal, 28, 28, 0.5, offsetSign);
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", geom.dStr);
+          path.setAttribute("stroke", "#94A3B8");
+          path.setAttribute("stroke-width", "2.6");
+          path.setAttribute("fill", "none");
+          path.setAttribute("marker-end", "url(#ref-arrow-muted)");
+          path.setAttribute("data-ref-edge-source", String(srcMeta ? srcMeta.idx : -1));
+          path.setAttribute("data-ref-edge-id", edge.id);
+          edgesLayer.appendChild(path);
+
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("id", `ref-elbl-${edge.id}`);
+          rect.setAttribute("x", geom.midX - 16);
+          rect.setAttribute("y", geom.midY - 10);
+          rect.setAttribute("width", "32");
+          rect.setAttribute("height", "20");
+          rect.setAttribute("rx", "5");
+          rect.setAttribute("fill", "#FFFFFF");
+          rect.setAttribute("stroke", "#CBD5E1");
+          rect.setAttribute("stroke-width", "1.4");
+          edgesLayer.appendChild(rect);
+
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", geom.midX);
+          txt.setAttribute("y", geom.midY + 4);
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("font-size", "12");
+          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("fill", "#0F172A");
+          txt.textContent = Number(edge.weight).toFixed(0);
+          edgesLayer.appendChild(txt);
+        });
+
+        nodes.forEach((n) => {
+          const meta = REF_VERTEX_META.find((m) => m.id === n.id) || REF_VERTEX_META[0];
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.style.cursor = "pointer";
+          g.addEventListener("mouseenter", () => highlightRefVertex(meta.idx));
+          g.addEventListener("mouseleave", () => highlightRefVertex(null));
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", n.x);
+          circle.setAttribute("cy", n.y);
+          circle.setAttribute("r", "27");
+          circle.setAttribute("fill", meta.fill);
+          circle.setAttribute("stroke", meta.stroke);
+          circle.setAttribute("stroke-width", "2.8");
+          circle.setAttribute("data-ref-node-idx", String(meta.idx));
+          g.appendChild(circle);
+
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", n.x);
+          txt.setAttribute("y", n.y + 5);
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("font-size", "14");
+          txt.setAttribute("font-weight", "700");
+          txt.setAttribute("fill", meta.text);
+          txt.textContent = `${meta.idx} (${meta.id})`;
+          g.appendChild(txt);
+
+          nodesLayer.appendChild(g);
+        });
+      }
+
+      function switchGraphRefTab(tabName) {
+        const tabAdj = document.getElementById("ref-tab-adj");
+        const tabMat = document.getElementById("ref-tab-matrix");
+        const panelAdj = document.getElementById("ref-panel-adj");
+        const panelMat = document.getElementById("ref-panel-matrix");
+        if (!tabAdj || !tabMat || !panelAdj || !panelMat) return;
+
+        const isMatrix = tabName === "matrix";
+        tabAdj.classList.toggle("active", !isMatrix);
+        tabAdj.setAttribute("aria-selected", String(!isMatrix));
+        tabMat.classList.toggle("active", isMatrix);
+        tabMat.classList.toggle("tab-teal", isMatrix);
+        tabMat.setAttribute("aria-selected", String(isMatrix));
+
+        panelAdj.classList.toggle("hidden", isMatrix);
+        panelMat.classList.toggle("hidden", !isMatrix);
+        highlightRefVertex(null);
+      }
+
+      window.openGraphRefOverlay = function(context = "dijkstra", triggerEl = null) {
+        const overlay = document.getElementById("graph-ref-overlay");
+        if (!overlay) return;
+
+        closeTimelineDrawer();
+        document.getElementById("help-modal")?.classList.remove("open");
+
+        refLastTrigger = triggerEl || document.activeElement;
+        const isFloyd = context === "floyd";
+
+        const ctxBadge = document.getElementById("ref-context-badge");
+        if (ctxBadge) {
+          ctxBadge.textContent = isFloyd
+            ? "NGỮ CẢNH: ĐẦU VÀO FLOYD–WARSHALL (APSP)"
+            : "NGỮ CẢNH: ĐẦU VÀO DIJKSTRA (SSSP)";
+          ctxBadge.className = isFloyd
+            ? "slide-tag bg-indigo-100 text-indigo-800"
+            : "slide-tag bg-blue-100 text-blue-800";
+        }
+
+        const backLabel = document.getElementById("ref-back-label");
+        if (backLabel) backLabel.textContent = `Quay lại Slide ${currentSlide}`;
+
+        const hint = document.getElementById("ref-svg-hint");
+        if (hint) {
+          hint.className = isFloyd ? "text-[11px] font-medium text-indigo-700" : "text-[11px] font-medium text-blue-700";
+        }
+
+        switchGraphRefTab(isFloyd ? "matrix" : "adj");
+        resetRefCodeHighlight();
+
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+
+        const closeBtn = document.getElementById("btn-close-graph-ref");
+        if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 40);
+      };
+
+      window.closeGraphRefOverlay = function() {
+        const overlay = document.getElementById("graph-ref-overlay");
+        if (!overlay || !overlay.classList.contains("open")) return;
+
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        highlightRefVertex(null);
+        resetRefCodeHighlight();
+
+        if (refLastTrigger && refLastTrigger.isConnected && refLastTrigger.offsetParent !== null) {
+          refLastTrigger.focus({ preventScroll: true });
+        }
+        refLastTrigger = null;
+      };
+
+      function initGraphRefOverlay() {
+        renderGraphRefSvg();
+
+        document.querySelectorAll("[data-graph-ref]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ctx = btn.getAttribute("data-graph-ref") || "dijkstra";
+            window.openGraphRefOverlay(ctx, btn);
+          });
+        });
+
+        document.getElementById("btn-close-graph-ref")?.addEventListener("click", window.closeGraphRefOverlay);
+        document.getElementById("ref-tab-adj")?.addEventListener("click", () => switchGraphRefTab("adj"));
+        document.getElementById("ref-tab-matrix")?.addEventListener("click", () => switchGraphRefTab("matrix"));
+
+        document.querySelectorAll("[data-ref-vertex]").forEach((el) => {
+          el.addEventListener("mouseenter", () => highlightRefVertex(Number(el.dataset.refVertex)));
+          el.addEventListener("mouseleave", () => highlightRefVertex(null));
+        });
       }
 
       /* ======================================================================
