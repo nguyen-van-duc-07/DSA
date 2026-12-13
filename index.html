@@ -1385,7 +1385,7 @@
                   <span class="spec-badge bg-blue-700 text-white">Thời gian chạy: O((V + E) log V)</span>
                   <div class="mt-2 space-y-2 text-[16.5px] text-slate-900 leading-relaxed">
                     <div><strong>• Khởi tạo (với <code>V</code> là số đỉnh, <code>E</code> là số cạnh):</strong> Tạo hai mảng <code>_dist_to</code>, <code>_edge_to</code> cỡ $V$ mất <strong>$O(V)$</strong>.</div>
-                    <div><strong>• Duyệt cạnh và thao tác Heap:</strong> Điều kiện nới lỏng dùng <code>&lt;</code> nên mỗi đỉnh chỉ xét các cạnh kề tối đa <strong>1 lần</strong> (bản cũ bị <code>continue</code> bỏ qua trong $O(1)$). Tổng số lần đẩy/rút là $O(E)$, mỗi thao tác trên Heap mất $O(\log E) = O(\log V)$ do $E \le V^2 \Rightarrow \log_2 E \le 2\log_2 V$.</div>
+                    <div><strong>• Duyệt cạnh &amp; thao tác Heap:</strong> Nhờ trọng số không âm ($w \ge 0$) kết hợp dấu <code>&lt;</code> và kiểm tra Lazy Deletion <code>if dist_v &gt; _dist_to[v]: continue</code>, khoảng cách rút ra từ Min-Heap là đơn điệu không giảm nên mỗi đỉnh chỉ được chốt và xét các cạnh kề tối đa <strong>1 lần</strong>. Tổng số lần đẩy/rút là $O(E)$, mỗi thao tác Heap mất $O(\log E) = O(\log V)$ vì trên đồ thị đơn có $E \le V^2 \Rightarrow \log_2 E \le 2\log_2 V$.</div>
                   </div>
                 </div>
 
@@ -1638,7 +1638,7 @@
           <div class="slide-body-grid">
             <div class="slide-col gap-4 justify-between">
               <div class="spec-card border-indigo-300 bg-indigo-50/60 flex-1 flex flex-col justify-center">
-                <span class="spec-badge bg-indigo-700 text-white self-start">Công thức truy hồi Bellman</span>
+                <span class="spec-badge bg-indigo-700 text-white self-start">Công thức truy hồi Floyd-Warshall</span>
                 <p class="spec-text font-medium text-slate-900 mt-1">
                   Ở bước xét đỉnh trung gian <strong>k</strong>, khoảng cách mới giữa <strong>i</strong> và <strong>j</strong> lấy giá trị nhỏ hơn giữa đường cũ và đường đi qua <strong>k</strong>:
                 </p>
@@ -1914,7 +1914,7 @@
                         </tr>
                         <tr class="bg-blue-50">
                           <td class="p-3 font-bold text-blue-900">$V$ lần Dijkstra ($w \ge 0$)</td>
-                          <td class="p-3 font-bold text-emerald-800">$\Omega(V^2 \log V)$</td>
+                          <td class="p-3 font-bold text-emerald-800">$\Omega(V^2)$</td>
                           <td class="p-3 font-bold text-blue-800">$O(V(V+E)\log V)$</td>
                         </tr>
                       </tbody>
@@ -2123,7 +2123,7 @@
                 <div class="spec-card border-indigo-400 bg-white flex-1 flex flex-col justify-center cursor-pointer py-2.5 px-4" data-code-target="lc1334" data-lines="2-8" data-label="Dòng 2–8: Ma trận dist & Cạnh vô hướng">
                   <span class="spec-badge bg-indigo-700 text-white self-start">1. Tạo ma trận &amp; nạp cạnh 2 chiều (Dòng 2–8)</span>
                   <p class="text-[15.5px] text-slate-900 leading-snug">
-                    Gán <code>dist[i][i] = 0</code>, các ô khác là <code>INF</code>. Vì đồ thị vô hướng nên gán <code>dist[u][v] = dist[v][u] = w</code> cho mỗi cạnh.
+                    Gán <code>dist[i][i] = 0</code>, các ô khác là <code>INF</code>; vì đồ thị vô hướng nên gán <code>dist[u][v] = dist[v][u] = w</code>. Do đề bài đảm bảo đồ thị đơn (không có cạnh song song) và trọng số dương ($w_i \ge 1$), nên gán trực tiếp như vậy và không cần kiểm tra <code>inf</code> trước khi cộng ở Bước 2.
                   </p>
                 </div>
 
