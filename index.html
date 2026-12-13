@@ -1078,7 +1078,7 @@
               <div class="spec-card border-blue-400 bg-blue-50/70 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-blue-700 text-white self-start">Bài toán (SSSP) &amp; Điều kiện</span>
                 <p class="spec-text text-slate-900 mt-0.5">
-                  Tìm đường đi có tổng trọng số nhỏ nhất từ <strong>một đỉnh xuất phát s</strong> đến tất cả các đỉnh còn lại trong đồ thị có trọng số.
+                  Tìm đường đi có tổng trọng số nhỏ nhất từ <strong>một đỉnh xuất phát <code>s</code></strong> đến mọi đỉnh còn lại trong đồ thị. Gọi <strong><code>w(u, v)</code></strong> (viết tắt là <strong><code>w</code></strong>) là <strong>trọng số của cạnh</strong> nối từ đỉnh <code>u</code> đến đỉnh <code>v</code>.
                 </p>
                 <p class="text-base text-rose-900 font-medium mt-1.5 leading-snug">
                   <strong>Điều kiện bắt buộc:</strong> Mọi cạnh phải có trọng số không âm (<code>w ≥ 0</code>) để đảm bảo khi đã chốt đỉnh gần nhất thì không thể đi đường vòng khác cho kết quả ngắn hơn.
@@ -1088,14 +1088,14 @@
               <div class="spec-card flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-slate-800 text-white self-start">Nguyên lý tham lam</span>
                 <p class="spec-text text-slate-900 mt-0.5">
-                  Ở mỗi bước, ta chọn đỉnh <strong>u</strong> chưa chốt có khoảng cách tạm thời <code>d[u]</code> nhỏ nhất rồi <strong>cố định</strong> khoảng cách cho <strong>u</strong>. Sau đó dùng <strong>u</strong> làm cầu nối cập nhật cho các đỉnh kề.
+                  Gọi <strong><code>d[v]</code></strong> (gọi tắt là <strong><code>d</code></strong>) là <strong>khoảng cách ngắn nhất tạm thời</strong> từ đỉnh nguồn <code>s</code> tới đỉnh <code>v</code> (ban đầu <code>d[s] = 0</code>, các đỉnh khác là <code>∞</code>). Ở mỗi bước, ta chọn đỉnh <strong><code>u</code></strong> chưa chốt có <code>d[u]</code> nhỏ nhất rồi <strong>cố định</strong> khoảng cách cho <code>u</code>, sau đó dùng <code>u</code> làm cầu nối cập nhật cho các đỉnh kề.
                 </p>
               </div>
 
               <div class="spec-card border-emerald-500 bg-emerald-50/70 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-emerald-700 text-white self-start">Phép nới lỏng cạnh</span>
                 <p class="spec-text text-slate-900 mt-0.5">
-                  Nếu đi từ nguồn qua <strong>u</strong> tới đỉnh kề <strong>v</strong> ngắn hơn đường cũ đang lưu, ta cập nhật lại <code>d[v]</code> và ghi nhận đỉnh đi trước là <strong>u</strong>:
+                  Với mỗi cạnh nối <code>u → v</code> có trọng số <code>w(u, v)</code>, nếu đường đi từ nguồn qua <code>u</code> tới <code>v</code> ngắn hơn giá trị <code>d[v]</code> đang lưu, ta cập nhật lại <code>d[v]</code> và ghi nhận đỉnh đi trước là <code>u</code>:
                 </p>
                 <div class="p-2.5 rounded-xl bg-white code-font-only text-emerald-800 text-base font-bold mt-2 text-center border border-emerald-300">
                   if d[u] + w(u, v) &lt; d[v]: d[v] = d[u] + w(u, v)
@@ -1258,7 +1258,7 @@
               <div class="spec-card border-blue-400 bg-blue-50 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-blue-700 text-white self-start">Input &amp; Output của lớp DijkstraSP</span>
                 <div class="mt-1.5 space-y-2 text-[17px] text-slate-900 leading-relaxed">
-                  <div><strong>Input:</strong> Đồ thị có hướng trọng số <code>G: EdgeWeightedDigraph</code> (danh sách kề <code>_adj[V]</code>) và đỉnh nguồn <code>s</code>.</div>
+                  <div><strong>Input:</strong> Đồ thị có hướng trọng số <code>G: EdgeWeightedDigraph</code> (gồm <strong><code>V</code></strong> đỉnh, <strong><code>E</code></strong> cạnh lưu trong danh sách kề <code>_adj[V]</code>) và đỉnh nguồn <code>s</code>.</div>
                   <div><strong>Output:</strong> Mảng khoảng cách <code>_dist_to[V]</code>, mảng cạnh đến <code>_edge_to[V]</code> và hàm truy vết <code>path_to(v)</code>.</div>
                 </div>
               </div>
@@ -1266,7 +1266,7 @@
               <div class="spec-card border-indigo-400 bg-indigo-50 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-indigo-700 text-white self-start">Cấu trúc ưu tiên: Min-Heap (heapq)</span>
                 <p class="text-[17px] text-slate-900 mt-1.5 leading-relaxed">
-                  Nếu duyệt mảng thường để tìm đỉnh có <code>_dist_to</code> nhỏ nhất, mỗi bước tốn <strong>O(V)</strong> và tổng thời gian lên tới <strong>O(V<sup>2</sup>)</strong>. Thư viện chuẩn <code>heapq</code> giữ cặp nhỏ nhất ở gốc cây nhị phân, thêm và rút phần tử trong <strong>O(log n)</strong>.
+                  Nếu duyệt mảng thường để tìm đỉnh có <code>_dist_to</code> nhỏ nhất, mỗi bước tốn <strong>O(V)</strong> và tổng thời gian lên tới <strong>O(V<sup>2</sup>)</strong>. Thư viện chuẩn <code>heapq</code> giữ cặp nhỏ nhất ở gốc cây nhị phân, thêm và rút phần tử trong <strong>O(log n)</strong> (với <code>n</code> là số phần tử hiện có trong Heap).
                 </p>
               </div>
             </div>
@@ -1347,7 +1347,7 @@
               <div class="spec-card border-blue-400 bg-blue-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="4-18" data-label="Dòng 4–18: Khởi tạo & Lazy Deletion">
                 <span class="spec-badge bg-blue-700 text-white self-start">1. Khởi tạo &amp; lọc bản cũ (Dòng 4–18)</span>
                 <p class="spec-text font-medium text-slate-900 mt-0.5">
-                  Nhận Input <code>(G, s)</code>, gán <code>_dist_to</code> là <code>inf</code>, <code>_edge_to</code> là <code>None</code> và đẩy <code>(0.0, s)</code> vào <code>self._pq</code>. Khi rút <code>(dist_v, v)</code>, kiểm tra <code>dist_v &gt; _dist_to[v]</code> để bỏ qua bản ghi cũ.
+                  Nhận Input là <code>(G, s)</code>, gán <code>_dist_to</code> là <code>inf</code>, <code>_edge_to</code> là <code>None</code> và đẩy <code>(0.0, s)</code> vào <code>self._pq</code>. Khi rút <code>(dist_v, v)</code>, kiểm tra <code>dist_v &gt; _dist_to[v]</code> để bỏ qua bản ghi cũ.
                 </p>
               </div>
 
@@ -1384,7 +1384,7 @@
                 <div>
                   <span class="spec-badge bg-blue-700 text-white">Thời gian chạy: O((V + E) log V)</span>
                   <div class="mt-2 space-y-2 text-[16.5px] text-slate-900 leading-relaxed">
-                    <div><strong>• Khởi tạo:</strong> Tạo hai mảng <code>_dist_to</code>, <code>_edge_to</code> cỡ $V$ mất <strong>$O(V)$</strong>.</div>
+                    <div><strong>• Khởi tạo (với <code>V</code> là số đỉnh, <code>E</code> là số cạnh):</strong> Tạo hai mảng <code>_dist_to</code>, <code>_edge_to</code> cỡ $V$ mất <strong>$O(V)$</strong>.</div>
                     <div><strong>• Duyệt cạnh và thao tác Heap:</strong> Điều kiện nới lỏng dùng <code>&lt;</code> nên mỗi đỉnh chỉ xét các cạnh kề tối đa <strong>1 lần</strong> (bản cũ bị <code>continue</code> bỏ qua trong $O(1)$). Tổng số lần đẩy/rút là $O(E)$, mỗi thao tác trên Heap mất $O(\log E) = O(\log V)$ do $E \le V^2 \Rightarrow \log_2 E \le 2\log_2 V$.</div>
                   </div>
                 </div>
@@ -1459,7 +1459,7 @@
               <div class="spec-card border-indigo-400 bg-indigo-50/70 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-indigo-700 text-white self-start">Bài toán APSP</span>
                 <p class="spec-text font-medium text-slate-900 mt-0.5">
-                  Tìm đường đi ngắn nhất giữa <strong>mọi cặp đỉnh (u, v)</strong> trong đồ thị có hướng có trọng số. Sau một lần chạy thuật toán, khoảng cách giữa cặp đỉnh bất kỳ đều đã được tính sẵn.
+                  Tìm đường đi ngắn nhất giữa <strong>mọi cặp đỉnh <code>(u, v)</code></strong> trong đồ thị có hướng gồm <strong><code>V</code></strong> đỉnh, <strong><code>E</code></strong> cạnh (gọi <strong><code>w(u, v)</code></strong> hay <code>w</code> là trọng số cạnh <code>u → v</code>). Sau một lần chạy thuật toán, khoảng cách giữa cặp đỉnh bất kỳ đều đã được tính sẵn.
                 </p>
               </div>
 
@@ -1488,7 +1488,7 @@
                       <span class="text-lg font-bold text-indigo-950">1. Bảng khoảng cách <code>D[u][v]</code></span>
                       <span class="px-3 py-1 rounded-full text-sm font-semibold bg-indigo-700 text-white">V × V</span>
                     </div>
-                    <p class="text-[15.5px] text-slate-800 mb-3">Lưu độ dài đường đi ngắn nhất từ đỉnh <strong>u</strong> (hàng) đến đỉnh <strong>v</strong> (cột):</p>
+                    <p class="text-[15.5px] text-slate-800 mb-3">Gọi <code>D[u][v]</code> là độ dài đường đi ngắn nhất tạm thời từ đỉnh <strong>u</strong> (hàng) đến đỉnh <strong>v</strong> (cột):</p>
                     <div class="grid grid-cols-3 gap-2.5 text-center text-sm">
                       <div class="p-2.5 rounded-xl bg-white border border-slate-300">
                         <div class="text-slate-600 mb-1">Chính nó (u = v)</div>
@@ -1510,7 +1510,7 @@
                       <span class="text-lg font-bold text-emerald-950">2. Bảng truy vết <code>Parent[u][v]</code></span>
                       <span class="px-3 py-1 rounded-full text-sm font-semibold bg-emerald-700 text-white">Khôi phục đường đi</span>
                     </div>
-                    <p class="text-[15.5px] text-slate-800 mb-3">Lưu đỉnh đứng ngay trước <strong>v</strong> trên đường đi ngắn nhất từ <strong>u</strong> đến <strong>v</strong>:</p>
+                    <p class="text-[15.5px] text-slate-800 mb-3">Gọi <code>Parent[u][v]</code> là đỉnh đứng ngay trước <strong>v</strong> trên đường đi ngắn nhất từ <strong>u</strong> đến <strong>v</strong>:</p>
                     <div class="grid grid-cols-2 gap-2.5 text-center text-sm">
                       <div class="p-2.5 rounded-xl bg-white border border-slate-300">
                         <div class="text-slate-600 mb-1">Khởi tạo cạnh u → v</div>
@@ -1547,7 +1547,7 @@
               <div class="spec-card border-indigo-300 bg-indigo-50/60 flex-1 flex flex-col justify-center">
                 <span class="spec-badge bg-indigo-700 text-white self-start">Hướng tiếp cận quy hoạch động</span>
                 <p class="spec-text font-medium text-slate-900 mt-1">
-                  Để tìm đường ngắn nhất giữa hai đỉnh <strong>i</strong> và <strong>j</strong>, ta lần lượt thử cho phép từng đỉnh <strong>k</strong> làm điểm trung chuyển (từ <strong>k = 1</strong> đến <strong>k = V</strong>).
+                  Gọi <strong><code>i</code></strong> là đỉnh xuất phát, <strong><code>j</code></strong> là đỉnh đích và <strong><code>k</code></strong> là đỉnh trung gian. Ta lần lượt thử cho phép từng đỉnh <strong><code>k</code></strong> làm điểm trung chuyển (từ <strong>k = 1</strong> đến <strong>k = V</strong>).
                 </p>
               </div>
 
@@ -1653,7 +1653,7 @@
                   Vì sao không cần mảng 3 chiều <strong>O(V<sup>3</sup>)</strong> mà có thể cập nhật trực tiếp lên bảng <strong>V × V</strong>?
                 </p>
                 <p class="text-[16.5px] text-slate-800 mt-2 leading-relaxed">
-                  Khi <strong>D[k][k] ≥ 0</strong> (không có chu trình âm qua <strong>k</strong>), việc đi qua <strong>k</strong> không làm thay đổi các giá trị nằm trên <strong>hàng k và cột k</strong>. Nhờ đó toàn bộ giá trị <code>D[i][k]</code> và <code>D[k][j]</code> giữ nguyên trong suốt vòng lặp <strong>k</strong>, chỉ cần <strong>O(V<sup>2</sup>)</strong> bộ nhớ.
+                  Khi <strong><code>D[k][k] ≥ 0</code></strong> (khoảng cách từ <code>k</code> quay lại chính nó không âm, tức không có chu trình âm qua <code>k</code>), việc đi qua <strong>k</strong> không làm thay đổi các giá trị nằm trên <strong>hàng k và cột k</strong>. Nhờ đó toàn bộ giá trị <code>D[i][k]</code> và <code>D[k][j]</code> giữ nguyên trong suốt vòng lặp <strong>k</strong>, chỉ cần <strong>O(V<sup>2</sup>)</strong> bộ nhớ.
                 </p>
               </div>
             </div>
@@ -2167,7 +2167,7 @@
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between gap-4">
             <div>
-              <h2 class="slide-title">Áp dụng Đề thi (Bài 1): <em>Kì 2 năm 2025 – 2026 (Câu 4)</em></h2>
+              <h2 class="slide-title">Áp dụng Đề thi: <em>Kì 2 năm 2025 – 2026 (Câu 4)</em></h2>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-300 shadow-sm">
@@ -2176,7 +2176,7 @@
                 <button type="button" id="exam1-btn-next" class="pill-btn px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Tiếp →</button>
                 <button type="button" id="exam1-btn-final" class="pill-btn px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-500 text-sm font-bold">Đáp án</button>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 shadow-sm text-sm font-bold text-blue-800">Bước: <span id="exam1-step-badge">6 / 6</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 shadow-sm text-sm font-bold text-blue-800">Bước: <span id="exam1-step-badge">0 / 6</span></span>
             </div>
           </header>
 
@@ -2209,7 +2209,7 @@
                   <svg id="exam1-graph-svg" viewBox="20 15 960 400" class="w-full h-full max-h-[265px]"></svg>
                 </div>
                 <div id="exam1-step-note" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-slate-900 shrink-0">
-                  Hoàn tất: Đường đi ngắn nhất A → F là A → C → B → D → E → F (tổng chi phí = 13).
+                  Khởi tạo: gán d[A] = 0, các đỉnh {B, C, D, E, F} bằng ∞.
                 </div>
               </div>
             </div>
@@ -2244,7 +2244,7 @@
         <div class="slide-container">
           <header class="slide-header flex items-center justify-between gap-4">
             <div>
-              <h2 class="slide-title">Áp dụng Đề thi (Bài 2): <em>Kì 1 năm 2022 – 2023 (Câu 2)</em></h2>
+              <h2 class="slide-title">Áp dụng Đề thi: <em>Kì 1 năm 2022 – 2023 (Câu 2)</em></h2>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-300 shadow-sm">
@@ -2253,7 +2253,7 @@
                 <button type="button" id="exam2-btn-next" class="pill-btn px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">Tiếp →</button>
                 <button type="button" id="exam2-btn-final" class="pill-btn px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-500 text-sm font-bold">Đáp án</button>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 shadow-sm text-sm font-bold text-indigo-800">Bước: <span id="exam2-step-badge">6 / 6</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 shadow-sm text-sm font-bold text-indigo-800">Bước: <span id="exam2-step-badge">0 / 6</span></span>
               <button type="button" class="pill-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 text-sm font-bold" onclick="goToSlide(2)" title="Quay lại Mục lục">Mục lục</button>
             </div>
           </header>
@@ -2289,7 +2289,7 @@
                   <svg id="exam2-graph-svg" viewBox="20 15 960 400" class="w-full h-full max-h-[250px]"></svg>
                 </div>
                 <div id="exam2-step-note" class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-slate-900 shrink-0">
-                  Hoàn tất: Khoảng cách từ 1 lần lượt là 2(3), 3(5), 5(7), 4(8), 6(12). Đích 6: 1 → 2 → 3 → 5 → 6.
+                  Khởi tạo: d[1] = 0, các đỉnh {2, 3, 4, 5, 6} bằng ∞.
                 </div>
               </div>
             </div>
@@ -7892,13 +7892,13 @@ window.PRESENTATION_DATA = {
         updateTimelineActiveItem();
 
         if (currentSlide === 4 && typeof window.s4_renderStep === "function") {
-          window.s4_renderStep(window.s4_step ?? 5);
+          window.s4_renderStep(window.s4_step ?? 0);
         } else if (currentSlide === 11 && typeof window.s12_renderStep === "function") {
-          window.s12_renderStep(window.s12_step || 0);
+          window.s12_renderStep(window.s12_step ?? 0);
         } else if (currentSlide === 17) {
-          window.exam1_renderStep?.(window.exam1_step ?? 6);
+          window.exam1_renderStep?.(window.exam1_step ?? 0);
         } else if (currentSlide === 18) {
-          window.exam2_renderStep?.(window.exam2_step ?? 6);
+          window.exam2_renderStep?.(window.exam2_step ?? 0);
         }
 
         setTimeout(initMath, 40);
@@ -9212,7 +9212,7 @@ window.PRESENTATION_DATA = {
         btnNext?.addEventListener("click", () => render((window[stepProp] ?? 0) + 1));
         btnFinal?.addEventListener("click", () => render(cfg.steps.length - 1));
 
-        render(cfg.steps.length - 1);
+        render(0);
         return render;
       }
 
