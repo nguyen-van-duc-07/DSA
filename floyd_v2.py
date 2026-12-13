@@ -52,6 +52,8 @@ class FloydWarshall:
 
     def path_to(self, u: int, v: int) -> list[int] | None:
         """Trả về đường đi ngắn nhất từ u đến v (dùng phương pháp truy ngược)"""
+        if self.has_negative_cycle():
+            raise ValueError("Đồ thị chứa chu trình âm")
         if not self.has_path(u, v):
             return None
         

@@ -1835,10 +1835,10 @@
                 </p>
               </div>
 
-              <div class="spec-card border-emerald-500 bg-emerald-50 flex-1 flex flex-col justify-center cursor-pointer py-2.5" data-code-target="s13" data-lines="25-41" data-label="Dòng 25–41: Chu trình âm & path_to()">
-                <span class="spec-badge bg-emerald-700 text-white self-start">3. Chu trình âm &amp; Truy vết đường đi (Dòng 25–41)</span>
+              <div class="spec-card border-emerald-500 bg-emerald-50 flex-1 flex flex-col justify-center cursor-pointer py-2.5" data-code-target="s13" data-lines="25-42" data-label="Dòng 25–42: Chu trình âm & path_to()">
+                <span class="spec-badge bg-emerald-700 text-white self-start">3. Chu trình âm &amp; Truy vết đường đi (Dòng 25–42)</span>
                 <p class="text-[16px] text-slate-900 mt-0.5 leading-snug">
-                  Kiểm tra <code>_dist[i][i] &lt; 0</code> để phát hiện chu trình âm; truy vết <code>path_to(u, v)</code> bằng cách đi ngược mảng <code>_parent[u][curr]</code> trong <strong>O(V)</strong>.
+                  Kiểm tra <code>_dist[i][i] &lt; 0</code> để phát hiện chu trình âm (hàm <code>path_to()</code> báo lỗi <code>ValueError</code> nếu có); ngược lại truy vết đường đi qua mảng <code>_parent[u][curr]</code> trong <strong>O(V)</strong>.
                 </p>
               </div>
             </div>
