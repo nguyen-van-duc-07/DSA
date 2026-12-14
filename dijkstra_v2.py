@@ -3,6 +3,9 @@ from edge import DirectedEdge, EdgeWeightedDigraph
 
 class DijkstraSP:
     def __init__(self, G: EdgeWeightedDigraph, s: int):
+        if any(e.weight() < 0 for e in G.edges()):
+            raise ValueError("Dijkstra không hỗ trợ cạnh có trọng số âm")
+            
         self._s = s
         self._edge_to = [None] * G.V
         self._dist_to = [float('inf')] * G.V

@@ -1344,22 +1344,22 @@
             </div>
 
             <div class="slide-col gap-3.5 justify-between" id="s8-explain-cards">
-              <div class="spec-card border-blue-400 bg-blue-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="4-18" data-label="Dòng 4–18: Khởi tạo & Lazy Deletion">
-                <span class="spec-badge bg-blue-700 text-white self-start">1. Khởi tạo &amp; lọc bản cũ (Dòng 4–18)</span>
+              <div class="spec-card border-blue-400 bg-blue-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="4-20" data-label="Dòng 4–20: Chặn cạnh âm, Khởi tạo & Lazy Deletion">
+                <span class="spec-badge bg-blue-700 text-white self-start">1. Chặn cạnh âm, Khởi tạo &amp; lọc bản cũ (Dòng 4–20)</span>
                 <p class="spec-text font-medium text-slate-900 mt-0.5">
-                  Nhận Input là <code>(G, s)</code>, gán <code>_dist_to</code> là <code>inf</code>, <code>_edge_to</code> là <code>None</code> và đẩy <code>(0.0, s)</code> vào <code>self._pq</code>. Khi rút <code>(dist_v, v)</code>, kiểm tra <code>dist_v &gt; _dist_to[v]</code> để bỏ qua bản ghi cũ.
+                  Kiểm tra chặn cạnh âm (<code>ValueError</code>), khởi tạo <code>_dist_to</code> bằng <code>inf</code>, <code>_edge_to</code> bằng <code>None</code> và đẩy <code>(0.0, s)</code> vào <code>self._pq</code>. Khi rút <code>(dist_v, v)</code>, kiểm tra <code>dist_v &gt; _dist_to[v]</code> để bỏ qua bản ghi cũ.
                 </p>
               </div>
 
-              <div class="spec-card border-amber-400 bg-amber-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="20-26" data-label="Dòng 20–26: _relax() & heappush()">
-                <span class="spec-badge bg-amber-700 text-white self-start">2. Hàm _relax() &amp; heappush() (Dòng 20–26)</span>
+              <div class="spec-card border-amber-400 bg-amber-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="22-28" data-label="Dòng 22–28: _relax() & heappush()">
+                <span class="spec-badge bg-amber-700 text-white self-start">2. Hàm _relax() &amp; heappush() (Dòng 22–28)</span>
                 <p class="spec-text text-slate-900 mt-0.5">
                   Khi đi qua <code>v</code> cho <code>new_dist &lt; _dist_to[w]</code>, cập nhật khoảng cách, cạnh đến và gọi <code>heapq.heappush(self._pq, (new_dist, w))</code> thay vì sửa vị trí cũ trong Heap.
                 </p>
               </div>
 
-              <div class="spec-card border-emerald-500 bg-emerald-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="28-42" data-label="Dòng 28–42: Truy vấn & path_to()">
-                <span class="spec-badge bg-emerald-700 text-white self-start">3. Truy vấn kết quả path_to() (Dòng 28–42)</span>
+              <div class="spec-card border-emerald-500 bg-emerald-50 flex-1 flex flex-col justify-center cursor-pointer" data-code-target="s8" data-lines="30-44" data-label="Dòng 30–44: Truy vấn & path_to()">
+                <span class="spec-badge bg-emerald-700 text-white self-start">3. Truy vấn kết quả path_to() (Dòng 30–44)</span>
                 <p class="spec-text text-slate-900 mt-0.5">
                   Trả kết quả qua <code>dist_to(v)</code>, <code>has_path_to(v)</code> và khôi phục đường đi <code>path_to(v)</code> bằng cách lần ngược mảng <code>_edge_to</code> từ đích về nguồn rồi <code>reverse()</code>.
                 </p>
@@ -2624,6 +2624,8 @@ class EdgeWeightedDigraph:
 
 class DijkstraSP:
     def __init__(self, G: EdgeWeightedDigraph, s: int):
+        if any(e.weight() < 0 for e in G.edges()):
+            raise ValueError("Dijkstra không hỗ trợ cạnh âm")
         self._s = s
         self._edge_to = [None] * G.V
         self._dist_to = [float('inf')] * G.V
